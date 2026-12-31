@@ -168,6 +168,20 @@ test('even words that were never calmed stay in their own project’s row', asyn
   assert.deepEqual([...over],[]);
 });
 
+// Ignore at most two levels of rounding in an eight-bit channel.
+function hasInk(pixel, paper) {
+  return pixel.some((v, i) => Math.abs(v - paper[i]) > 2);
+}
+
+test('ink comparison distinguishes shade rounding from a lost stroke', () => {
+  const paper = [245,240,230];
+  assert.equal(hasInk([245,239,231], paper), false);
+  assert.equal(hasInk([245,237,230], paper), true);
+  assert.equal(hasInk([50,56,60], paper), true);
+  assert.equal(hasInk([51,55,60], paper), true);
+  assert.equal(hasInk(paper, paper), false);
+});
+
 test("a question's letters stay in its own box", async t => {
   const f = await site(t); if (!f) return;
   const { board } = f.watch.state.get('a');
@@ -204,19 +218,19 @@ test("a question's letters stay in its own box", async t => {
       return paper;
     };
     const normal = await shot(), clippedPaper = await withoutTitle();
-    // Expand the clip beyond the ink while keeping the same painting
-    // context. Removing it can change text rasterization on Linux.
-    await p.eval("boxes.forEach(e => e.style.overflowClipMargin = '32px')");
+    await p.eval("boxes.forEach(e => e.style.overflow = 'visible')");
     const lifted = await shot(), openPaper = await withoutTitle();
-    const ink = (image,paper) => {
-      const pixels = image.rows(title[1]-8,title[3]+16);
-      const background = paper.rows(title[1]-8,title[3]+16);
-      return pixels.map((v,i) => v ^ background[i]);
+    const ink = (image, paper) => {
+      const points = [];
+      for (let j=title[1]-8;j<title[1]+title[3]+8;j++) {
+        for (let i=0;i<image.w;i++)
+          if (hasInk(image.at(i,j), paper.at(i,j))) points.push(j*image.w+i);
+      }
+      return points;
     };
     const actual = ink(normal,clippedPaper), expected = ink(lifted,openPaper);
-    assert.ok(expected.some(Boolean), 'title must paint');
-    const diff = actual.findIndex((v,i) => v !== expected[i]);
-    assert.equal(diff, -1, 'ordinary ink at ' + width + ', first differing byte ' + diff);
+    assert.ok(expected.length, 'title must paint');
+    assert.deepEqual(actual, expected, 'ordinary ink at ' + width);
     // The rounded corners can rasterize differently with a clip. Compare
     // the entire straight span of each of the four sides of the outline.
     const [x,y,w,h] = button;

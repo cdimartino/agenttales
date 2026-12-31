@@ -127,7 +127,7 @@ Resources:
           TTL: '300'
           ResourceRecords: [!Sub '${GitHubOwner}.github.io.']
 
-  # ACM can validate only after the registrar delegates both zones.
+  # L1 validates only .org and www. Keep .cc at Spaceship until L2.
   RedirectCertificate:
     Type: AWS::CertificateManager::Certificate
     Condition: Redirect
@@ -136,17 +136,13 @@ Resources:
         - Key: AgentTalesStack
           Value: !Ref 'AWS::StackName'
       DomainName: agenttales.org
-      SubjectAlternativeNames: [www.agenttales.org, agenttales.cc, www.agenttales.cc]
+      SubjectAlternativeNames: [www.agenttales.org]
       ValidationMethod: DNS
       DomainValidationOptions:
         - DomainName: agenttales.org
           HostedZoneId: !Ref OrgZone
         - DomainName: www.agenttales.org
           HostedZoneId: !Ref OrgZone
-        - DomainName: agenttales.cc
-          HostedZoneId: !Ref CcZone
-        - DomainName: www.agenttales.cc
-          HostedZoneId: !Ref CcZone
 
   SendToSite:
     Type: AWS::CloudFront::Function
@@ -185,7 +181,7 @@ Resources:
       DistributionConfig:
         Enabled: true
         IPV6Enabled: true
-        Aliases: [agenttales.org, www.agenttales.org, agenttales.cc, www.agenttales.cc]
+        Aliases: [agenttales.org, www.agenttales.org]
         ViewerCertificate:
           AcmCertificateArn: !Ref RedirectCertificate
           MinimumProtocolVersion: TLSv1.2_2021
@@ -236,37 +232,6 @@ Resources:
             DNSName: !GetAtt Redirects.DomainName
             HostedZoneId: Z2FDTNDATAQYW2
             EvaluateTargetHealth: false
-  CcAliases:
-    Type: AWS::Route53::RecordSetGroup
-    Condition: Redirect
-    Properties:
-      HostedZoneId: !Ref CcZone
-      RecordSets:
-        - Name: agenttales.cc
-          Type: A
-          AliasTarget:
-            DNSName: !GetAtt Redirects.DomainName
-            HostedZoneId: Z2FDTNDATAQYW2
-            EvaluateTargetHealth: false
-        - Name: agenttales.cc
-          Type: AAAA
-          AliasTarget:
-            DNSName: !GetAtt Redirects.DomainName
-            HostedZoneId: Z2FDTNDATAQYW2
-            EvaluateTargetHealth: false
-        - Name: www.agenttales.cc
-          Type: A
-          AliasTarget:
-            DNSName: !GetAtt Redirects.DomainName
-            HostedZoneId: Z2FDTNDATAQYW2
-            EvaluateTargetHealth: false
-        - Name: www.agenttales.cc
-          Type: AAAA
-          AliasTarget:
-            DNSName: !GetAtt Redirects.DomainName
-            HostedZoneId: Z2FDTNDATAQYW2
-            EvaluateTargetHealth: false
-
 Outputs:
   DevServers:
     Value: !Join [',', !GetAtt DevZone.NameServers]
@@ -276,7 +241,6 @@ Outputs:
     Value: !Join [',', !GetAtt CcZone.NameServers]
   Check:
     Value: !Sub
-      - 'node tools/check-domains.js --github ${GitHubOwner} --dev ${Dev} --org ${Org} --cc ${Cc}'
+      - 'node tools/check-domains.js --github ${GitHubOwner} --dev ${Dev} --org ${Org}'
       - Dev: !Join [',', !GetAtt DevZone.NameServers]
         Org: !Join [',', !GetAtt OrgZone.NameServers]
-        Cc: !Join [',', !GetAtt CcZone.NameServers]

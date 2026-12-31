@@ -25,8 +25,16 @@ test('zones alone cannot publish Pages addresses or start certificate validation
   assert.match(yaml, /^  PublishSite: !Not \[!Equals \[!Ref Stage, zones\]\]$/m);
   assert.match(resource('Pages'), /^    Condition: PublishSite$/m);
   assert.match(yaml, /^  Redirect: !Equals \[!Ref Stage, redirects\]$/m);
-  for (const name of ['RedirectCertificate', 'SendToSite', 'Redirects', 'OrgAliases', 'CcAliases'])
+  for (const name of ['RedirectCertificate', 'SendToSite', 'Redirects', 'OrgAliases'])
     assert.match(resource(name), /^    Condition: Redirect$/m, name);
+});
+
+test('only .org and its www use the redirect stage and Check needs no .cc servers', () => {
+  const redirects = template().split('  RedirectCertificate:')[1].split('Outputs:')[0];
+  assert.doesNotMatch(redirects, /agenttales\.cc|CcZone|CcAliases/);
+  assert.match(redirects, /Aliases: \[agenttales\.org, www\.agenttales\.org\]/);
+  assert.match(resource('Check'), /--dev .* --org /);
+  assert.doesNotMatch(resource('Check'), /--cc|CcZone/);
 });
 
 test('the three zones publish the mail rules accepted by the checker', () => {
@@ -88,13 +96,25 @@ function check(f, what, state, index = 0, comparison = expected) {
   return lines[index].say;
 }
 
-test('six working names, two certificates on Pages and four HTTP as well as HTTPS redirects', () => {
-  const rows = domains.judge(['dev', 'org', 'cc'].map(facts), expected);
-  assert.equal(new Set(rows.map(row => row.name)).size, 6);
-  assert.equal(rows.filter(row => row.what === 'certificate').length, 6);
-  assert.equal(rows.filter(row => row.what === 'HTTP redirect').length, 4);
-  assert.equal(rows.filter(row => row.what === 'HTTPS redirect').length, 5);
-  for (const row of rows) assert.equal(row.state, 'right', JSON.stringify(row));
+test('L1 passes with four live names and .cc still at Spaceship', () => {
+  const cc = { tld: 'cc', registry: { servers: ['launch2.spaceship.net', 'launch1.spaceship.net'] } };
+  const rows = domains.judge([facts(), facts('org'), cc], expected);
+  assert.equal(rows.filter(row => row.what === 'certificate').length, 4);
+  assert.equal(rows.filter(row => row.what === 'HTTP redirect').length, 2);
+  assert.equal(rows.filter(row => row.what === 'HTTPS redirect').length, 3);
+  assert.equal(rows.filter(row => row.state === 'later').length, 1);
+  const report = domains.report(rows);
+  assert.match(report.text, /agenttales[.]cc\s+later.*L2/);
+  assert.equal(report.code, 0, report.text);
+});
+
+test('deferring .cc cannot conceal a missing, unexpected or unsafe delegation', () => {
+  for (const registry of ['missing', { servers: [] }, { servers: ['other.test'] },
+    { servers: [servers[0], 'launch2.spaceship.net'] }, { servers }, { servers, signed: true }]) {
+    const rows = domains.judge([{ ...facts('cc'), registry }]);
+    assert.equal(domains.report(rows).code, 1);
+  }
+  check({ ...facts('cc'), registry: null }, 'name servers', "couldn't look");
 });
 
 test('registry, parking, mismatched or mixed delegations and stale DNSSEC', () => {
@@ -117,7 +137,7 @@ test('four agreeing Amazon servers are wrong if the stack assigned another set',
 });
 
 test('one server giving a different delegation is wrong even when the registry matches', () => {
-  const f = facts('cc');
+  const f = facts('org');
   f.answers[3].ns = otherServers;
   check(f, 'name servers', 'wrong');
 });
@@ -129,6 +149,7 @@ test('one or all refusing the zone is dangerous even without expected servers', 
       a.ns = 'REFUSED';
       assert.match(check(f, 'name servers', 'wrong', 0, {}), /step 0/);
     }
+    if (tld === 'cc') continue;
     check(f, 'mail', 'waiting');
     check(f, 'no wildcard', 'waiting');
     if (tld === 'dev') check(f, 'ownership', 'waiting');
@@ -183,7 +204,7 @@ test('no missing or additional Pages records or incorrect www target', () => {
 });
 
 test('redirect records need both families on both names', () => {
-  const f = facts('cc');
+  const f = facts('org');
   f.answers[0].www6 = [];
   check(f, 'redirect records', 'wrong');
   f.answers.forEach(a => Object.assign(a, absent));
@@ -327,7 +348,7 @@ test('let cached DS records expire before changing servers', () => {
 
 test('check the parent DNS answers as well as the registry report before starting the wait', () => {
   const step = read('docs/domains.md').split('## 4 ')[1].split('## 5 ')[0];
-  assert.match(step, /DNSSEC → Disable[^]*Check[^]*step 0[^]*ANSWER: 0[^]*wait at least 24 hours/);
+  assert.match(step, /DNSSEC → Disable[^]*Check[^]*step 0[^]*ANSWER: 0[^]*30 minutes[^]*1 hour[^]*24 hours[^]*L2/);
 });
 
 test('verify ownership independently and check the live preview before claiming the name', () => {

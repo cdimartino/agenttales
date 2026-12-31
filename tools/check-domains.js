@@ -30,10 +30,19 @@ export function judge(facts, expected = {}) {
   for (const { tld, registry, answers, claim, hosts } of facts) {
     const name = 'agenttales.' + tld, dev = name === site;
     const add = (what, state, say, step, host = name) => rows.push({
-      name: host, what, state, say: say + (state === 'right' ? '' : ' See step ' + step + '.'),
+      name: host, what, state, say: say + (state === 'right' || state === 'later' ? '' : ' See step ' + step + '.'),
     });
     const wanted = expected[tld];
     const listed = registry?.servers?.map(normalize) ?? [];
+    // L1 leaves .cc at the registrar. Fail closed on an unexpected
+    // delegation, including even one Route 53 server left behind.
+    if (tld === 'cc') {
+      if (!registry) add('name servers', unknown, 'Registry unavailable. Retry.', 0);
+      else if (same(listed, ['launch1.spaceship.net', 'launch2.spaceship.net']))
+        add('name servers', 'later', 'At Spaceship until L2.');
+      else add('name servers', 'wrong', 'Expected the two Spaceship servers until L2.', 0);
+      continue;
+    }
     const aws = listed.filter(amazon);
     const active = answers.filter(a => Array.isArray(a.ns) && a.ns.length);
     const refused = answers.filter(a => a.ns === 'REFUSED');
@@ -231,6 +240,7 @@ export async function look(expected = {}) {
   return Promise.all(Object.keys(registries).map(async tld => {
     const name = 'agenttales.' + tld, dev = name === site;
     const registry = await registration(tld, name);
+    if (tld === 'cc') return { tld, registry };
     const servers = expected[tld] ?? registry?.servers?.filter(amazon).slice(0, 4) ?? [];
     const answers = await Promise.all(servers.map(server => inspect(server, name, github)));
     const hosts = await Promise.all([name, 'www.' + name].map(async (host, i) => {
@@ -246,7 +256,7 @@ export async function look(expected = {}) {
 }
 
 export function options(args) {
-  const keys = Object.keys(registries);
+  const keys = ['dev', 'org'];
   const { values } = parseArgs({ args, options: Object.fromEntries([...keys, 'github'].map(k => [k, { type: 'string' }])) });
   if (values.github != null && !/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(values.github))
     throw Error('Invalid owner');
@@ -270,7 +280,7 @@ export function report(rows, width = process.stdout.columns ?? Infinity) {
     const detail = plain(say);
     lines.push(width < 35 + detail.length ? label + '\n    ' + detail : label.padEnd(35) + detail);
     if (state === 'wrong') code = 1;
-    else if (state !== 'right' && !code) code = 2;
+    else if (state !== 'right' && state !== 'later' && !code) code = 2;
   }
   return { code, text: lines.join('\n') + '\n\nSteps in docs/domains.md' };
 }
@@ -279,7 +289,7 @@ async function main() {
   let expected;
   try { expected = options(process.argv.slice(2)); }
   catch {
-    console.error('Use node tools/check-domains.js [--github OWNER] [--dev a,b,c,d] [--org a,b,c,d] [--cc a,b,c,d] with the four Route 53 servers for each zone.');
+    console.error('Use node tools/check-domains.js [--github OWNER] [--dev a,b,c,d] [--org a,b,c,d] with the four Route 53 servers for each zone.');
     process.exitCode = 2;
     return;
   }

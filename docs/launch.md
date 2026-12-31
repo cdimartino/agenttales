@@ -24,7 +24,7 @@ Do step 0 today. The rest waits for [the launch card](../cards/L1-go-public.md) 
 
 While signed in, check that the intended owner has no repository called `agenttales`, including private ones. If taken, keep it private and repeat this step with another approved account. For another account, change `github` in [links.json](../links.json). From the repository root run `node tools/links.js`, `node tools/build-demo.js`, `node tools/links.js --check`, `node tools/site.js` and [the full checks](DELIVERY.md#working-with-nobody-watching). Review and commit the results.
 
-After approval, [prepare the accounts](domains.md#1--prepare-the-accounts) and start [steps 2–5](domains.md#2--get-the-ownership-code) of the domain guide. The owner handles Spaceship. Allow at least a day for old DNSSEC records to expire after confirmed removal. Test privately during that wait. Finish verification before opening the repository. Leave the site addresses unpublished.
+After approval, [prepare the accounts](domains.md#1--prepare-the-accounts) and start [steps 2–5](domains.md#2--get-the-ownership-code) of the domain guide. The owner handles Spaceship. After confirmed removal allow 30 minutes for .dev and 1 hour for .org. Keep .cc at Spaceship for L2 and its separate 24-hour wait. Test privately while preparing .dev and .org. Finish verification before opening the repository. Leave the site addresses unpublished.
 
 **See** The links below show the chosen account. The checks pass on the approved copy.
 

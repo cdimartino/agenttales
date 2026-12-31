@@ -4,7 +4,7 @@ title: Go public
 release: 0.3
 size: S
 needs: G2
-owns: docs/launch.md, docs/domains.md, infra/, links.json, package.json, CHANGELOG.md, README.md, SECURITY.md, docs/landing-page.md, docs/open.md, docs/plan.md, docs/guide/, site/, test/, .claude-plugin/plugin.json, .github/workflows/, src/chrome.js, web/shipped/
+owns: docs/launch.md, docs/domains.md, infra/, links.json, package.json, CHANGELOG.md, README.md, SECURITY.md, docs/landing-page.md, docs/open.md, docs/plan.md, docs/guide/, site/, test/, .claude-plugin/plugin.json, .github/workflows/, src/chrome.js, web/shipped/, tools/check-domains.js
 state: open
 ---
 # L1 · Go public
@@ -23,11 +23,15 @@ Everything here needs the owner. Prepare all of it, then ask.
 
 - Once the repository is public, turn on private vulnerability reporting with the owner's approval. Check the form linked in SECURITY.md as a stranger.
 
+### .org and .dev first, .cc later
+
+Launch .dev and .org together. After both registry and parent DNS checks clear, wait the previous DS lifetime for each name separately. That is 30 minutes for .dev and 1 hour for .org. Repeat both checks before asking for a switch. Keep .cc on Spaceship for L2, with its own 24-hour wait. Its Route 53 zone may exist but its certificate, addresses and redirects must wait. A surprising delegation is still a fault.
+
 ## Done when
 
 - The owner's words agreeing to each public step are quoted in the notes
 - agenttales.dev, the GitHub repository and `npx agenttales` all work from a clean folder, and link to each other
-- agenttales.org, agenttales.cc and each `www.` lead to agenttales.dev over HTTPS, keeping the path
+- agenttales.org, www.agenttales.org and www.agenttales.dev lead to agenttales.dev over HTTPS, keeping the path
 - Steps he didn't agree to are listed as not done
 
 ## Notes
@@ -55,6 +59,12 @@ The initial rehearsal covered the approved design before publication was authori
 - Fixed a contrast check that sampled neighbouring ink beyond a shortened label. It still rejects low contrast inside the label. Compared the actual title paint with and without clipping. Waited for the simulated Windows receipt check to release the folder and avoided a broken pipe while listing the export. These changes passed locally, with 743 tests passing and 24 skipped. They still need hosted tests.
 - On this Mac all three 300-card runs opened in 101–146 ms with a 95th percentile frame interval of 16.7–16.8 ms. Both hosted Macs measured 66.7 ms while scrolling despite a 16.6 ms idle interval. Kept the 34 ms limit and added a plain scrolling comparison. Windows also ran out of network buffers and reached the 15-minute job limit. Nobody tried these layouts or scrolling on a hosted machine by hand.
 
+### First two domains and private checks
+
+- The first zones attempt reached record creation. Reading back the servers and rolling back both need a query logging permission. Nothing was delegated. L1 now keeps .cc at Spaceship, omits it from certificate validation and redirects, and flags any change to its expected delegation. The public check returned 2 for .dev and .org waiting, with .cc marked later.
+- Both isolated hosted Mac checks measured 66.6–66.7 ms even on plain scrolling. Only the frame comparison is unmeasurable when that same run misses 34 ms on a plain page. The one-second opening limit still applies. Both isolated Windows checks passed, as did the Linux page checks for project looks.
+- With extra letter spacing the Linux result section still reached 714 pixels and the mobile notice 70. Adjusted spacing again. Local checks measured 640 and 53 respectively in light and dark at 992 and 375 pixels. No person tried these layouts.
+
 ### Not done
 
-No requested step was declined. Passing private builds, public access and settings, private reporting, npm releases, Pages, DNS deployment, name server changes, live redirects and public installation checks are pending.
+No requested step was declined. L2 takes the .cc delegation, certificate and redirects. Passing private builds, recovery of the failed DNS stack, later permissions, name server changes, verified ownership, public access and settings, private reporting, npm releases, Pages, live redirects and public install checks are pending. No one has tested the public route by hand.

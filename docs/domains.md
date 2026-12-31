@@ -1,6 +1,6 @@
-# Point the three AgentTales domains
+# Point the AgentTales domains
 
-**Do step 0 today.** Steps 1–10 are for launch (L1), with the owner's go-ahead. Allow about 20 minutes at the keyboard, with pauses that can last days. Times are estimates unless a provider is cited. The template has only been checked offline. Run the step 0 check after each step. From step 3 use the stack’s Check command instead.
+**Do step 0 today.** Steps 1–10 are for launch (L1), with the owner's go-ahead. Allow about 20 minutes at the keyboard, with pauses that can last days. Times are estimates unless a provider is cited. L1 connects .dev and .org. Leave .cc on Spaceship for L2. The third hosted zone is reserved and billed, with no web records. Run the step 0 check after each step. From step 3 use the stack’s Check command instead.
 
 ## 0 · Make the names safe now
 
@@ -14,7 +14,7 @@ Check all three names in Spaceship. If they use Spaceship's own servers and the 
 
 **If Amazon servers refuse the domain**, this can be a [dangling delegation](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/protection-from-dangling-dns.html). Someone else could gain control. If DNSSEC is on, ask Spaceship support to clear the old DS records and leave the current servers in place until the wait below has elapsed.
 
-For an emergency return before a stack exists, use the corresponding line below on the Mac. In the answer section, a DS record means it is still signed. Only start the 24-hour wait for that domain when the authoritative reply shows `status: NOERROR`, `aa` in the flags and `ANSWER: 0`. For a timeout, missing authority or a longer lifetime, check with support first. Repeat before switching.
+For an emergency return before a stack exists, use the corresponding line below on the Mac. In the answer section, a DS record means it is still signed. Only start the wait in step 4 for that domain when the authoritative reply shows `status: NOERROR`, `aa` in the flags and `ANSWER: 0`. For a timeout, missing authority or a longer lifetime, check with support first. Repeat before switching.
 
 ```sh
 dig @ns-tld1.charlestonroadregistry.com agenttales.dev DS +norecurse
@@ -24,15 +24,15 @@ dig @ac1.nstld.com agenttales.cc DS +norecurse
 
 Only for domains with refusing servers, open [Spaceship Advanced DNS](https://www.spaceship.com/knowledgebase/connect-domain-custom-nameservers/) from the link in that guide. Choose **the affected domain → Nameservers → Change**, select Spaceship's own default servers and confirm. Check **agenttales.dev**, **agenttales.org** and **agenttales.cc** separately. The exact default label is behind sign-in. This takes a few minutes and needs no AWS account. Never restore the original four.
 
-Check that Spaceship shows its own servers and run the command again. Expect **waiting** for name servers on all three. That means no Amazon delegation, so confirm the actual provider in Spaceship. If already safely delegated to your own zones, keep them and compare against the stack as in step 3.
+Check that Spaceship shows its own servers and run the command again. Expect **waiting** for .dev and .org and **later** for .cc. That means no Amazon delegation, so confirm the actual provider in Spaceship. If already safely delegated to your own zones, keep them and compare against the stack as in step 3.
 
-**Reading the check.** Follow the named lines at each step. Later lines can wait. A wrong line needs attention. If the tool couldn't look, retry with unrestricted DNS and web access before trusting that line. Exit codes are 0 for all right, 1 for anything wrong and 2 otherwise. The tool reads registry data and asks each Amazon server directly. Cached answers can lag by [up to 48 hours](https://www.spaceship.com/knowledgebase/connect-domain-custom-nameservers/).
+**Reading the check.** Follow the named lines at each step. Later lines can wait. A wrong line needs attention. If the tool couldn't look, retry with unrestricted DNS and web access before trusting that line. Exit codes are 0 for all right apart from **later** on .cc, 1 for anything wrong and 2 otherwise. The tool reads all three registries and asks the .dev and .org Amazon servers directly. For .cc it accepts only the two current Spaceship servers, launch1.spaceship.net and launch2.spaceship.net. Investigate any change, including a partial Amazon delegation. Cached answers can lag by [up to 48 hours](https://www.spaceship.com/knowledgebase/connect-domain-custom-nameservers/).
 
 ## 1 · Prepare the accounts
 
 Start before the site opens. Use the approved GitHub login throughout. You need access to the owner’s Pages settings for verification and repository admin access later. Check for existing services as in step 4 before spending money. If the names are unused, the owner can start step 4’s DNSSEC wait now. Leave the name servers alone.
 
-Sign in to the intended AWS account with a non-root identity. Use temporary access for the launch. The broad managed policies covering the work are [AmazonRoute53FullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonRoute53FullAccess.html), [CloudFrontFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudFrontFullAccess.html), [AWSCertificateManagerFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCertificateManagerFullAccess.html), [AWSCloudFormationFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCloudFormationFullAccess.html) and [AWSCloudShellFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCloudShellFullAccess.html). Prefer narrower equivalent rights if available.
+Sign in to the intended AWS account with a non-root identity. Use temporary access for the launch. The broad managed policies covering the work are [AmazonRoute53FullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonRoute53FullAccess.html), [CloudFrontFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudFrontFullAccess.html), [AWSCertificateManagerFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCertificateManagerFullAccess.html), [AWSCloudFormationFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCloudFormationFullAccess.html) and [AWSCloudShellFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCloudShellFullAccess.html). Use only the approved scoped permissions. Include `route53:ListQueryLoggingConfigs` for CloudFormation reads of hosted zones. Without it the stack can create records but fail to return the name servers or roll back.
 
 Choose one Bash session for the AWS commands. CloudFront [needs its certificate in us-east-1](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html).
 
@@ -66,7 +66,7 @@ read -rp 'GitHub TXT value: ' code
 
 ## 3 · Create only the zones and proof
 
-**Billing starts here.** See [monthly cost](#monthly-cost) before running this. Create the zones on or after 1 January 2027 UTC. Creating them at the end of December would incur a full month’s charge and another on the first.
+**Billing starts here.** See [monthly cost](#monthly-cost) before running this. Creating three zones on 31 December costs up to $1.50 extra once, with another month billed on 1 January. Confirm the extra cost before starting early.
 
 ```sh
 aws cloudformation deploy --region us-east-1 --stack-name agenttales-domains --template-file domains.yml \
@@ -75,9 +75,9 @@ aws cloudformation describe-stacks --region us-east-1 --stack-name agenttales-do
   --query 'Stacks[0].Outputs[].[OutputKey,OutputValue]' --output text
 ```
 
-Expect success in a few minutes. Keep the outputs. **DevServers**, **OrgServers** and **CcServers** each list four servers. Copy the full **Check** value starting with `node` to the Mac terminal in the repository. Reuse that exact command for every subsequent check. It compares the registry with your new servers and inspects them even before delegation.
+Expect success in a few minutes. Keep the outputs. **DevServers**, **OrgServers** and **CcServers** each list four servers. Copy the full **Check** value starting with `node` to the Mac terminal in the repository. Reuse that exact command for every subsequent check. It checks the new .org and .dev servers even before delegation. Save CcServers for L2. Do not use them at Spaceship yet.
 
-Expect **mail** and **no wildcard** right for all three and **ownership** right for .dev. Name servers should still say waiting. Confirm the challenge TXT value matches step 2 in [Route 53 → Hosted zones](https://console.aws.amazon.com/route53/v2/hostedzones). The checker can see a challenge but cannot see GitHub's verification status. Leave the TXT in place.
+Expect **mail** and **no wildcard** right for .dev and .org and **ownership** right for .dev. Name servers should still say waiting. Confirm the challenge TXT value matches step 2 in [Route 53 → Hosted zones](https://console.aws.amazon.com/route53/v2/hostedzones). The checker can see a challenge but cannot see GitHub's verification status. Leave the TXT in place.
 
 If any deploy fails, read the first failure in the stack's **Events**. Wait for rollback. A failed update normally leaves the last working stage. If initial creation ends at `ROLLBACK_COMPLETE`, confirm nothing points there, delete the failed stack, check step 1 again for retained hosted zones and retry after fixing the cause. If rollback fails, stop and resolve the failed resource in Events first.
 
@@ -87,13 +87,13 @@ Save a copy of the current records for each name, including mail and verificatio
 
 In [Spaceship Advanced DNS](https://www.spaceship.com/application/advanced-dns-application/) select each domain and **turn off DNSSEC** if enabled. Choose **DNSSEC → Disable** and confirm. Keep the current name servers in place. If the control is unavailable, ask Spaceship support to remove the registry DS records before the move to unsigned zones.
 
-Run **Check** until all three name server lines say waiting without a DNSSEC warning. The registry report and DNS can disagree during the change. Also run the three `dig` commands in step 0. Each must show `status: NOERROR`, the `aa` flag and `ANSWER: 0`. If the checks disagree, leave the servers alone and retry later.
+Run **Check** until the .dev and .org name server lines say waiting without a DNSSEC warning. The registry report and DNS can disagree during the change. Also run the corresponding `dig` commands in step 0 for each name being moved. Repeat for every server returned by `dig +short NS dev.` and `dig +short NS org.` respectively. Each must show `status: NOERROR`, the `aa` flag and `ANSWER: 0`. If the checks disagree, leave the servers alone and retry later.
 
-Record the time both checks first pass for all three names. From then **wait at least 24 hours** for cached DS records to expire. On 30 December 2026 the authoritative lifetimes were 1,800 seconds for .dev, 3,600 for .org and 86,400 for .cc. If the provider quotes a longer lifetime, wait that long. Repeat both checks before switching.
+Record when both checks first pass for each domain separately. **Wait** for its previous DS lifetime to expire. On 30 December the lifetimes were **30 minutes** for .dev, **1 hour** for .org and **24 hours** for .cc. Use any longer lifetime the provider gives. Repeat both checks immediately before each switch. Leave .cc at Spaceship until L2. Its wait does not delay the other two.
 
-In [Spaceship Advanced DNS](https://www.spaceship.com/knowledgebase/connect-domain-custom-nameservers/) select each domain → **Nameservers → Change → Custom nameservers**. Replace the list, one server per field. Use DevServers for .dev, OrgServers for .org and CcServers for .cc. Omit any final dots. Use **+ Add nameserver** as needed, then **Save nameserver settings**. Stop on any unexpected warning about lost connections. Confirm each change.
+In [Spaceship Advanced DNS](https://www.spaceship.com/knowledgebase/connect-domain-custom-nameservers/) select each domain → **Nameservers → Change → Custom nameservers**. Replace the list, one server per field. Use DevServers for .dev and OrgServers for .org only. Omit any final dots. Use **+ Add nameserver** as needed, then **Save nameserver settings**. Stop on any unexpected warning about lost connections. Confirm each change.
 
-Allow minutes for registry updates and up to 48 hours for old answers to expire. Run **Check** until **name servers** is right on all three and step 3's records remain right. For a mismatch compare the four entries again. For a refusal return to step 0. Leave the zones in place throughout.
+Allow minutes for registry updates and up to 48 hours for old answers to expire. Run **Check** until **name servers** is right on .dev and .org and step 3's records remain right. For a mismatch compare the four entries again. For a refusal return to step 0. Leave the zones in place throughout.
 
 ## 5 · Verify on GitHub
 
@@ -130,16 +130,16 @@ Browsers require HTTPS on .dev. There is no HTTP fallback during issuance. [GitH
 
 If stuck after a day, confirm the DNS check in GitHub and repeat checks 4–7. To restart issuance safely, withdraw site records first as below, keep verification, remove the custom domain and repeat steps 6–8.
 
-## 9 · Turn on the other four redirects
+## 9 · Turn on the two .org redirects
 
-Run **Check** again. Require all three **name servers** right and every .dev line right. Otherwise AWS can wait for a certificate that cannot be issued.
+Run **Check** again. Require **name servers** right for .dev and .org and every .dev line right. Otherwise AWS can wait for a certificate that cannot be issued.
 
 ```sh
 aws cloudformation deploy --region us-east-1 --stack-name agenttales-domains --template-file domains.yml \
   --parameter-overrides Stage=redirects GitHubOwner="${owner:?repeat step 2}" GitHubChallenge="${code:?repeat step 2}"
 ```
 
-Allow 15–45 minutes. Watch stack Events and [Certificate Manager](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates). Expect validation of both names and both www names, then **Issued**, then CloudFront deployment and **UPDATE_COMPLETE**. Leave validation CNAMEs in place for renewals. If validation stalls, compare those records in Route 53 with ACM and recheck step 4. [ACM times out after 72 hours](https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html). To abort an update still in `UPDATE_IN_PROGRESS`, use a second session with the same profile and repeat the identity check.
+Allow 15–45 minutes. Watch stack Events and [Certificate Manager](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates). Expect validation of agenttales.org and www.agenttales.org, then **Issued**, then CloudFront deployment and **UPDATE_COMPLETE**. Leave validation CNAMEs in place for renewals. If validation stalls, compare those records in Route 53 with ACM and recheck step 4. [ACM times out after 72 hours](https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html). To abort an update still in `UPDATE_IN_PROGRESS`, use a second session with the same profile and repeat the identity check.
 
 ```sh
 aws cloudformation cancel-update-stack --region us-east-1 --stack-name agenttales-domains
@@ -149,9 +149,9 @@ Wait for `UPDATE_ROLLBACK_COMPLETE`, check the site again and fix the cause befo
 
 ## 10 · Check the result
 
-Expect every line of **Check** right. The checker tests the HTTPS home page, www on .dev over HTTPS and the four other redirects over both HTTP and HTTPS. Each redirect must give a single 301 keeping `/a%20check/x?y=%2F&z=1` exactly. It samples one IPv4 address per host and checks IPv6 records in DNS.
+Expect **Check** to exit 0 with .cc marked **later** and every other line right. The checker tests the HTTPS home page, www on .dev over HTTPS and both .org redirects over both HTTP and HTTPS. Each redirect must give a single 301 keeping `/a%20check/x?y=%2F&z=1` exactly. It samples one IPv4 address per host and checks IPv6 records in DNS.
 
-Allow two minutes. Open [the site](https://agenttales.dev/) and [a redirected link](https://www.agenttales.cc/?from=cc) in a private window. Expect the same site at agenttales.dev with the query intact. Retry after caches expire if Check passes first. Remove any temporary AWS access.
+Allow two minutes. Open [the site](https://agenttales.dev/) and [a redirected link](https://www.agenttales.org/?from=org) in a private window. Expect the same site at agenttales.dev with the query intact. Retry after caches expire if Check passes first. Remove any temporary AWS access.
 
 ## Going back
 
@@ -164,10 +164,10 @@ aws cloudformation describe-stacks --region us-east-1 --stack-name agenttales-do
   --query "Stacks[0].[StackStatus,Parameters[?ParameterKey=='Stage'].ParameterValue | [0]]" --output text
 ```
 
-1. **Only from `redirects`** repeat the deploy in step 7 to stop the four redirects. Wait for `UPDATE_COMPLETE` and **redirect records** waiting. CloudFront removal can take tens of minutes. Browsers may remember our 301 for an hour.
+1. **Only from `redirects`** repeat the deploy in step 7 to stop both .org redirects. Wait for `UPDATE_COMPLETE` and **redirect records** waiting. CloudFront removal can take tens of minutes. Browsers may remember our 301 for an hour.
 2. **Only from `site`** repeat just the deploy in step 3 to withdraw site records. Wait for `UPDATE_COMPLETE`, then continue at item 3.
 3. **Already at `zones`** or just arrived here? If the repository still has a custom domain, confirm **site records** waiting and allow at least five minutes from confirmed withdrawal for old addresses to expire. Only then remove the custom domain in repository Pages settings. Confirm the original github.io site opens again. Keep profile verification and the TXT. If you stop here the zones still cost money.
-4. **Leave Route 53 altogether from `zones`.** Save the TXT name and value while the stack exists. To keep verification, copy the GitHub TXT to Spaceship before switching back. Confirm any records there are safe to reactivate. Restore Spaceship's own servers on each name as in step 0. Confirm in Spaceship and run the bare command from step 0. Wait for all three **name servers** lines to say waiting and another 48 hours for caches. Only then delete the stack. Keep DNSSEC off while using these unsigned zones. Once the 48 hours have passed and Spaceship alone serves the names, restore its default DNSSEC if it hasn't done so automatically.
+4. **Leave Route 53 altogether from `zones`.** Save the TXT name and value while the stack exists. To keep verification, copy the GitHub TXT to Spaceship before switching back. Confirm any records there are safe to reactivate. Restore Spaceship's own servers on each name as in step 0. Confirm in Spaceship and run the bare command from step 0. Wait for the .dev and .org **name servers** lines to say waiting and .cc to say later and another 48 hours for caches. Only then delete the stack. Keep DNSSEC off while using these unsigned zones. Once the 48 hours have passed and Spaceship alone serves the names, restore its default DNSSEC if it hasn't done so automatically.
 
 ```sh
 aws cloudformation delete-stack --region us-east-1 --stack-name agenttales-domains

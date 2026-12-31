@@ -100,7 +100,7 @@ Built beside 0.2 to 0.4 and opened with them.
 - A second page with every feature, each with an example: a picture, a short film or real output
 - The demo, running in the browser with nothing to install
 - Links both ways between the site, GitHub, npm, the live demo, the guides, releases, issues and each board's own site, kept in one list
-- agenttales.org, agenttales.cc and every `www.` lead to agenttales.dev. The owner registered all three at Spaceship on 29 December 2026. Their DNS moves to his Route 53 in stages, from a template prepared by card S5
+- L1 sends agenttales.org and both `www.` names to agenttales.dev. After both DNSSEC checks clear, allow 30 minutes for .dev and 1 hour for .org before switching. Leave agenttales.cc at Spaceship. L2 adds it and its www after its own 24-hour wait. See [the DNS guide](domains.md)
 - Plain HTML on GitHub Pages. No tracking, cookies, sign-up or price. Only made-up projects in the pictures
 
 **Shown by:** every feature is on the site with an example, every sentence is true of what can be installed that day, and every link works.
