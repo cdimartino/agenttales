@@ -1,0 +1,92 @@
+/* Only the five parts below receive a sheet. The live line and forms have their own paper. */
+.dressed{--gutter:max(22px,calc((100% - 1096px)/2))}
+.dressed main{max-width:none;padding:0}
+.dressed main>section,.dressed #live{padding:28px var(--gutter);background:var(--bg)}
+.dressed #live{margin:0;display:block;padding-block:9px;font:14px/1.5 system-ui;color:var(--soft);border-bottom:1px solid var(--line)}
+.dressed #live.bad{color:#8c1d18;background:white}
+#look-note{font-size:14px;padding-block:24px;color:var(--soft);overflow-wrap:anywhere}
+.look-part,#box{--bg:var(--page);--tile:var(--panel);font-family:var(--body);color:var(--ink);overflow-wrap:anywhere}
+.look-part{contain:layout paint style!important;position:relative!important;isolation:isolate!important}
+.look-part.band{--bg:var(--band);--ink:var(--band-ink)!important;--soft:var(--band-ink)!important;--link:var(--band-ink)!important;--tile:var(--band)}
+.look-part .steps i{border:1px solid var(--ink);background:var(--bg)}
+.look-part .steps .p{background:var(--ink)}
+.look-part.band .pic:has(span){--tile:var(--band-ink);--ink:var(--band)}
+.look-part :is(h1,h2,h3),#box h2{font-family:var(--head)}
+header.look-part h1{color:var(--title);font-weight:var(--heading-weight)}
+.look-part h2{font-weight:var(--heading-weight);letter-spacing:var(--spacing);width:fit-content;max-width:100%;rotate:var(--tilt);margin-block:12px}
+.look-part[data-heading-size=large] h2{font-size:clamp(26px,4vw,36px)}
+.look-part[data-heading-size=large] h1{font-size:clamp(34px,6vw,64px)}
+.look-part[data-heading=label] h2{background:var(--label);color:var(--label-ink);padding:6px 16px;border:4px solid var(--ink);box-shadow:5px 5px var(--ink);margin-bottom:20px}
+.look-part[data-heading=line] h2{border-bottom:4px solid currentColor;padding-bottom:4px}
+.look-part[data-heading=mark] h2::before{content:"";display:inline-block;width:1em;height:1em;background:var(--mark) center/contain no-repeat;margin-right:.35em;vertical-align:bottom}
+.look-part:not([data-heading=label]) h2{border-radius:0!important}
+@keyframes sway{to{translate:0 -2px}}
+[data-motion=drift] .banner,[data-motion=bob][data-heading=mark] h2::before{animation:sway 3s ease-in-out infinite alternate}
+.look-part .shipped li{padding:0 6px 6px}
+.look-part .slats{margin-bottom:12px}
+.look-part a,#box a{color:var(--link)}
+.look-part .slats i{font-family:var(--figures)}
+/* One band stays visible even when the look paints the tile in the ink colour. */
+.look-part :focus-visible,#box :focus-visible{box-shadow:0 0 0 3px white!important;outline:3px solid black!important;outline-offset:3px!important;clip-path:none!important}
+header.look-part{--bg:var(--top);color:var(--top-ink);--ink:var(--top-ink)!important;--link:var(--top-ink)!important;background:var(--top);padding:0}
+header.look-part .fig.you .slats i{background:#ffb45c!important}
+header.look-part .fig{flex:none;max-width:100%}
+header.look-part .links a{max-width:100%}
+header.look-part .in{position:relative;padding-block:26px;z-index:1}
+.banner{display:block;width:100%;height:var(--height);object-fit:cover}
+@media(min-width:900px){
+  [data-place=behind] .banner,[data-place=beside] .banner{position:absolute;inset:0 0 0 auto;height:100%;width:50%}
+  [data-place=behind] .banner{mask-image:linear-gradient(90deg,transparent,black 38%)}
+  header.look-part:is([data-place=beside],[data-place=behind]) .in{min-height:var(--height);padding-right:calc(min(50vw,570px) + 28px)}
+}
+@media(max-width:760px){.banner{max-height:200px}}
+header.look-part:not([data-place=""]) .in{background:none}
+header.look-part[data-place=""]::before{content:"";position:absolute;inset:0 0 0 45%;mask-image:linear-gradient(90deg,transparent,#000);opacity:.22;background:var(--pattern,none);background-size:36px 36px}
+[data-pattern="0"]{--pattern:radial-gradient(circle,#fff 2px,transparent 3px)}
+[data-pattern="1"]{--pattern:linear-gradient(55deg,transparent 47%,white 48% 51%,transparent 52%)}
+[data-pattern="2"]{--pattern:radial-gradient(circle,transparent 48%,#fff 50% 53%,transparent 55%)}
+[data-pattern="3"]{--pattern:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)}
+[data-pattern="4"]{--pattern:repeating-linear-gradient(-35deg,white 0 1px,transparent 1px 10px)}
+[data-pattern="5"]{--pattern:conic-gradient(from 45deg,#fff 25%,transparent 0 75%,#fff 0)}
+/* Nothing leaves a project's own row. Rows have room for any ordinary letter, so labels are never cut. */
+#you .ask{overflow:clip}
+#you .choices>*{overflow:clip}
+.projects li,#you .rows li,#omitted li,#others li{overflow:clip;padding-inline:7px;margin-inline:-7px}
+.projects li{padding-block:7px}
+.projects li>a{padding-block:11px}
+#others li{padding-block:7px;margin-block:-7px}
+.projects a:has(.sample){grid-template-columns:102px 1fr 260px;overflow-wrap:anywhere}
+.sample{background:var(--top);border-radius:7px;display:flex;align-items:center;justify-content:center;gap:4px;height:64px;position:relative}
+.sample[data-pattern]::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--pattern);background-size:18px 18px;opacity:.32}
+.sample img{width:26px;height:26px;object-fit:contain}
+.sample .swatches{position:relative;display:flex;align-items:center;gap:4px;padding:4px;background:var(--page);border-radius:5px}
+.sample .c{width:15px;height:20px}
+@media(max-width:760px){.projects a:has(.sample){grid-template-columns:1fr}.sample{width:98px;height:38px}}
+
+[data-frame=card] .shipped li,[data-frame=print] .shipped li{background:var(--tile);padding:14px;border-radius:12px}
+[data-frame=print] .shipped li{border-radius:0;box-shadow:0 3px 9px #0003;border:1px solid var(--line)}
+[data-frame=print] .pic,[data-frame=tape] .pic{border-radius:0}
+[data-frame=tape] .shipped li{position:relative;border:1px solid var(--line);padding:10px}
+[data-frame=tape] .shipped li::before{content:"";position:absolute;top:-6px;left:36%;width:28%;height:15px;rotate:-5deg;background:#dec78cd9;pointer-events:none}
+[data-frame=screen] .pic{border:5px solid var(--ink);border-top-width:16px}
+[data-frame=tag] .shipped b{border-left:5px solid var(--accent);padding-left:10px}
+[data-frame=tag] .pic{border-radius:16px 2px 2px 2px;box-shadow:0 3px var(--ink)}
+.sample[data-shape=rack] .c{border-radius:50%;height:15px}
+.sample[data-shape=wall] .c{rotate:-7deg}
+.sample[data-shape=tiles] .c{box-shadow:0 3px 0 var(--ink)}
+.reduce-motion .look-part *,.reduce-motion .look-part *::before,.reduce-motion .look-part *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.look-part *,.look-part *::before,.look-part *::after{animation:none!important;transition:none!important}}
+.look-part .c,.look-part .pic{isolation:isolate!important;overflow:hidden!important}
+.look-part .pic{position:relative!important}
+.look-part .c::before,.look-part .pic::before,.look-part .pic::after{pointer-events:none!important;z-index:-1!important}
+.look-part .c::after{pointer-events:none!important}
+#map .waiting::after{content:"?"!important;position:absolute!important;inset:auto!important;opacity:1!important;transform:none!important;animation:none!important;color:var(--on-waiting)!important;background:var(--waiting)!important}
+#map .c :is(.n,.t){z-index:1}
+#map .c:focus-visible{opacity:1!important;filter:none!important;animation:none!important}
+.look-part .pic span{position:relative;background:var(--tile);color:var(--ink)}
+
+#look-note .invite{border-top:1px solid var(--line);padding-top:20px;margin-bottom:14px}
+#look-note .invite h2{font-size:22px;color:var(--ink);margin:16px 0 4px}
+#look-note .invite code{display:block;max-width:80ch;line-height:1.55;padding:14px;margin:14px 0;color:var(--ink)}
+#look-note .invite button{background:var(--done);color:var(--bg);border-color:var(--done);margin-right:12px}
+#look-note .invite button:hover{text-decoration:underline}

@@ -1,0 +1,1 @@
+{ "name": "agenttales", "description": "Skills for showing finished work and making project pages in AgentTales.", "owner": { "name": "Chris DiMartino" }, "plugins": [{ "name": "agenttales", "source": "./", "description": "Teaches agents to save what each finished task delivered, so that AgentTales can show it." }] }

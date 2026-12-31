@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>AgentTales · Every feature</title>
+  <meta name="description" content="Explore AgentTales by feature, from the gallery and project map to supported boards and commands. See what works today and what is coming.">
+  <link rel="canonical" data-link="features" href="https://agenttales.dev/features.html">
+  <meta property="og:title" content="AgentTales · Every feature">
+  <meta property="og:description" content="Explore AgentTales by feature, from the gallery and project map to supported boards and commands. See what works today and what is coming.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" data-link="features" content="https://agenttales.dev/features.html">
+  <meta property="og:image" data-link="share" content="https://agenttales.dev/pictures/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AgentTales asks what your agents did last night. Ridgeline shows seven finished cards and asks when to stop sharing a walker’s location.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="pictures/icon.png">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">AgentTales</a>
+    <a href="features.html" aria-current="page">Features</a>
+    <a href="demo/">Demo</a>
+    <a data-link="guides" href="https://github.com/cdimartino/agenttales/tree/main/docs/guide">Guides</a>
+    <a data-link="github" href="https://github.com/cdimartino/agenttales">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+    <div class="wrap heading">
+      <h1>Every feature</h1>
+      <p>Pick a feature to see how it works. Filled cells work today. Outlined ones are coming.</p>
+      <div class="score">
+        <div><span id="works">55</span> work today</div>
+        <div><span id="coming">2</span> to come</div>
+      </div>
+    </div>
+    <div class="wrap directory">
+      <h2>Find a feature</h2>
+      <div class="row">
+        <strong>What was shipped</strong>
+        <div class="cells">
+          <a href="#gallery" class="ready">Pictures, films and sounds</a>
+          <a href="#words" class="ready">Plain words</a>
+          <a href="#sound" class="ready">Trail sounds</a>
+          <a href="#filters" class="ready">Gallery filters</a>
+          <a href="#keys" class="ready">Arrow keys</a>
+          <a href="#sources" class="ready">Automatic picks and pull requests</a>
+          <a href="#better" class="ready">Better automatic pictures</a>
+        </div>
+      </div>
+      <div class="row">
+        <strong>Waiting for you</strong>
+        <div class="cells">
+          <a href="#questions" class="ready">Questions and their history</a>
+          <a href="#reply" class="ready">Answers and drafts</a>
+          <a href="#choices" class="ready">Choice buttons</a>
+          <a href="#receipts" class="ready">Delivery and repeat protection</a>
+          <a href="#sign-off" class="ready">Sign-off links</a>
+          <a href="#feedback" class="ready">Feedback to the backlog</a>
+        </div>
+      </div>
+      <div class="row">
+        <strong>The whole board</strong>
+        <div class="cells">
+          <a href="#score" class="ready">Project figures</a>
+          <a href="#progress" class="ready">Work in progress</a>
+          <a href="#cells" class="ready">Card map by plan</a>
+          <a href="#next" class="ready">Work to come</a>
+          <a href="#looks" class="ready">Project looks</a>
+          <a href="#look-made" class="ready">Have a look made</a>
+          <a href="#look-commands" class="ready">Look commands</a>
+        </div>
+      </div>
+      <div class="row">
+        <strong>All projects</strong>
+        <div class="cells">
+          <a href="#list" class="ready">One project list</a>
+          <a href="#meters" class="ready">Progress bars and totals</a>
+          <a href="#search" class="ready">Find and sort boards</a>
+          <a href="#hidden" class="ready">Hidden boards</a>
+          <a href="#failures" class="ready">Separate board errors</a>
+          <a href="#menu" class="ready">Menu bar app</a>
+        </div>
+      </div>
+      <div class="row">
+        <strong>Boards</strong>
+        <div class="cells">
+          <a href="#kangentic" class="ready">Kangentic</a>
+          <a href="#backlog" class="ready">Backlog.md</a>
+          <a href="#file" class="ready">agenttales.json</a>
+          <a href="#beads" class="ready">Beads</a>
+          <a href="#task-master" class="ready">Task Master</a>
+          <a href="#github" class="ready">GitHub Issues and Projects</a>
+          <a href="#follow" class="ready">Updates</a>
+          <a href="#last" class="ready">The last good copy</a>
+          <a href="#reader" class="ready">Adding a reader</a>
+        </div>
+      </div>
+      <div class="row">
+        <strong>How agents help</strong>
+        <div class="cells">
+          <a href="#save" class="ready">Saving a result</a>
+          <a href="#worktrees" class="ready">Git worktrees</a>
+          <a href="#skill" class="ready">Reporting skill</a>
+          <a href="#ask" class="ready">Needs you</a>
+          <a href="#find" class="ready">Attachments, commits and summaries</a>
+          <a href="#import" class="ready">Importing earlier results</a>
+        </div>
+      </div>
+      <div class="row">
+        <strong>Commands</strong>
+        <div class="cells">
+          <a href="#first" class="ready">First run</a>
+          <a href="#open" class="ready">Open and demo</a>
+          <a href="#port" class="ready">Port and browser options</a>
+          <a href="#add" class="ready">Add and remove</a>
+          <a href="#status" class="ready">Status and JSON</a>
+          <a href="#doctor" class="ready">Doctor, help and version</a>
+          <a href="#report" class="ready">Problem report</a>
+          <a href="#login" class="ready">Start at login</a>
+          <a href="#browser-demo" class="ready">Browser demo</a>
+          <a href="#npm" class="planned">Coming · Run with npx</a>
+        </div>
+      </div>
+      <div class="row">
+        <strong>Private and comfortable</strong>
+        <div class="cells">
+          <a href="#local" class="ready">Local connection</a>
+          <a href="#node" class="ready">Node alone</a>
+          <a href="#lock" class="ready">Read-only mode</a>
+          <a href="#screens" class="ready">Light, dark and narrow views</a>
+          <a href="#keyboard" class="ready">Keyboard controls</a>
+          <a href="#platforms" class="planned">Coming · Windows and Linux testing</a>
+        </div>
+      </div>
+    </div>
+    <section class="group"><div class="wrap">
+      <h2>What was shipped</h2>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+          <source media="(prefers-color-scheme: dark)" srcset="pictures/show/ridgeline-open-dark.webp">
+          <img loading="lazy" src="pictures/show/ridgeline-open.webp" width="1472" height="1534" alt="A day out on one charge. The chart shows that an eight hour walk now uses 11% of the battery, down from 34%.">
+        </picture>
+        <figure>
+          <video controls muted playsinline preload="none" src="pictures/show/following-a-route.mp4" poster="pictures/show/following-a-route.webp" width="960" height="600" aria-label="Following a route" aria-describedby="route"></video>
+          <figcaption id="route">An arrow follows the route up Hollin Pike. The chart below shows how much climbing is left. The film is silent.</figcaption>
+        </figure>
+        </div>
+        <div>
+          <article class="works" id="gallery"><h3>Pictures, films and sounds</h3>
+            <p>Open a result to see its pictures at full size, play a film or listen to a sound. Each file can have its own caption.</p>
+          </article>
+          <article class="works" id="words"><h3>Plain words</h3>
+            <p>Even a card without pictures has a place in the gallery. Read what changed and what still needs trying.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <figure>
+          <audio controls preload="none" src="pictures/off-route.wav" aria-label="Off the route" aria-describedby="trail-alert"></audio>
+          <figcaption id="trail-alert">In Ridgeline, two falling notes mean you’ve left the route.</figcaption>
+        </figure>
+        </div>
+        <div>
+          <article class="works" id="sound"><h3>Trail sounds</h3>
+            <p>Try a sound from Ridgeline. In the viewer you can play each clip separately.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/gallery-dark.webp">
+            <img loading="lazy" src="pictures/gallery.webp" width="1110" height="1970" alt="Ridgeline has eight results, four with media and four in words. Buttons above the gallery select either set.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="filters"><h3>Gallery filters</h3>
+            <p>When the gallery has both kinds, switch between all results, those with media and those in words. Show more to see older work.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <figure>
+            <video controls muted playsinline preload="none" src="pictures/results.mp4" poster="pictures/results.webp" width="960" height="660" aria-label="Moving between results" aria-describedby="results-caption"></video>
+            <figcaption id="results-caption">Open the offline map, press Right twice to reach the daylight warning, Left to revisit the trail sounds and Escape to close. This film is silent.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <article class="works" id="keys"><h3>Arrow keys</h3>
+            <p>Use Left for a newer result and Right for an older one, or use the buttons. Escape closes the viewer.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/picked-dark.webp">
+            <img loading="lazy" src="pictures/picked.webp" width="894" height="990" alt="Sounds for the trail links to pull request 27 and says the two sounds were picked automatically.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="sources"><h3>Automatic picks and pull requests</h3>
+            <p>The viewer says when it picked files automatically. It links to the pull request when the board supplies one.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/looking-dark.webp">
+            <img loading="lazy" src="pictures/looking.webp" width="840" height="165" alt="The gallery is still looking for pictures. Three of eight finished cards have been checked.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="better"><h3>Better automatic pictures</h3>
+            <p>AgentTales looks through attachments and commits for recent, distinct views. You can see its progress as the gallery fills.</p>
+          </article>
+        </div>
+      </div>
+    </div></section>
+    <section class="group"><div class="wrap">
+      <h2>Waiting for you</h2>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/question-dark.webp">
+            <img loading="lazy" src="pictures/question.webp" width="744" height="1250" alt="Ridgeline asks when to stop sharing a walker’s location. The expanded message explains why the agent recommends eight hours.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="questions"><h3>Questions and their history</h3>
+            <p>See the question first, how long it has waited if known, and the agent’s full message when available.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/draft-dark.webp">
+            <img loading="lazy" src="pictures/draft.webp" width="744" height="807" alt="After a reload the unsent reply still says “Eight hours, with a reminder before it stops.”">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="reply"><h3>Answers and drafts</h3>
+            <p>Reply to a Kangentic agent or leave an answer on a Backlog.md task or a Beads issue. With local storage available, the browser remembers unfinished words on this computer.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <figure>
+            <video controls muted playsinline preload="none" src="pictures/answer.mp4" poster="pictures/answer.webp" width="960" height="660" aria-label="Sending a choice" aria-describedby="answer-caption"></video>
+            <figcaption id="answer-caption">The owner chooses Stop after eight hours. A receipt confirms delivery, then Share where I am appears in progress. This film is silent.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <article class="works" id="choices"><h3>Choice buttons</h3>
+            <p>Press a suggested answer to send it, or write your own.</p>
+          </article>
+          <article class="works" id="receipts"><h3>Delivery and repeat protection</h3>
+            <p>See whether the answer went through, was held or could not be confirmed. If the same press reaches the server twice, it reuses the recorded response. Sending again after a reload is a new request.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/sign-off-dark.webp">
+            <img loading="lazy" src="pictures/sign-off.webp" width="744" height="582" alt="Stockwell asks if the shelf labels are legible from two metres away and links to pull request 48 for approval.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="sign-off"><h3>Sign-off links</h3>
+            <p>Follow the link to review the change in its own tool. Approvals happen there.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/feedback-dark.webp">
+            <img loading="lazy" src="pictures/feedback.webp" width="810" height="630" alt="The suggestion to mark drinking water is in the backlog. The receipt says no agent has started.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="feedback"><h3>Feedback to the backlog</h3>
+            <p>Send a note to the Kangentic backlog or save a draft in Backlog.md. Neither starts an agent.</p>
+          </article>
+        </div>
+      </div>
+    </div></section>
+    <section class="group"><div class="wrap">
+      <h2>The whole board</h2>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/figures-dark.webp">
+            <img loading="lazy" src="pictures/figures.webp" width="960" height="704" alt="Switchover has six finished cards, two being worked on, one stopped and four to come.">
+          </picture>
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/progress-dark.webp">
+            <img loading="lazy" src="pictures/progress.webp" width="960" height="693" alt="Saved cards and Disputes are active. Bank transfers has stopped on step one, Replaying.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="score"><h3>Project figures</h3>
+            <p>See how many cards are finished, being worked on, stopped, still to come or waiting for you.</p>
+          </article>
+          <article class="works" id="progress"><h3>Work in progress</h3>
+            <p>See the current step, when it began and whether the board reports an active agent.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/map-dark.webp">
+            <img loading="lazy" src="pictures/map.webp" width="1110" height="1232" alt="The focused cell in Getting home is card 11. Above the map, Share where I am says it is waiting for you.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="cells"><h3>Card map by plan</h3>
+            <p>Point at a cell or focus it for the card’s name and state. Pick a finished card to open the result or a waiting card to jump to the question.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/next-dark.webp">
+            <img loading="lazy" src="pictures/next.webp" width="1110" height="605" alt="Snow and ice layer, Walks with friends and Call for help are next. Other boards links to Stockwell and Switchover.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="next"><h3>Work to come</h3>
+            <p>Read the next card titles. Outlined cells also show planned work that has no card yet.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/show/stockwell-page-dark.webp">
+            <img loading="lazy" src="pictures/show/stockwell-page.webp" width="2400" height="1810" alt="Stockwell’s page has a blue header with shop shelves, its own lettering and a map grouped by Stock, Ordering and Sales.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="looks"><h3>Project looks</h3>
+            <p>Give a project its own colours, lettering, pictures and section names in <code>look.json</code>. Keep it on your computer or run <code>agenttales look share ridgeline</code> to copy your look into the project.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/look-made-dark.webp">
+            <img loading="lazy" src="pictures/look-made.webp" width="744" height="450" alt="A plain page offers a request to copy to an agent. It asks the agent to run agenttales look start ridgeline.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="look-made"><h3>Have a look made</h3>
+            <p>On a plain page, copy the request for your coding agent. The request runs <code>agenttales look start ridgeline</code>. Ask the agent to run <code>agenttales look check ridgeline</code> and show both appearances. Making a look may cost tokens and expose project files to its provider.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="looks">ridgeline (Ridgeline) — a look that came with the project
+…
+ridgeline is turned off.
+ridgeline is on.</pre>
+        </div>
+        <div>
+          <article class="works" id="look-commands"><h3>Look commands</h3>
+            <p>Find the project with <code>agenttales look list</code>. Try <code>agenttales look off ridgeline</code> and <code>agenttales look on ridgeline</code>. Use <code>agenttales look back ridgeline</code> to restore an earlier look.</p>
+          </article>
+        </div>
+      </div>
+    </div></section>
+    <section class="group"><div class="wrap">
+      <h2>All projects</h2>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/projects-dark.webp">
+            <img loading="lazy" src="pictures/projects.webp" width="1170" height="1926" alt="Two questions come first, above the bars for Stockwell, Ridgeline and Switchover. Six cards are in progress and twenty are finished.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="list"><h3>One project list</h3>
+            <p>Open a project from the list. Projects that need you come first, with their questions gathered at the top.</p>
+          </article>
+          <article class="works" id="meters"><h3>Progress bars and totals</h3>
+            <p>Compare finished and ongoing work against the total for each project.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/find-dark.webp">
+            <img loading="lazy" src="pictures/find.webp" width="1104" height="659" alt="The search for “shop” leaves Stockwell, one board out of three. Sort by what needs you, name or last change.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="search"><h3>Find and sort boards</h3>
+            <p>Search by name, tool or description. Sort by name, last change or what needs you.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/not-shown-dark.webp">
+            <img loading="lazy" src="pictures/not-shown.webp" width="744" height="252" alt="Switchover is hidden. Not shown gives the command to bring it back, agenttales add switchover.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="hidden"><h3>Hidden boards</h3>
+            <p>Check Not shown for a hidden board or a missing folder. Use the command there to bring a board back.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/failures-dark.webp">
+            <img loading="lazy" src="pictures/failures.webp" width="1044" height="998" alt="Stockwell reports a JSON error on line one. Ridgeline and Switchover still show their progress bars.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="failures"><h3>Separate board errors</h3>
+            <p>An unreadable board can report a problem while the others keep updating.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-menu>$ AgentTales --list --demo
+…
+"count": 2,
+…
+  "name": "Ridgeline",
+  "group": "Needs you",
+  …
+  "name": "Stockwell",
+  "group": "Needs you",
+  …
+  "name": "Switchover",
+  "group": "Under way",
+  …</pre>
+        </div>
+        <div>
+          <article class="works" id="menu"><h3>Menu bar app</h3>
+            <p>On macOS 15 or later, build the menu bar app from the repository. See how many cards need you and open a project in its own window. The app’s demo report lists Ridgeline and Stockwell under Needs you.</p>
+          </article>
+        </div>
+      </div>
+    </div></section>
+    <section class="group"><div class="wrap">
+      <h2>Boards</h2>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="kangentic">Ridgeline: 1 of 2 done, 1 paused
+  For you: Share where I am</pre>
+        </div>
+        <div>
+          <article class="works" id="kangentic"><h3>Kangentic</h3>
+            <p>Local boards appear automatically. This reader also supports answers and feedback.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="backlog">Watching stockwell (Backlog.md).
+…
+Stockwell: 0 of 0 done</pre>
+        </div>
+        <div>
+          <article class="works" id="backlog"><h3>Backlog.md</h3>
+            <p>Run <code>agenttales add</code> in the project folder. To reply from the page you need the Backlog.md command, version 2 or later, and a project you’ve already opened with it. On Windows in a Git project, reply in Backlog.md itself.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="file">Watching ridgeline (agenttales.json).
+…
+Ridgeline: 8 of 15 done, 2 being worked on, 1 paused
+  For you: Share where I am</pre>
+        </div>
+        <div>
+          <article class="works" id="file"><h3>agenttales.json</h3>
+            <p>Give another tool a way in with a project file of cards, words and local pictures. Add the folder as for Backlog.md.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-quote="docs/guide/beads.md">Watching ridgeline (Beads).
+Look for it on All boards in a few seconds. To open the page, run agenttales</pre>
+        </div>
+        <div>
+          <article class="works" id="beads"><h3>Beads</h3>
+            <p>Follow local issues with <code>bd</code>. Answering a human question closes it. Replies on epics and sign-offs leave a comment. Feedback creates a deferred issue.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="taskmaster">Watching switchover (Task Master).
+…
+switchover: 0 of 1 done</pre>
+        </div>
+        <div>
+          <article class="works" id="task-master"><h3>Task Master</h3>
+            <p>Read tasks from the local <code>.taskmaster</code> folder. Check the directions under a blocked subtask. The connection is read only.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-quote="docs/guide/github.md">Watching ridgeline (GitHub).
+Look for it on All boards in a few seconds. To open the page, run agenttales</pre>
+        </div>
+        <div>
+          <article class="works" id="github"><h3>GitHub Issues and Projects</h3>
+            <p>GitHub stays off until you explicitly add a repository. With <code>gh</code> signed in, create and add <code>~/.agenttales/github/OWNER/REPOSITORY</code> for your repository. Add the Project URL in <code>project.txt</code> for columns. Reply on GitHub.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <figure>
+            <video controls muted playsinline preload="none" src="pictures/live.mp4" poster="pictures/live.webp" width="960" height="660" aria-label="A card finishes" aria-describedby="live-caption"></video>
+            <figcaption id="live-caption">Voice directions finishes without a reload. The count rises from eight to nine and the result appears in the gallery. This film is silent.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <article class="works" id="follow"><h3>Updates</h3>
+            <p>Local card changes usually appear within seconds. GitHub checks normally run about every two minutes. New projects and pictures can take longer.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+          <source media="(prefers-color-scheme: dark)" srcset="pictures/broken-dark.webp">
+          <img loading="lazy" src="pictures/broken.webp" width="900" height="756" alt="A change to the sample Kangentic database triggers an update warning while the last good figures remain visible.">
+        </picture>
+        </div>
+        <div>
+          <article class="works" id="last"><h3>The last good copy</h3>
+            <p>If a read fails, the running app keeps the previous view and shows the problem.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-quote="docs/boards.md">Watching boats (Jotter).
+boats: 1 of 3 done, 1 paused</pre>
+        </div>
+        <div>
+          <article class="works" id="reader"><h3>Adding a reader</h3>
+            <p>Put a module in <code>src/boards/</code> to translate another tool’s data. AgentTales finds it automatically. The <a data-link="boards" href="https://github.com/cdimartino/agenttales/blob/main/docs/boards.md">reader guide</a> builds a tiny board called Jotter.</p>
+          </article>
+        </div>
+      </div>
+    </div></section>
+    <section class="group"><div class="wrap">
+      <h2>How agents help</h2>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+          <source media="(prefers-color-scheme: dark)" srcset="pictures/saved-dark.webp">
+          <img loading="lazy" src="pictures/saved.webp" width="939" height="984" alt="Maps with no signal shows the saved description and a map with the download area marked.">
+        </picture>
+        <pre><code>agenttales shipped 1 --say "Pick an area and it downloads for the walk. If the download is cut off it carries on from where it stopped." --show area.png="Choosing an area"</code></pre>
+        </div>
+        <div>
+          <article class="works" id="save"><h3>Saving a result</h3>
+            <p>Run <code>agenttales shipped &lt;card&gt;</code> with <code>--say</code> or <code>--say-file</code>. Repeat <code>--show</code> for each file. Saved results take precedence.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="worktrees">Saved for Ridgeline, card 1: a description.</pre>
+        </div>
+        <div>
+          <article class="works" id="worktrees"><h3>Git worktrees</h3>
+            <p>Here an agent ran <code>agenttales shipped 1 --say "Maps work offline."</code> in a Git worktree. The command recognises a project from its worktree. Elsewhere use <code>--project</code> with a name or slug. Copies survive removal of the worktree.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-quote="docs/guide/what-was-shipped.md">When a task is done and checked, run agenttales shipped &lt;card&gt; --say "&lt;what changed&gt;". Write two to five plain sentences about what people can do now and what’s untried. Add --show &lt;file&gt;="&lt;what it shows&gt;" for each of one to four pictures or a short film if the result is visible. Leave out private details. If you must stop for the owner, end with Needs you: &lt;one question&gt;.</pre>
+        </div>
+        <div>
+          <article class="works" id="skill"><h3>Reporting skill</h3>
+            <p>The show-what-shipped skill teaches Claude Code, Codex and other compatible agents what to save.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-quote="examples/ridgeline/agenttales.json">Choices:
+- Stop after eight hours (recommended)
+- Stop at midnight
+- Keep going until turned off
+
+Needs you: Should sharing stop by itself after a while?</pre>
+        </div>
+        <div>
+          <article class="works" id="ask"><h3>Needs you</h3>
+            <p>On Kangentic, end a message with <code>Needs you: &lt;one question&gt;</code>. A stopped card can also surface from a final question or a waiting column.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/found-dark.webp">
+            <img loading="lazy" src="pictures/found.webp" width="894" height="990" alt="The summary and map from the card’s attachments appear together. The caption identifies the area to download.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="find"><h3>Attachments, commits and summaries</h3>
+            <p>Without a saved result, AgentTales looks for attached files including <code>what-was-shipped.md</code>, pictures in the card’s commits and the board’s own summary.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="import">3 pieces in 1 file.
+
+Ridgeline, from ridgeline.json
+  To bring in: 2, with 1 file (405 kB).
+    1 chosen to show nothing
+…
+  Left out: 1
+    3: not chosen by hand
+  Links missing from the board and left out: 1
+
+Nothing has been changed. Add --yes to do it.</pre>
+        </div>
+        <div>
+          <article class="works" id="import"><h3>Importing earlier results</h3>
+            <p>Preview a <a data-link="import" href="https://github.com/cdimartino/agenttales/blob/main/docs/import.md">folder of saved words and pictures</a> with <code>agenttales import &lt;folder&gt;</code>. Use <code>--as</code> to match a renamed project. Add <code>--yes</code> to copy the results.</p>
+          </article>
+        </div>
+      </div>
+    </div></section>
+    <section class="group"><div class="wrap">
+      <h2>Commands</h2>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/empty-dark.webp">
+            <img loading="lazy" src="pictures/empty.webp" width="804" height="1232" alt="When no boards are found, AgentTales lists the six readers, how to get started with each and the command to try the demo.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="first"><h3>First run</h3>
+            <p>With no projects yet, the page shows where it looked and how to add each kind of board.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="demo">…
+AgentTales is at http&#58;//localhost:4870, showing 3 projects. Press Ctrl+C to stop it.
+There is no demo to remove.</pre>
+        </div>
+        <div>
+          <article class="works" id="open"><h3>Open and demo</h3>
+            <p>Run <code>agenttales</code> for your projects or <code>agenttales demo</code> for three made-up ones. Stop the demo with Ctrl+C to remove its projects. The port varies. If any are left behind, run <code>agenttales demo --remove</code>.</p>
+          </article>
+          <article class="works" id="port"><h3>Port and browser options</h3>
+            <p>Choose a local port with <code>--port</code>. Use <code>--no-open</code> to leave your browser alone.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="add">Watching ridgeline (agenttales.json).
+…
+Ridgeline is hidden. Nothing in the project was changed. Bring it back with agenttales add ridgeline
+To forget its folder, run agenttales remove ridgeline
+Showing Ridgeline again.
+…</pre>
+        </div>
+        <div>
+          <article class="works" id="add"><h3>Add and remove</h3>
+            <p>Run <code>agenttales add [folder|name]</code> to watch a project or bring it back. Use <code>agenttales remove &lt;project&gt;</code> to hide it. Remove a hidden folder again to forget it.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="status">Ridgeline: 8 of 15 done, 2 being worked on, 1 paused
+  For you: Share where I am
+…
+      "done": 8,
+      "total": 15,
+      "doing": 3,
+…</pre>
+        </div>
+        <div>
+          <article class="works" id="status"><h3>Status and JSON</h3>
+            <p>Read the figures as text with <code>agenttales status</code>. Add <code>--json</code> for a script or menu bar.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="doctor">…
+OK: Ridgeline (agenttales.json)
+…
+Settings fine, port free
+…
+file: shown 1, hidden 0, missing 0, broken 0, done 8, doing 3, todo 3, planned 1
+…</pre>
+        </div>
+        <div>
+          <article class="works" id="doctor"><h3>Doctor, help and version</h3>
+            <p>Use <code>agenttales doctor</code> to check discovery. Use <code>--help</code> for commands and <code>--version</code> for the installed version.</p>
+          </article>
+          <article class="works" id="report"><h3>Problem report</h3>
+            <p>Use <code>agenttales doctor --report</code> for counts without names, paths or card text. Read it before sharing.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="login">Will write ~/Library/LaunchAgents/dev.agenttales.login.plist
+…
+Will write ~/.agenttales/login/AgentTales
+…
+Will write ~/.agenttales/login/login.json
+…</pre>
+        </div>
+        <div>
+          <article class="works" id="login"><h3>Start at login</h3>
+            <p>The example shows a Mac. Preview the <a data-link="login" href="https://github.com/cdimartino/agenttales/blob/main/docs/start-at-login.md">startup files</a> with <code>agenttales login on --dry-run</code>. Leave out <code>--dry-run</code> to start the dashboard now and at sign-in. Check it with <code>agenttales login status</code> or turn it off with <code>agenttales login off</code>. Turn it off before removing your settings and saved results from <code>~/.agenttales</code>.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/browser-demo-dark.webp">
+            <img loading="lazy" src="pictures/browser-demo.webp" width="1020" height="960" alt="The browser demo opens on two questions. The banner says nothing is sent and offers Start again.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="browser-demo"><h3>Browser demo</h3>
+            <p><a href="demo/">Open the demo</a> to watch work finish on three made-up projects and try an answer. Nothing is sent.</p>
+          </article>
+        </div>
+      </div>
+      <article class="coming" id="npm"><h3>Coming · Run with npx</h3>
+            <p>Start from npm once the package is released.</p>
+          </article>
+    </div></section>
+    <section class="group"><div class="wrap">
+      <h2>Private and comfortable</h2>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="local">This page is for this computer only</pre>
+        </div>
+        <div>
+          <article class="works" id="local"><h3>Local connection</h3>
+            <p>The server listens only on this computer. Here it rejects a request addressed to example.com. You only need an internet connection if you add a GitHub repository. There’s no tracking, model or AgentTales account.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <pre data-output="node">…
+└── (empty)</pre>
+        </div>
+        <div>
+          <article class="works" id="node"><h3>Node alone</h3>
+            <p>Run from a copy with Node 22.15 or later. Run <code>npm ls</code> to see the empty dependency list. No other packages or build step are needed.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+          <source media="(prefers-color-scheme: dark)" srcset="pictures/read-only-dark.webp">
+          <img loading="lazy" src="pictures/read-only.webp" width="804" height="399" alt="The waiting card shows “AgentTales is read only.” in place of the answer box.">
+        </picture>
+        </div>
+        <div>
+          <article class="works" id="lock"><h3>Read-only mode</h3>
+            <p><code>agenttales --read-only</code> switches off answers and feedback. Reading leaves board and project files alone.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <div class="phones"><picture class="paper">
+            <img loading="lazy" src="pictures/screens-light.webp" width="564" height="900" alt="Ridgeline’s narrow light page puts the map above the figures.">
+          </picture><picture class="paper">
+            <img loading="lazy" src="pictures/screens-night.webp" width="564" height="900" alt="The same narrow view in dark mode has a dark background under the figures.">
+          </picture></div>
+        </div>
+        <div>
+          <article class="works" id="screens"><h3>Light, dark and narrow views</h3>
+            <p>The page follows your colour setting and rearranges the rows to fit narrow windows.</p>
+          </article>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="example">
+          <picture class="paper">
+            <source media="(prefers-color-scheme: dark)" srcset="pictures/focus-dark.webp">
+            <img loading="lazy" src="pictures/focus.webp" width="525" height="425" alt="A thick outline marks the battery chart as the result that Enter will open.">
+          </picture>
+        </div>
+        <div>
+          <article class="works" id="keyboard"><h3>Keyboard controls</h3>
+            <p>Tab through links and controls, then press Enter to open a result.</p>
+          </article>
+        </div>
+      </div>
+      <article class="coming" id="platforms"><h3>Coming · Windows and Linux testing</h3>
+            <p>The tests passed in a Linux container. A Linux desktop and Windows still need trials.</p>
+          </article>
+    </div></section>
+</main>
+<footer id="more" class="end">
+  <div class="wrap">
+    <h2>Where to go next</h2>
+    <div class="links">
+      <a href="index.html">AgentTales home</a>
+      <a data-link="github" href="https://github.com/cdimartino/agenttales">GitHub</a>
+      <a data-link="npm" href="https://www.npmjs.com/package/agenttales">npm</a>
+      <a data-link="releases" href="https://github.com/cdimartino/agenttales/releases">Releases</a>
+      <a data-link="discussions" href="https://github.com/cdimartino/agenttales/discussions">Discussions</a>
+      <a data-link="guides" href="https://github.com/cdimartino/agenttales/tree/main/docs/guide">Guides</a>
+      <a data-link="agents" href="https://github.com/cdimartino/agenttales/blob/main/docs/agents.md">Helping agents report</a>
+      <a data-link="boards" href="https://github.com/cdimartino/agenttales/blob/main/docs/boards.md">Adding a board</a>
+      <a data-link="security" href="https://github.com/cdimartino/agenttales/blob/main/SECURITY.md">Security</a>
+      <a data-link="issues" href="https://github.com/cdimartino/agenttales/issues">Questions and problems</a>
+      <a data-link="licence" href="https://github.com/cdimartino/agenttales/blob/main/LICENSE">MIT licence</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

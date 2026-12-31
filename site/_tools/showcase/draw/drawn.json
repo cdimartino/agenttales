@@ -1,0 +1,17 @@
+{
+  "platform": "darwin-arm64",
+  "chrome": "Chrome/159.0.8154.113",
+  "encoder": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "files": {
+    "ridgeline/pictures/maps-with-no-signal.png": "d4fb460e113d467d7436c202bb96ac79c4fefad1a989b9907b814f0c459cf72a",
+    "ridgeline/pictures/battery-before-and-now.png": "e13d83ac0013d56b556c147e0111f3d86d44e32bb294eebb4e1c8b778040212c",
+    "stockwell/pictures/three-things-to-order.png": "df37cc49a0ec6ac20a1f6f3cb4e50bc3bdac319ecaafbcb6e8c4373969893178",
+    "stockwell/pictures/an-order-ready-to-send.png": "9f01306ddbc16f21cd0cd1110bdcab5f98fd1dc6604f806485ed09aab1e5b876",
+    "stockwell/pictures/sales-by-hour.png": "d6da67c56cd16eb5bde1d2ce46d9596c42b436d6c5ae2f8d0d73f4b613cf13d5",
+    "switchover/pictures/checkout-before-and-after.png": "d2b7038ab3923e01a0ec5d865268d4d40294840f5558b54add2aaf40bb2f4018",
+    "switchover/pictures/a-day-of-refunds-replayed.png": "be24f8f73f98dfe85b39cbec9ca5d8503592974aeb421474f1dd690d46bfd1c6",
+    "ridgeline/pictures/following-a-route.mp4": "4104ef540e36e887a1952e421c12a7fd89e2a3bd2d0d9cbcf2218f2640ca5d69",
+    "ridgeline/pictures/turn-coming.wav": "a1a1c56b4b8838b1a5f099fda037e7d06d46cc8331fa6d699255e35886e18b5e",
+    "ridgeline/pictures/off-route.wav": "863837d3c0c725038b5a39aabbe64caa58e688cc9531fdbcfdafc329076dbebc"
+  }
+}

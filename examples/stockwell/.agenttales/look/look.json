@@ -1,0 +1,12 @@
+{
+  "colours": {
+    "light": {"page":"#f7f8fd","panel":"#ffffff","ink":"#1a2050","top":"#26308f","top-ink":"#ffffff","title":"#ffffff","band":"#e6e9fb","band-ink":"#1a2050","line":"#c5cbec","done":"#2f3db0","doing":"#0f7a5a","waiting":"#bd3a27"},
+    "dark": {"page":"#111536","panel":"#1c2252","ink":"#f0f2ff","top":"#26308f","top-ink":"#ffffff","title":"#ffffff","band":"#1c2252","band-ink":"#f0f2ff","line":"#434b8c","done":"#a5b1ff","doing":"#74dcb2","waiting":"#ffb14f"}
+  },
+  "headings":{"weight":800},
+  "type":{"head":"rounded","figures":"rounded"},
+  "top":{"picture":"shelves.svg","height":320},
+  "mark":"box.svg",
+  "map":{"shape":"tiles","label":"title","size":56},
+  "frames":"card","bands":["map"]
+}

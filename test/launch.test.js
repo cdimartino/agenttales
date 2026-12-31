@@ -1,0 +1,173 @@
+import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { links } from '../tools/links.js';
+import { publish, verify } from '../tools/site.js';
+
+const root = path.resolve(import.meta.dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+
+test('verify the actual Pages artifact and refuse incorrect metadata and paths', t => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-'));
+  t.after(() => fs.rmSync(out, { recursive: true }));
+  publish(out);
+  assert.ok(!fs.existsSync(path.join(out, '_tools')));
+  assert.throws(() => publish(out), /empty/);
+  const title = read('site/features.html').match(/<title>(.*?)<\/title>/)[1];
+  for (const [file, from, to, reason] of [
+    ['index.html', /AgentTales · What did your agents do last night\?/g, title, /title/],
+    ['index.html', /name="description" content="[^"]+"/, 'name="description" content="' + 'a'.repeat(161) + '"', /description/],
+    ['index.html', links().home, links().features, /canonical/],
+    ['index.html', 'href="demo/"', 'href="/demo/"', /path/],
+    ['index.html', 'href="demo/"', 'href="_tools/test.js"', /path/],
+    ['index.html', 'href="demo/"', 'href="../"', /path/],
+    ['index.html', 'href="#main"', 'href="#missing"', /fragment/],
+    ['sitemap.xml', /  <url>.*\n/, '', /sitemap/],
+    ['sitemap.xml', '</urlset>', '<url><loc>extra</loc></url></urlset>', /sitemap/],
+    ['robots.txt', 'Allow: /', 'Disallow: /', /robots/],
+  ]) {
+    const name = path.join(out, file);
+    const original = fs.readFileSync(name, 'utf8');
+    fs.writeFileSync(name, original.replace(from, to));
+    assert.throws(() => verify(out), reason, to);
+    fs.writeFileSync(name, original);
+  }
+  fs.copyFileSync(path.join(out, 'pictures/icon.png'), path.join(out, 'pictures/share.png'));
+  assert.throws(() => verify(out), /1200/);
+});
+
+test('the site, README and board guides point readers to the next step', () => {
+  const urls = links(), home = read('README.md');
+  const site = read('site/index.html') + read('site/features.html');
+  for (const key of ['github','npm','guides','releases','issues','discussions','security','licence'])
+    assert.ok(site.includes('data-link="' + key + '" href="' + urls[key] + '"'), key);
+  for (const key of ['site','demo','npm','releases','issues','discussions'])
+    assert.ok(home.includes('][' + key + ']') && home.includes('[' + key + ']: ' + urls[key]), key);
+  for (const file of fs.readdirSync(path.join(root, 'docs/guide')).filter(f => f.endsWith('.md')))
+    assert.ok(home.includes('](docs/guide/' + file + ')'), file);
+  for (const [name, key] of Object.entries({
+    kangentic: 'kangentic', 'backlog-md': 'backlog', beads: 'beads', 'task-master': 'taskmaster', github: 'projects',
+  })) assert.ok(read('docs/guide/' + name + '.md').includes('][' + key + ']'), name);
+});
+
+test('only an opted-in main build can deploy the checked artifact', () => {
+  const workflow = read('.github/workflows/site.yml');
+  const [build, deploy] = workflow.split('\n  deploy:');
+  assert.match(build, /push: \{ branches: \[main\] \}\n  workflow_dispatch:/);
+  assert.match(build, /if: vars.SITE_PAGES == 'on' && github.ref == 'refs\/heads\/main'/);
+  assert.match(build, /contents: read/);
+  assert.doesNotMatch(build, /: write/);
+  assert.match(build, /persist-credentials: false/);
+  assert.match(build, /node tools\/links.js --check[^]*node tools\/site.js --out build\/site[^]*upload-pages-artifact@[^]*path: build\/site/);
+  assert.match(deploy, /needs: build[^]*pages: write[^]*id-token: write[^]*github-pages[^]*deploy-pages@/);
+  assert.doesNotMatch(workflow, /secrets\b/);
+  const actions = [...workflow.matchAll(/uses: (\S+)/g)];
+  assert.equal(actions.length, 4);
+  for (const [, action] of actions) assert.match(action, /^actions\/[\w-]+@[a-f0-9]{40}$/);
+});
+
+test('three public issue forms protect private reports and leave a blank fallback', () => {
+  const template = name => read('.github/ISSUE_TEMPLATE/' + name + '.yml');
+  for (const name of ['bug','new-board','idea']) {
+    const form = template(name);
+    for (const field of ['name','description','body']) assert.match(form, new RegExp('^' + field + ':', 'm'));
+    assert.match(form, /^labels: \[(bug|enhancement)\]$/m);
+    const ids = [...form.matchAll(/^    id: ([\w-]+)$/gm)].map(m => m[1]);
+    assert.ok(ids.length && ids.length === new Set(ids).size);
+    assert.equal(ids.length, form.match(/- type: (input|textarea|dropdown)/g).length);
+  }
+  assert.match(template('bug'), /public[^]*made-up board[^]*project names[^]*screenshots[^]*\[report\][^]*doctor --report/);
+  assert.match(template('new-board'), /\[boards\]/);
+  assert.match(template('idea'), /\[scope\]/);
+  assert.match(template('config'), /^blank_issues_enabled: true\n/);
+  for (const key of ['report','discussions']) assert.ok(template('config').includes('url: ' + links()[key]));
+});
+
+test('the launch checklist covers every public destination, cost and way back', () => {
+  const doc = read('docs/launch.md');
+  const steps = doc.split(/^## \d+ · /m).slice(1);
+  assert.equal(steps.length, 8);
+  for (const step of steps) {
+    const body = step.split('\n## ')[0];
+    for (const field of ['Where','Do','See','Cost','Undo']) assert.ok(body.includes('**' + field + '**'), body.slice(0, 60));
+    assert.match(body, /\]\[|\]\(/);
+  }
+  assert.match(doc, /\]\(domains.md/);
+  assert.doesNotMatch(doc, /aws cloudformation/i);
+  const list = links();
+  const table = doc.split("## Links that can’t work yet")[1].split('\n\n[')[0];
+  for (const [name, url] of Object.entries(list)) {
+    if ([list.github, list.npm, list.site, list.preview].some(base => url.startsWith(base))) {
+      assert.ok(table.includes('][' + name + ']'), name);
+      assert.ok(doc.includes('[' + name + ']: ' + url), name);
+    }
+  }
+  assert.ok(doc.includes(JSON.parse(read('package.json')).description.split('. ')[0] + '.'));
+  const topics = doc.match(/^Topics\n\n(.+)$/m)[1].split(', ');
+  assert.ok(topics.length > 0 && topics.length <= 20);
+  for (const topic of topics) assert.match(topic, /^[a-z0-9-]{1,50}$/);
+});
+
+test('the documented public export retains the plan but excludes the automatic board', {
+  skip: !fs.existsSync(path.join(root, '.git')) && 'Export without Git metadata',
+}, () => {
+  const command = read('docs/launch.md').match(/^git archive HEAD -- \. ':!kangentic.json' \| tar -x -C "\$public" &&$/m);
+  assert.ok(command, 'Give the exact public export command');
+  const archive = execFileSync('git', ['archive', 'HEAD', '--', '.', ':!kangentic.json'],
+    { cwd: root, maxBuffer: 128 * 1024 * 1024 });
+  const names = execFileSync('tar', ['-tf', '-'], { input: archive, encoding: 'utf8' }).split(/\r?\n/);
+  assert.ok(names.includes('docs/DELIVERY.md') && names.some(name => name.startsWith('cards/G2-')));
+  assert.ok(!names.includes('kangentic.json'));
+  assert.match(read('.gitignore'), /^kangentic\.json$/m);
+});
+
+test('publication retires the npm placeholder on Features', () => {
+  if (read('site/features.html').includes('class="coming" id="npm"'))
+    assert.match(read('docs/launch.md').split('## 4 ·')[1].split('## 5 ·')[0], /site\/features\.html/);
+});
+
+test('stop a failed export before initializing Git and check for services before delegation', () => {
+  const doc = read('docs/launch.md');
+  assert.match(doc, /set -o pipefail &&[^]*git archive .* &&\ncd "\$\{public:\?\}" &&\ngit init -b main/);
+  const domain = read('docs/domains.md');
+  assert.match(domain.split('## 1 ·')[0], /dig .* DS/);
+  assert.match(domain.split('## 4 ·')[1], /mail[^]*Nameservers → Change/);
+});
+
+const launchStep = n => read('docs/launch.md').split(/^## \d+ · /m)[n + 1];
+
+test('start DNS verification before opening the repository', () => {
+  assert.match(launchStep(1), /steps 2–5\]\(domains\.md#2--get-the-ownership-code\)/);
+  assert.match(launchStep(6), /steps 6–10\]\(domains\.md#6--claim-the-name-before-publishing-addresses\)/);
+});
+
+test('check private builds and billing before making the repository public', () => {
+  assert.match(launchStep(2), /empty private repository[^]*billing[^]*git push[^]*Test[^]*make it public/);
+});
+
+test('later snapshots omit the automatic board too', () => {
+  const later = launchStep(2).split('Later snapshots')[1] || '';
+  assert.match(later, /git archive HEAD -- \. ':!kangentic\.json'/);
+});
+
+test('authorize direct publishing and verify plain commands before Pages', () => {
+  assert.match(launchStep(4), /Allow npm publish/);
+  assert.match(launchStep(5), /npx agenttales`[^]*npx agenttales demo`[^]*SITE_PAGES/);
+});
+
+test('the package describes replies as optional and keeps approval messages private', () => {
+  assert.doesNotMatch(JSON.parse(read('package.json')).description, /read.only by default/i);
+  assert.match(launchStep(2), /approval quotes[^]*before staging/);
+});
+
+test('both public exports strip the private section of the launch card', () => {
+  const lines = launchStep(2).split('\n').filter(line => line.startsWith('sed '));
+  assert.equal(lines.length, 2);
+  for (const line of lines) {
+    assert.ok(line.includes("'/^## Owner approvals$/,$d'"));
+    assert.ok(line.endsWith('&&'));
+  }
+});

@@ -1,0 +1,11 @@
+.empty,#nudge{overflow-wrap:anywhere}
+.empty>p,#nudge p{margin-top:12px}
+.empty>p:first-of-type{margin-bottom:24px}
+.start{display:grid;grid-template-columns:180px 1fr;gap:6px 18px;border-top:1px solid var(--line);padding:18px 0}
+.start .soft{margin-top:4px}
+#nudge>div{border-left:4px solid var(--done);background:var(--tile);padding:20px 24px}
+#nudge h2{font-size:21px}
+#nudge p{max-width:76ch}
+#nudge code,#nudge button{background:var(--bg)}
+#nudge button{margin-top:16px}
+@media(max-width:760px){.start{grid-template-columns:1fr}#nudge>div{padding:16px}}

@@ -1,0 +1,12 @@
+{
+  "colours": {
+    "light": {"page":"#faf7ee","panel":"#ffffff","ink":"#17322a","top":"#12352b","top-ink":"#fff8e6","title":"#fff8e6","band":"#e4ead9","band-ink":"#17322a","line":"#c3cdb8","done":"#1d6b50","doing":"#3f5fae","waiting":"#b8430c"},
+    "dark": {"page":"#0e1d18","panel":"#17302a","ink":"#f3efdf","top":"#12352b","top-ink":"#fff8e6","title":"#fff8e6","band":"#163029","band-ink":"#f3efdf","line":"#3a564c","done":"#6fd3a4","doing":"#a9b8ff","waiting":"#ff9a55"}
+  },
+  "type":{"head":"serif","figures":"serif"},
+  "top":{"picture":"hills.svg","height":320},
+  "mark":"boot.svg",
+  "map":{"shape":"cells","label":"title","size":54,"gap":"wide"},
+  "bands":["map"],
+  "words":{"map":"The whole route"}
+}

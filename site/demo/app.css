@@ -1,0 +1,20 @@
+/* A scoreboard: figures on white slats, on painted green. Amber is only ever for things waiting on you. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1713);--ink:light-dark(#10231b,#e9f2ec);--soft:light-dark(#4d6258,#a3b8ad);--line:light-dark(#d5dfd9,#294037);--tile:light-dark(#eef3f0,#15261f);--green:light-dark(#0d4a35,#0f3b2b);--done:light-dark(#0d6b49,#4fbd8c);--doing:light-dark(#79b89c,#2c6e52);--amber:light-dark(#a35200,#ffb45c);--on-amber:light-dark(#fff,#251400);--amber-tile:light-dark(#fff3e2,#2c1f0e);--bad:light-dark(#b3261e,#ff9d94)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.in,main{max-width:1140px;margin:auto;padding-inline:22px}
+header{background:var(--green);color:#fff;padding:30px 0 28px}header a{color:#fff}
+h1,h2,h3,p,ul,figure{margin:0}h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.01em}h3{font-size:17px;line-height:1.35}
+ul{list-style:none;padding:0}a{color:var(--done)}small,.soft{color:var(--soft);font-size:14.5px}section{padding:38px 0 0}section:last-child{padding-bottom:60px}
+#crumb{min-height:24px;font-size:15px}#about{max-width:64ch;margin-top:8px;font-size:17px}#live{margin-top:16px;font-size:14.5px}#live.bad{background:#fff;color:#8c1d18;display:inline-block;padding:4px 10px;border-radius:4px;font-weight:600}
+#score{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:22px;align-items:end}.fig{font-size:15px}.slats{display:flex;gap:4px;margin-bottom:6px}.slats i{font:700 34px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#fff;color:#10231b;padding:9px 9px 8px;border-radius:3px}.fig.you .slats i{background:#ffb45c}
+button,.button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.primary{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.need{color:var(--amber);font-weight:600}
+.failed{color:var(--bad);font-weight:600}
+.c{width:22px;height:28px;min-height:0;padding:0;border:0;border-radius:3px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--line);display:inline-block}.c.done{background:var(--done);box-shadow:none}.c.doing{background:var(--doing);box-shadow:none}.c.waiting{background:var(--amber);box-shadow:none}.c.planned{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}button.c:is(.todo,.planned){cursor:default}
+.rows,.projects{margin-top:16px!important}.rows li{padding:13px 0;border-top:1px solid var(--line)}.row{display:grid;grid-template-columns:1fr 240px;gap:4px 28px;align-items:center}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+code{font:14.5px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--tile);padding:2px 6px;border-radius:4px}
+@media(max-width:760px){.row{grid-template-columns:1fr}header{padding:20px 0 22px}.slats i{font-size:26px;padding:7px}}

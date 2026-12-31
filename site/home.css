@@ -1,0 +1,195 @@
+/* AgentTales has one look of its own. Only the stage wears the example's colours. */
+:root {
+  color-scheme: light dark;
+  --page: #ffffff; --ink: #12291f; --soft: #4a5f55; --line: #d3ded7; --link: #0d6b49; --tint: #edf3ef;
+  --tell: #0d3527; --tell-ink: #f1f7f3; --ask: #ffe3bd; --ask-ink: #2b1a08;
+  --stage: #12352b; --stage-ink: #fff8e6;
+  --head: Georgia, "Times New Roman", serif;
+}
+body:has(#stockwell:checked) { --stage: #26308f; --stage-ink: #fff }
+body:has(#switchover:checked) { --stage: #11161c; --stage-ink: #eef3f0 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0f1613; --ink: #e9f2ec; --soft: #a9bbb1; --line: #2d3f36; --link: #6fd3a4; --tint: #18231e;
+    --tell: #08100c; --ask: #21160a; --ask-ink: #fff0dc;
+  }
+  body:has(#switchover:checked) { --stage: #242d37 }
+}
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; overflow-wrap: break-word }
+.wrap { width: min(1200px, 90%); margin-inline: auto }
+h1, h2, h3, p, figure, pre, dl, dd, blockquote, ul { margin: 0 }
+h1, h2 { font-family: var(--head); font-weight: 700; letter-spacing: -.022em; text-wrap: balance }
+h1 { font-size: clamp(2.7rem, 5.6vw, 4.9rem); line-height: 1.02 }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.1 }
+h3 { font-size: 1.2rem; line-height: 1.3 }
+a { color: var(--link); text-underline-offset: .2em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+img, video { display: block; width: 100%; height: auto }
+picture { display: block }
+p { text-wrap: pretty }
+code { font: .94em/1.6 ui-monospace, Menlo, monospace }
+.hide, .command [role=status] { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%) }
+.skip { position: absolute; top: -100vh; z-index: 2; padding: .7rem 1rem; background: var(--tell); color: var(--tell-ink) }
+.skip:focus { top: 8px; left: 8px }
+
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.8rem; padding-block: 1.3rem }
+nav a { color: inherit; font-weight: 600; text-decoration: none; padding-block: .3rem }
+nav a:hover { text-decoration: underline }
+.brand { display: flex; align-items: center; gap: .55rem; margin-right: auto; font-size: 1.3rem; font-weight: 750; letter-spacing: -.02em }
+.brand img { width: 34px }
+.hero { display: grid; gap: 1.8rem; padding-block: clamp(1.4rem, 3vw, 2.6rem) clamp(2.4rem, 4.5vw, 4rem) }
+.intro > p:first-child { font-size: 1.19rem; line-height: 1.5; max-width: 46ch }
+.small { font-size: .95rem; margin-top: .8rem; color: var(--soft) }
+.command { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; width: fit-content; max-width: 100%; margin-top: 1.4rem; padding: .45rem .45rem .45rem 1.15rem; background: #0d3527; color: #f1f7f3; border-radius: 10px }
+.command code { font-size: 1.05rem }
+button { font: 650 1rem/1 system-ui, sans-serif; min-height: 44px; min-width: 5.6em; padding: 0 1.1rem; border: 0; border-radius: 7px; background: #fff; color: #12291f; cursor: pointer }
+button:hover { background: #ffe2ae }
+
+section { padding-block: clamp(3.4rem, 7vw, 6rem) }
+.fan { display: flex; align-items: start; padding-bottom: 2.4rem }
+.fan picture { flex: 0 0 46%; border-radius: 10px; overflow: clip; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px #06211980 }
+.fan picture + picture { margin-left: -19% }
+.fan picture:nth-child(2) { z-index: 1; margin-top: 2.2rem }
+.stage { padding-block: clamp(2rem, 3.4vw, 2.8rem); background: var(--stage); color: var(--stage-ink); transition: background-color .3s }
+.stage h2 { font: 650 1.15rem/1.4 system-ui, sans-serif; letter-spacing: 0; margin-bottom: 1rem }
+.tabs { display: flex; gap: .35rem; margin: 0; padding: 0; border: 0; position: relative }
+.tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; top: 0 }
+.tabs label { display: flex; align-items: center; gap: .6rem; padding: .6rem 1.2rem .6rem .75rem; border-radius: 11px 11px 0 0; background: #ffffff21; font-weight: 650; line-height: 1.2; cursor: pointer }
+.tabs label:hover { background: #ffffff38 }
+.tabs label img { width: 32px; height: 32px; padding: 3px; border-radius: 7px }
+.tabs label[for=ridgeline] img { background: #12352b } .tabs label[for=stockwell] img { background: #26308f } .tabs label[for=switchover] img { background: #11161c }
+.tabs small { display: block; font-weight: 450; font-size: .88rem }
+.tabs input:checked + label { background: #fff; color: #12291f }
+.tabs input:focus-visible + label { outline: 3px solid var(--stage-ink); outline-offset: 2px }
+.window { border: 6px solid #fff; border-radius: 0 14px 14px 14px; overflow: clip; background: #fff }
+.window picture { display: none }
+body:has(#ridgeline:checked) .for-ridgeline, body:has(#stockwell:checked) .for-stockwell, body:has(#switchover:checked) .for-switchover { display: block }
+.after { margin-top: 1rem; font-size: 1rem }
+
+.lead p { margin-top: 1rem; font-size: 1.15rem; max-width: 50ch; color: var(--soft) }
+.lead + * { margin-top: clamp(1.8rem, 3.5vw, 2.8rem) }
+.paper { border-radius: 14px; overflow: clip; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -30px #06211966 }
+.result { display: grid; gap: 2.2rem }
+#kinds { background: var(--tint) }
+#kinds blockquote { background: var(--page) }
+.ticket { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin: .7rem 0 2.2rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 9px; font: 1rem/1.4 ui-monospace, Menlo, monospace }
+.ticket b { font-weight: 500 }
+.ticket span { flex: none; padding: .1rem .6rem; border-radius: 5px; background: var(--tint); color: var(--soft) }
+.board dl { margin-top: .5rem }
+.wall { display: grid; gap: 1.8rem 1.4rem }
+.wall :is(img, video, blockquote) { border-radius: 9px; aspect-ratio: 8 / 5; object-fit: cover; box-shadow: 0 0 0 1px var(--line) }
+.wall blockquote { display: flex; align-items: center; padding: 1.1rem 1.3rem; background: var(--tint); font-size: 1.02rem; line-height: 1.45 }
+.film { position: relative }
+.film button { position: absolute; right: 10px; top: 10px; min-width: 4.6em; padding: 0 .8rem; background: #0b1a14e0; color: #fff }
+.film button:hover { background: #0b1a14 }
+figcaption { margin-top: .75rem; font-size: 1rem }
+figcaption b { display: block }
+
+#waiting { background: var(--ask); color: var(--ask-ink) }
+#waiting .lead p { color: inherit }
+#waiting .paper { box-shadow: 0 20px 44px -26px #a3520090 }
+#agents { background: var(--tell); color: var(--tell-ink) }
+#agents .lead p { color: inherit }
+.tell { display: grid; gap: 1.6rem }
+.tell pre { padding: 1.6rem; border: 1px solid #ffffff3d; border-radius: 12px; white-space: pre-wrap }
+.tell figure { background: var(--page); color: var(--ink); border-radius: 12px; overflow: clip }
+.tell figcaption { margin: 0; padding: 1.1rem 1.4rem 1.4rem }
+
+dl > div { display: grid; gap: .1rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line) }
+dl > div:last-child { border-bottom: 1px solid var(--line) }
+dt { font-size: 1.1rem; font-weight: 700 }
+.plain { list-style: none; padding: 0; font-size: 1.2rem }
+.plain li, details { padding-block: 1rem; border-top: 1px solid var(--line) }
+.plain li:last-child, details:last-child { border-bottom: 1px solid var(--line) }
+#boards, #private { padding-bottom: 0 }
+summary { font-size: 1.15rem; font-weight: 700; cursor: pointer }
+details p { margin-top: .6rem; max-width: 62ch; color: var(--soft) }
+details code { overflow-wrap: anywhere }
+
+.end { background: #12352b; color: #fff8e6; position: relative; overflow: clip }
+.end::before { content: ""; position: absolute; inset: 0 0 0 40%; background: url(pictures/show/hills.svg) right center / cover; mask: linear-gradient(90deg, #0000, #000 40%) }
+.end .wrap { position: relative; padding-block: clamp(3.6rem, 8vw, 6.5rem) 2.2rem }
+.end h2 { font-size: clamp(2.4rem, 5vw, 4.2rem) }
+.end p { margin-top: .8rem }
+.end .command { background: #061a13 }
+.end .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; width: fit-content; margin-top: clamp(2.6rem, 6vw, 5rem); padding: .6rem .9rem; margin-left: -.9rem; border-radius: 8px; background: #12352be6 }
+.end a { color: inherit }
+
+@media (min-width: 40rem) {
+  .wall { grid-template-columns: 1fr 1fr }
+  #boards dl > div { grid-template-columns: 11rem 1fr; align-items: baseline }
+}
+@media (min-width: 62rem) {
+  .hero { grid-template-columns: 1.45fr 1fr; gap: 4rem; align-items: end }
+  .result { grid-template-columns: 1fr 1.25fr; gap: 4.5rem; align-items: start }
+  .wall blockquote { font-size: 1.45rem; padding: 2rem 2.4rem }
+  .wall { gap: 2.4rem 1.8rem }
+  .split { display: grid; grid-template-columns: 1fr 1.35fr; gap: 5rem; align-items: center }
+  #boards, #private, #questions { align-items: start }
+  .split > .lead + * { margin-top: 0 }
+  .flip { grid-template-columns: 1.35fr 1fr }
+  .flip > .lead { order: 1 }
+  .tell { grid-template-columns: 1.1fr 1fr; align-items: center }
+}
+/* On a screen with room, each part fills it and one scroll moves to the next.
+   A part that can't fit still scrolls inside itself. Phones and short windows scroll normally. */
+@media (min-width: 62rem) and (min-height: 40rem) {
+  html { scroll-snap-type: y mandatory }
+  .screen { min-height: 100vh; min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(1.6rem, 4.5vh, 3.4rem) }
+  .screen > .wrap { flex: none }
+  h2 { font-size: clamp(1.9rem, min(3.2vw, 5.4vh), 2.9rem) }
+
+  .top.screen { height: 100svh; justify-content: start; padding-block: 0; overflow: clip }
+  nav { padding-block: 1.1rem }
+  h1 { font-size: clamp(2.9rem, min(6.4vw, 10.5vh), 5.8rem) }
+  .hero { padding-block: clamp(1rem, 4.5vh, 3.2rem) clamp(1.4rem, 5vh, 3.4rem) }
+  .top .fan { flex: 1; padding: 0 }
+
+  .stage.screen { height: 100svh }
+  .stage .wrap { display: flex; flex-direction: column; height: 100% }
+  .stage h2 { font-size: 1.15rem; margin-bottom: .8rem }
+  .window { flex: 1; min-height: 0 }
+  .stage .after { margin-top: .8rem }
+
+  .result { grid-template-columns: 1fr auto; gap: clamp(2.5rem, 5vw, 5rem); align-items: center }
+  .result .paper img { width: min(46vw, 82vh, 48rem) }
+  .board { margin-top: clamp(1.2rem, 3vh, 2rem) !important }
+  .ticket { margin: .6rem 0 clamp(1rem, 3vh, 1.8rem) }
+  .board dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.8rem }
+  .board dl > div { border-bottom: 0; align-content: start; padding-block: .8rem }
+
+  .proof { display: grid; grid-template-columns: minmax(15rem, 1fr) auto; gap: clamp(2rem, 4vw, 4rem); align-items: center }
+  .wall { --w: min(29vw, 32rem, (100vh - 15rem) * .8); grid-template-columns: var(--w) var(--w); gap: 1.4rem }
+  .proof .wall { margin-top: 0 }
+  .wall figcaption { margin-top: .5rem; font-size: .98rem }
+  .wall blockquote { font-size: 1.12rem; padding: 1.2rem 1.5rem }
+
+  .flip { grid-template-columns: auto 1fr }
+  #all .paper img { width: min(52vw, 79vh, 52rem) }
+  #waiting .paper img { max-height: 82vh; object-fit: contain }
+  .tell img { max-height: 46vh; object-fit: cover }
+  #fits > section { padding-block: clamp(1rem, 3.5vh, 2.4rem) }
+  .plain, .plain li { font-size: 1.1rem } .plain li, #fits dl > div, details { padding-block: .75rem }
+  .end .wrap { padding-block: 0 }
+  .end h2 { font-size: clamp(3rem, min(7vw, 12vh), 6.4rem); max-width: 6em }
+  .end .links { position: absolute; bottom: calc(-50vh + 50% + 1.6rem); margin-top: 0 }
+}
+@media (min-width: 62rem) and (min-height: 40rem) and (max-height: 48rem) {
+  #shipped, #fits, #questions { padding-block: 1rem }
+  .board dl > div, .plain li, #fits dl > div, details { padding-block: .4rem }
+  #fits > section { padding-block: .8rem }
+  #questions .split, #fits .split { gap: 2rem }
+}
+@media (min-width: 105rem) and (min-height: 56rem) { .wrap { width: min(1480px, 80%) } }
+@media (max-width: 47.99rem) {
+  .tell pre { padding: 1.1rem; font-size: clamp(.62rem, 3vw, 1rem) }
+  .brand { flex-basis: 100% }
+  .tabs label { flex: 1; flex-direction: column; align-items: start; padding: .6rem; gap: .35rem; font-size: .92rem }
+  .tabs label span { max-width: 100% }
+  .end::before { inset: auto 0 0 0; height: 13rem; mask: linear-gradient(#0000, #000 45%) }
+  .end .wrap { padding-bottom: 12rem }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+@media (max-width: 22rem) { nav { column-gap: 1.1rem } }

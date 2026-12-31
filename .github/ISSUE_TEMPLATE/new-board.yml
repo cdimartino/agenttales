@@ -1,0 +1,35 @@
+name: Suggest a board
+description: Tell us about a tool AgentTales could read.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use made-up examples here. See [how AgentTales reads a board][boards].
+
+        [boards]: https://github.com/cdimartino/agenttales/blob/main/docs/boards.md
+  - type: input
+    id: tool
+    attributes:
+      label: What is it called and where is its website?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Where does it keep its data?
+      description: A file format, command or link to documentation helps.
+    validations:
+      required: true
+  - type: textarea
+    id: cards
+    attributes:
+      label: What does a card look like and which states can it have?
+  - type: textarea
+    id: answer
+    attributes:
+      label: Can it take a reply? Where would it go?
+  - type: input
+    id: author
+    attributes:
+      label: Would you like to write the reader or help try it?

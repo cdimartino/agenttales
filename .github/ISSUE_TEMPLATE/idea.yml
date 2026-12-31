@@ -1,0 +1,21 @@
+name: Suggest an idea
+description: Tell us what you wanted to find or do.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AgentTales reports on work. Moving, assigning and approving work [stay in the board][scope].
+        Use made-up examples in this public issue.
+
+        [scope]: https://github.com/cdimartino/agenttales/blob/main/docs/plan.md#what-it-wont-become
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to see or do?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What change would help?

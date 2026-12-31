@@ -1,0 +1,15 @@
+#main #made-up {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 12px;
+  padding:12px 18px;
+  background:#fff1cc;
+  color:#18382b;
+  font:15px/1.45 system-ui,sans-serif;
+}
+.dressed #main #made-up { padding-inline:var(--gutter) }
+#made-up code { background:transparent; padding:0; font-weight:600; overflow-wrap:anywhere }
+#made-up button { border-color:currentColor; min-height:44px }
+#made-up button:focus-visible { outline-color:#18382b }
+#made-up [role=status]:empty { display:none }

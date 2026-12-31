@@ -1,0 +1,48 @@
+name: Report a bug
+description: Tell us what went wrong and how to see it.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use a made-up board. Leave out project names, paths, secrets and screenshots of real work.
+        For a security problem, use the [private report form][report]. If it is missing, ask for a private contact in a blank issue without giving details.
+
+        [report]: https://github.com/cdimartino/agenttales/security/advisories/new
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it on a made-up board?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and browser
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      description: Run `node --version` for a local installation.
+  - type: input
+    id: board
+    attributes:
+      label: Which board tool and version, or the browser demo?
+  - type: textarea
+    id: report
+    attributes:
+      label: Output of agenttales doctor --report
+      description: For local installations, read it through and remove anything private before pasting.
+      render: text

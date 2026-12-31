@@ -1,0 +1,12 @@
+{
+  "colours": {
+    "light": {"page":"#f6f7f4","panel":"#ffffff","ink":"#161c22","top":"#11161c","top-ink":"#eef3f0","title":"#c9f25a","band":"#e5e9e1","band-ink":"#161c22","line":"#c2c9bf","done":"#3f6b00","doing":"#5b4bb0","waiting":"#b23c12"},
+    "dark": {"page":"#0b0f13","panel":"#1a2129","ink":"#eef3f0","top":"#11161c","top-ink":"#eef3f0","title":"#c9f25a","band":"#1a2129","band-ink":"#eef3f0","line":"#3a4754","done":"#c9f25a","doing":"#b7a7ff","waiting":"#ff9d73"}
+  },
+  "type":{"head":"mono","body":"sans","figures":"mono"},
+  "top":{"picture":"rack.svg","height":320},
+  "mark":"plug.svg",
+  "map":{"shape":"rack","label":"title","size":46},
+  "frames":"screen","bands":["map"],
+  "words":{"map":"Services, one by one"}
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html data-slug="switchover" lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Switchover · Browser demo · AgentTales</title>
+<meta name="description" content="Try the AgentTales demo for Switchover. Moving a company’s payments from the old API to the new one without a day off.">
+<link rel="canonical" data-link="switchover" href="https://agenttales.dev/demo/switchover.html">
+<meta property="og:title" content="Switchover · Browser demo · AgentTales">
+<meta property="og:description" content="Try the AgentTales demo for Switchover. Moving a company’s payments from the old API to the new one without a day off.">
+<meta property="og:type" content="website">
+<meta property="og:url" data-link="switchover" content="https://agenttales.dev/demo/switchover.html">
+<meta property="og:image" data-link="share" content="https://agenttales.dev/pictures/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AgentTales asks what your agents did last night. Ridgeline shows seven finished cards and asks when to stop sharing a walker’s location.">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="x-dns-prefetch-control" content="off"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div id="demo"><div class="in">
+  <span id="demo-note" role="status"><span class="long"><strong>A demo with made-up projects.</strong> Nothing you send goes anywhere.</span><span class="short"><strong>Demo. Made-up projects.</strong> Nothing is sent.</span></span>
+  <button type="button" id="restart">Start again</button>
+  <a href="../" aria-label="Back to the AgentTales site">←&nbsp;<span class="long">AgentTales</span><span class="short">Site</span></a>
+</div></div>
+<noscript>Turn on JavaScript to try the demo.</noscript>
+<header><div class="in"><p id="crumb"></p><h1 id="title">AgentTales</h1><p id="about"></p><div id="score"></div><p id="live" role="status">Reading your boards…</p></div></header>
+<main id="main"></main>
+<dialog id="box" aria-labelledby="box-title"><div class="bar"><button type="button" data-go="-1">Newer</button><button type="button" data-go="1">Older</button><span id="at" aria-live="polite"></span><button type="button" id="close">Close</button></div><div id="body" tabindex="-1"></div></dialog>
+<script type="module" src="demo.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

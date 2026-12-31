@@ -1,0 +1,172 @@
+{
+ "name": "Ridgeline",
+ "about": "Walking maps for your phone that keep working when the signal goes.",
+ "steps": [
+  "Planning",
+  "Building",
+  "Review",
+  "Testing"
+ ],
+ "cards": [
+  {
+   "id": "1",
+   "title": "Maps with no signal",
+   "group": "Maps",
+   "state": "done",
+   "finishedAt": 2,
+   "summary": "Pick an area and it downloads for the walk. Hollin Pike takes 84 MB. If the download is cut off it carries on from where it stopped.",
+   "pictures": [
+    {
+     "file": "pictures/maps-with-no-signal.png",
+     "title": "Choosing an area to download"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Contours you can read outside",
+   "group": "Maps",
+   "state": "done",
+   "finishedAt": 17,
+   "summary": "Lines are darker every 50 metres and the numbers stay the right way up when you turn the map. Checked in bright sun on two phones."
+  },
+  {
+   "id": "3",
+   "title": "Search by name or grid reference",
+   "group": "Maps",
+   "state": "done",
+   "finishedAt": 14,
+   "summary": "Type a hill, a village or a six figure grid reference. Spelling mistakes of a letter or two still find the place."
+  },
+  {
+   "id": "4",
+   "title": "Satellite pictures",
+   "group": "Maps",
+   "state": "doing",
+   "step": "Building",
+   "working": true,
+   "startedAt": 0.6
+  },
+  {
+   "id": "5",
+   "title": "Snow and ice layer",
+   "group": "Maps",
+   "state": "todo"
+  },
+  {
+   "id": "6",
+   "title": "Following a route",
+   "group": "Walking",
+   "state": "done",
+   "finishedAt": 1,
+   "summary": "The arrow follows you along the route and the climb ahead fills in as you go. Stray more than 30 metres and the phone buzzes. Nobody has tried it in heavy rain yet.",
+   "pictures": [
+    {
+     "file": "pictures/following-a-route.mp4",
+     "title": "A walk up Hollin Pike, speeded up"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "title": "A day out on one charge",
+   "group": "Walking",
+   "state": "done",
+   "finishedAt": 0.4,
+   "summary": "An eight hour walk now uses 11% of the battery. It used 34%. Your position is read less often on straight stretches and more often near turnings. Tried on two phones. Nobody has tried it on one more than four years old.",
+   "pictures": [
+    {
+     "file": "pictures/battery-before-and-now.png",
+     "title": "Battery used by the same walk"
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "title": "Bring in a route from a file",
+   "group": "Walking",
+   "state": "done",
+   "finishedAt": 9,
+   "summary": "Open a GPX file from an email or a website and the route appears on the map with its distance and climb."
+  },
+  {
+   "id": "9",
+   "title": "Voice directions",
+   "group": "Walking",
+   "state": "doing",
+   "step": "Testing",
+   "working": true,
+   "startedAt": 1.1
+  },
+  {
+   "id": "10",
+   "title": "Walks with friends",
+   "group": "Walking",
+   "state": "todo"
+  },
+  {
+   "id": "11",
+   "title": "Share where I am",
+   "group": "Getting home",
+   "state": "doing",
+   "step": "Planning",
+   "startedAt": 0.2,
+   "waiting": {
+    "text": "Should sharing stop by itself after a while?",
+    "detail": "Walkers can now send a link that shows where they are. The link works until they turn it off. Most people forget, so I recommend that it stops after eight hours.\n\nThis holds up testing on both phones.\n\nChoices:\n- Stop after eight hours (recommended)\n- Stop at midnight\n- Keep going until turned off\n\nNeeds you: Should sharing stop by itself after a while?",
+    "choices": [
+     {
+      "text": "Stop after eight hours",
+      "recommended": true
+     },
+     "Stop at midnight",
+     "Keep going until turned off"
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "title": "Warn me before dark",
+   "group": "Getting home",
+   "state": "done",
+   "finishedAt": 5,
+   "summary": "You get a message when there's just enough daylight left to walk back the way you came."
+  },
+  {
+   "id": "13",
+   "title": "Call for help",
+   "group": "Getting home",
+   "state": "todo"
+  },
+  {
+   "id": "14",
+   "title": "Leave a plan with someone",
+   "group": "Getting home",
+   "state": "planned"
+  },
+  {
+   "id": "15",
+   "title": "Sounds for the trail",
+   "group": "Walking",
+   "state": "done",
+   "finishedAt": 3,
+   "summary": "Two rising notes mean a turn is coming. Two falling notes mean you've left the route. You can keep your phone in your pocket. Nobody has tried them through headphones.",
+   "pictures": [
+    {
+     "file": "pictures/turn-coming.wav",
+     "title": "A turn is coming"
+    },
+    {
+     "file": "pictures/off-route.wav",
+     "title": "You've left the route"
+    }
+   ],
+   "links": [
+    {
+     "label": "Pull request 27",
+     "url": "https://example.com/ridgeline/pull/27"
+    }
+   ]
+  }
+ ]
+}

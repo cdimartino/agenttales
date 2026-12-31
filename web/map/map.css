@@ -1,0 +1,80 @@
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:14.5px}.key span{display:inline-flex;gap:8px;align-items:center}
+.group{display:grid;grid-template-columns:270px 1fr;gap:8px 28px;padding:16px 0;border-top:1px solid var(--line)}.cells{display:flex;flex-wrap:wrap;gap:4px;align-content:start}
+#pick{min-height:26px;margin:10px 0;font-weight:600}
+@media(max-width:760px){.group{grid-template-columns:1fr}}
+
+#map .group{grid-template-columns:minmax(0,1fr);gap:12px;padding-inline:6px}
+#map .group>div:first-child{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+#map .cells{gap:7px;padding:8px;overflow:clip}
+#map .c,.sample .c{position:relative;display:inline-grid;place-items:center;background:var(--fill);color:var(--pen);border:2px solid var(--edge);box-shadow:none}
+#map .c{font:700 13px/1.2 var(--figures);width:var(--size);height:var(--size);border-radius:5px}
+#map .key .c{box-shadow:none!important;width:22px;height:24px}
+.c.done{--fill:var(--done);--edge:var(--done-edge);--pen:var(--on-done);--icon:var(--draw-done)}
+.c.doing{--fill:var(--doing);--edge:var(--doing-edge);--pen:var(--on-doing);--icon:var(--draw-doing)}
+.c.waiting{--fill:var(--waiting);--edge:var(--waiting-edge);--pen:var(--on-waiting);--icon:var(--draw-waiting)}
+.c.todo{--fill:var(--todo);--edge:var(--todo-edge);--pen:var(--on-todo);--icon:var(--draw-todo)}
+.c.planned{--fill:var(--planned);--edge:var(--planned-edge);--pen:var(--on-planned);--icon:var(--draw-planned)}
+#map .doing{background-image:linear-gradient(to bottom,color-mix(in oklab,var(--pen) 50%,var(--fill)) 14%,transparent 14%)}
+#map .waiting::after{content:"?";font:bold 15px/1 system-ui;position:absolute;background:var(--fill);color:var(--pen);border-radius:50%}
+#map .planned{border-style:var(--planned-border);background-image:repeating-linear-gradient(125deg,transparent 0 5px,color-mix(in oklab,var(--pen) 55%,var(--fill)) 5px 8px)}
+#map button.c::before{content:"";position:absolute;inset:0;background:var(--icon) center/contain no-repeat;pointer-events:none}
+.c :is(.n,.t){display:none;position:relative;background:var(--fill);box-shadow:0 0 0 3px var(--fill);color:var(--pen);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#map[data-label=number] .c:not(.waiting) .n,#map[data-label=title] .c:not(.waiting) .t{display:block}
+#map[data-label=number] button.c{min-width:36px;min-height:32px}
+#map .cells button.c .t{line-height:1.8}
+#map[data-label=title] button.c{width:min(172px,100%);height:max(46px,var(--size));padding:5px 14px}
+#map[data-shape=tiles] .cells{gap:14px 7px;padding-inline:7px;border-bottom:5px double var(--ink);padding-bottom:12px}
+#map[data-shape=tiles] button.c{border-radius:3px 12px 3px 3px;box-shadow:0 4px 0 var(--edge)}
+#map[data-shape=wall] .cells{gap:10px;padding:14px;background:var(--paper) center/cover}
+#map[data-shape=wall] button.c{rotate:-3deg;border-radius:1px;box-shadow:3px 3px var(--ink)}
+#map[data-shape=wall] button.c:nth-child(3n){rotate:2deg}
+#map[data-shape=rack] .cells{border:2px solid var(--soft);border-radius:6px;padding:14px 24px;gap:12px;position:relative}
+#map[data-shape=rack] .cells::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 10px 50%,var(--soft) 3px,transparent 4px),radial-gradient(circle at calc(100% - 10px) 50%,var(--soft) 3px,transparent 4px)}
+#map[data-shape=rack] button.c{border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--soft),inset 0 3px 0 #fff4}
+#map[data-shape=rack][data-label=title] button.c{border-radius:14px}
+#map[data-shape=comb] .cells{gap:6px;padding-left:calc(var(--size)/2 + 8px);padding-bottom:12px}
+#map[data-shape=comb] button.c,.sample[data-shape=comb] .c{clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%);border-radius:0}
+#map[data-shape=comb] button.c{background-color:var(--edge)}
+#map[data-shape=comb] button.c::before{clip-path:inherit;background-color:var(--fill);background-image:var(--icon)}
+#map[data-shape=comb]:not([data-label=title]) button.c{height:calc(var(--size)*1.12)}
+#map[data-shape=track] .group{border-top:0}
+#map[data-shape=track] .cells{gap:14px;padding:14px 12px;border-block:3px double var(--soft)}
+#map[data-shape=track] button.c,.sample[data-shape=track] .c{border-radius:50% 50% 38% 38%/20% 20% 70% 70%}
+#map[data-shape=track] button.c:nth-child(even){translate:0 5px}
+#map button.c:focus-visible{transform:none!important;rotate:0deg!important;z-index:2}
+#map[data-label=title] button.waiting .t{display:block;max-width:calc(100% - 12px);margin-left:12px}
+#map[data-label=title] button.waiting::after{left:9px!important}
+@media(max-width:480px){
+  #map[data-label=title] button.c{width:calc(50% - 8px);padding-inline:9px;min-height:66px}
+  #map[data-label=title] .cells button.c .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+  /* Two lines leave no room for the stitching. */
+  #map[data-shape=tiles][data-label=title] button.c::before{border:0}
+}
+/* At desk width keep each bank of lights beside its label and vent. */
+#map[data-shape=rack] .group{border:4px solid var(--line);padding:12px;margin-top:12px}
+#map[data-shape=rack] button.c:is(.doing,.done){box-shadow:0 0 6px var(--fill),inset 0 3px 0 #fff4}
+@media(min-width:900px){
+  #map[data-shape=rack] .group{grid-template-columns:215px 1fr 84px;align-items:center;gap:20px;padding-inline:20px}
+  #map[data-shape=rack] .group::after{content:"";height:36px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 9px);opacity:.55}
+  #map[data-shape=rack] .group>div:first-child{display:block}
+  #map[data-shape=comb] .group{grid-template-columns:190px 1fr}
+  #map[data-shape=comb] .group>div:first-child{display:block}
+}
+/* Hexagons need a complete edge even where a rectangular border was cut. */
+#map[data-shape=comb] button.c.doing::before{background-image:var(--icon),linear-gradient(to bottom,color-mix(in oklab,var(--pen) 50%,var(--fill)) 22%,transparent 22%)}
+#map[data-shape=comb] button.c.planned::before{background-image:var(--icon),repeating-linear-gradient(125deg,transparent 0 5px,color-mix(in oklab,var(--pen) 55%,var(--fill)) 5px 8px)}
+
+#map[data-gap=close] .cells{gap:6px}
+#map[data-gap=wide] .cells{gap:22px}
+#map[data-shape=tiles] button.c::before{inset:6px;border:1px dashed #ffffff80;border-radius:3px 8px 3px 3px}
+#map[data-shape=tiles] .cells{padding-block:13px}
+#map[data-shape=tiles] button.c{font-size:14px}
+#map[data-cut=slant]:is([data-shape=wall],[data-shape=cells]) button.c{clip-path:polygon(9% 4%,97% 0,90% 96%,0 100%);background-color:var(--edge)}
+#map[data-cut=slant]:is([data-shape=wall],[data-shape=cells]) button.c::before{clip-path:inherit;background-color:var(--fill)}
+#map[data-label=number] button.c{min-width:44px}
+#map[data-label=number] .cells .n{padding:0 1px}
+.c[data-finish=done2]{--fill:var(--done2);--edge:var(--done2-edge);--pen:var(--on-done2)}
+.c[data-finish=done3]{--fill:var(--done3);--edge:var(--done3-edge);--pen:var(--on-done3)}
+.c[data-finish=done4]{--fill:var(--done4);--edge:var(--done4-edge);--pen:var(--on-done4)}
+.c[data-finish=done5]{--fill:var(--done5);--edge:var(--done5-edge);--pen:var(--on-done5)}

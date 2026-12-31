@@ -1,0 +1,1 @@
+{ "name": "agenttales", "author": { "name": "Chris DiMartino" }, "version": "0.1.0", "description": "Teaches agents to save what each finished task delivered, so that AgentTales can show it.", "license": "MIT" }

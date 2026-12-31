@@ -1,0 +1,140 @@
+{
+ "name": "Stockwell",
+ "about": "Stock and ordering for small shops, on any computer in the shop.",
+ "steps": [
+  "Planning",
+  "Building",
+  "Review",
+  "Testing"
+ ],
+ "cards": [
+  {
+   "id": "1",
+   "title": "What to order today",
+   "group": "Stock",
+   "state": "done",
+   "finishedAt": 0.5,
+   "summary": "The first page now lists what will run out and when, worked out from the last four weeks of sales. In the trial shop it caught oat milk a day early.",
+   "pictures": [
+    {
+     "file": "pictures/three-things-to-order.png",
+     "title": "The first page in the morning"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Count with a scanner",
+   "group": "Stock",
+   "state": "done",
+   "finishedAt": 12,
+   "summary": "Scan a shelf and the count updates as you go. Scan the same thing twice and it asks before adding it again."
+  },
+  {
+   "id": "3",
+   "title": "Several shops, one list",
+   "group": "Stock",
+   "state": "doing",
+   "step": "Building",
+   "working": true,
+   "startedAt": 0.9
+  },
+  {
+   "id": "4",
+   "title": "Use-by dates",
+   "group": "Stock",
+   "state": "todo"
+  },
+  {
+   "id": "5",
+   "title": "Order in one step",
+   "group": "Ordering",
+   "state": "done",
+   "finishedAt": 2,
+   "summary": "The order arrives filled in with enough for ten days. Change any amount, then send it.",
+   "pictures": [
+    {
+     "file": "pictures/an-order-ready-to-send.png",
+     "title": "An order ready to send"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Prices that changed",
+   "group": "Ordering",
+   "state": "done",
+   "finishedAt": 6,
+   "summary": "When a supplier puts a price up, the old one stays beside it so you can see the difference before you order."
+  },
+  {
+   "id": "7",
+   "title": "Orders that send themselves",
+   "group": "Ordering",
+   "state": "todo"
+  },
+  {
+   "id": "8",
+   "title": "Returns",
+   "group": "Ordering",
+   "state": "planned"
+  },
+  {
+   "id": "9",
+   "title": "Sales by the hour",
+   "group": "Sales",
+   "state": "done",
+   "finishedAt": 4,
+   "summary": "See your busiest hours at a glance. The trial shop moved a delivery out of its 6 pm rush.",
+   "pictures": [
+    {
+     "file": "pictures/sales-by-hour.png",
+     "title": "Average sales in each hour"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "title": "Connect the till",
+   "group": "Sales",
+   "state": "done",
+   "finishedAt": 19,
+   "summary": "Sales come across from the till every minute. If the internet drops they catch up later and nothing is counted twice."
+  },
+  {
+   "id": "11",
+   "title": "A monthly summary",
+   "group": "Sales",
+   "state": "doing",
+   "step": "Testing",
+   "working": true,
+   "startedAt": 0.3
+  },
+  {
+   "id": "12",
+   "title": "Export for the accountant",
+   "group": "Sales",
+   "state": "todo"
+  },
+  {
+   "id": "13",
+   "title": "Labels for the shelves",
+   "group": "Stock",
+   "state": "doing",
+   "step": "Review",
+   "startedAt": 1.5,
+   "waiting": {
+    "since": 0.1,
+    "text": "Can you read the new shelf labels from two metres away?",
+    "detail": "The price is now in large type with the product’s name underneath. The trial shop needs the labels before Monday. If they’re hard to read, tell me what to make bigger.",
+    "act": "Print the sheet in the pull request and try a label on a shelf. If it reads well, approve it there. The link is only an example.",
+    "links": [
+     {
+      "label": "Pull request 48",
+      "url": "https://example.com/stockwell/pull/48"
+     }
+    ]
+   }
+  }
+ ]
+}

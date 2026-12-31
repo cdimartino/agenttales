@@ -1,0 +1,2 @@
+.two{columns:2;column-gap:40px}.two li{break-inside:avoid}
+@media(max-width:760px){.two{columns:1}}

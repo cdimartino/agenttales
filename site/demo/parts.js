@@ -1,0 +1,12 @@
+import * as part0 from './all/all.js';
+import * as part1 from './ask/ask.js';
+import * as part2 from './empty/empty.js';
+import * as part3 from './feedback/feedback.js';
+import * as part4 from './head/head.js';
+import * as part5 from './looks/looks.js';
+import * as part6 from './made-up/made-up.js';
+import * as part7 from './map/map.js';
+import * as part8 from './next/next.js';
+import * as part9 from './now/now.js';
+import * as part10 from './shipped/shipped.js';
+export const parts = [['all', part0], ['ask', part1], ['empty', part2], ['feedback', part3], ['head', part4], ['looks', part5], ['made-up', part6], ['map', part7], ['next', part8], ['now', part9], ['shipped', part10]];

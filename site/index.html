@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>AgentTales · What did your agents do last night?</title>
+  <meta name="description" content="See finished work, follow progress and answer your coding agents’ questions on one local page. Free and open source.">
+  <link rel="canonical" data-link="home" href="https://agenttales.dev/">
+  <meta property="og:title" content="AgentTales · What did your agents do last night?">
+  <meta property="og:description" content="See finished work, follow progress and answer your coding agents’ questions on one local page. Free and open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" data-link="home" content="https://agenttales.dev/">
+  <meta property="og:image" data-link="share" content="https://agenttales.dev/pictures/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AgentTales asks what your agents did last night. Ridgeline shows seven finished cards and asks when to stop sharing a walker’s location.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="pictures/icon.png">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="copy.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top screen">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="34" height="34">AgentTales</a>
+    <a href="features.html">Features</a>
+    <a href="demo/">Demo</a>
+    <a data-link="guides" href="https://github.com/cdimartino/agenttales/tree/main/docs/guide">Guides</a>
+    <a data-link="github" href="https://github.com/cdimartino/agenttales">GitHub</a>
+  </nav>
+  <div class="wrap hero">
+    <h1>What did your agents do last night?</h1>
+    <div class="intro">
+      <p>AgentTales visualizes the work your coding agents do. See what they’ve finished, what’s under way and what’s waiting for you.</p>
+      <div class="command"><code data-copy>npx agenttales demo</code></div>
+      <p class="small">Free and open source. Runs on your computer.</p>
+    </div>
+  </div>
+  <div class="fan wrap">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="pictures/show/stockwell-page-dark.webp"><img src="pictures/show/stockwell-page.webp" width="2400" height="1810" alt="AgentTales pages for three projects. Stockwell has shelves of boxes"></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="pictures/show/ridgeline-page-dark.webp"><img src="pictures/show/ridgeline-page.webp" width="2400" height="1810" alt="Ridgeline has a contour map"></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="pictures/show/switchover-page-dark.webp"><img src="pictures/show/switchover-page.webp" width="2400" height="1810" alt="Switchover has two racks of servers"></picture>
+  </div>
+</header>
+<main id="main">
+  <section class="stage screen" id="example" aria-labelledby="example-title">
+    <div class="wrap">
+      <h2 id="example-title">Three example projects, each with its own page</h2>
+      <fieldset class="tabs">
+        <legend class="hide">Choose an example</legend>
+        <input type="radio" name="look" id="ridgeline" checked><label for="ridgeline"><img src="pictures/show/boot.svg" alt="" width="30" height="30"><span>Ridgeline <small>a walking app</small></span></label>
+        <input type="radio" name="look" id="stockwell"><label for="stockwell"><img src="pictures/show/box.svg" alt="" width="30" height="30"><span>Stockwell <small>ordering for shops</small></span></label>
+        <input type="radio" name="look" id="switchover"><label for="switchover"><img src="pictures/show/plug.svg" alt="" width="30" height="30"><span>Switchover <small>a payments move</small></span></label>
+      </fieldset>
+      <div class="window">
+        <picture class="for-ridgeline">
+          <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="pictures/show/ridgeline-phone-dark.webp" width="840" height="1520">
+          <source media="(max-width: 599px)" srcset="pictures/show/ridgeline-phone.webp" width="840" height="1520">
+          <source media="(prefers-color-scheme: dark)" srcset="pictures/show/ridgeline-page-dark.webp">
+          <img src="pictures/show/ridgeline-page.webp" width="2400" height="1810" loading="lazy" alt="AgentTales showing Ridgeline, with a contour map and a route at the top. Seven cards are finished, two are being worked on, and one asks whether location sharing should stop by itself.">
+        </picture>
+        <picture class="for-stockwell">
+          <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="pictures/show/stockwell-phone-dark.webp" width="840" height="1520">
+          <source media="(max-width: 599px)" srcset="pictures/show/stockwell-phone.webp" width="840" height="1520">
+          <source media="(prefers-color-scheme: dark)" srcset="pictures/show/stockwell-page-dark.webp">
+          <img src="pictures/show/stockwell-page.webp" width="2400" height="1810" loading="lazy" alt="AgentTales showing Stockwell, with shelves of coloured boxes at the top. Six of its twelve cards are finished.">
+        </picture>
+        <picture class="for-switchover">
+          <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="pictures/show/switchover-phone-dark.webp" width="840" height="1520">
+          <source media="(max-width: 599px)" srcset="pictures/show/switchover-phone.webp" width="840" height="1520">
+          <source media="(prefers-color-scheme: dark)" srcset="pictures/show/switchover-page-dark.webp">
+          <img src="pictures/show/switchover-page.webp" width="2400" height="1810" loading="lazy" alt="AgentTales showing Switchover, with cables moving from one rack to another at the top. Six of its twelve services have moved.">
+        </picture>
+      </div>
+      <p class="after">These projects are made up. The pages are the real app.</p>
+    </div>
+  </section>
+
+  <section id="shipped" class="screen">
+    <div class="wrap result">
+    <div>
+    <div class="lead">
+      <h2>See what changed for the people who use it</h2>
+      <p>Your board tells you a task is done. AgentTales shows what that means for someone using it, in plain words and pictures.</p>
+    </div>
+      <div class="board">
+        <h3>On your board</h3>
+        <div class="ticket"><b>Reduce GPS polling on low-curvature segments</b><span>Done</span></div>
+        <h3>In AgentTales</h3>
+        <dl>
+          <div><dt>What’s different now</dt><dd>A few plain sentences about what people will notice.</dd></div>
+          <div><dt>What’s still untried</dt><dd>Agents are taught to say what nobody has tested yet.</dd></div>
+          <div><dt>Something to look at</dt><dd>Pictures, films and sounds of the finished work.</dd></div>
+          <div><dt>The code behind it</dt><dd>Open the pull request when your board links to it.</dd></div>
+        </dl>
+      </div>
+    </div>
+      <figure class="paper"><picture><source media="(prefers-color-scheme: dark)" srcset="pictures/show/ridgeline-open-dark.webp"><img loading="lazy" src="pictures/show/ridgeline-open.webp" width="1472" height="1534" alt="The finished card, called A day out on one charge. It says an eight hour walk now uses 11% of the battery where it used 34%, and that nobody has tried an older phone. A chart compares the two."></picture></figure>
+    </div>
+  </section>
+
+  <section id="kinds" class="screen">
+    <div class="wrap proof">
+    <div class="lead">
+      <h2>Whatever they built, see how it came out</h2>
+      <p>Agents save the result that suits the work. You can open every one of them from the project’s page.</p>
+    </div>
+    <div class="wall">
+      <figure>
+        <div class="film"><video aria-label="An arrow follows a route up a hill while the climb fills in below" muted loop playsinline preload="none" poster="pictures/show/following-a-route.webp" src="pictures/show/following-a-route.mp4" width="960" height="600"></video></div>
+        <figcaption><b>Something that moves</b> Watch a film of it working.</figcaption>
+      </figure>
+      <figure>
+        <img src="pictures/show/an-order-ready-to-send.webp" loading="lazy" width="1200" height="750" alt="An order for a shop, filled in with three items and a total.">
+        <figcaption><b>A new screen</b> See the finished screen.</figcaption>
+      </figure>
+      <figure>
+        <img src="pictures/show/checkout-before-and-after.webp" loading="lazy" width="1200" height="750" alt="A chart of checkout speed dropping from about 680 milliseconds to 190 at the moment of the switch.">
+        <figcaption><b>Something faster</b> Compare before and after.</figcaption>
+      </figure>
+      <figure>
+        <blockquote>All 18,200 subscriptions renew through the new API. Two with expired cards were left alone and listed for support.</blockquote>
+        <figcaption><b>Work with no screen</b> Read what happened in plain words.</figcaption>
+      </figure>
+    </div>
+    </div>
+  </section>
+
+  <section id="waiting" class="screen">
+    <div class="wrap split">
+      <div class="lead">
+        <h2>Answer once and the work carries on</h2>
+        <p>Questions come first. Pick a suggestion or write your own reply. On Kangentic it goes to the agent. Check the receipt to see if it arrived or is waiting. Backlog.md and Beads save replies on the task.</p>
+      </div>
+      <figure class="paper"><picture><source media="(prefers-color-scheme: dark)" srcset="pictures/show/ridgeline-ask-dark.webp"><img loading="lazy" src="pictures/show/ridgeline-ask.webp" width="1192" height="1014" alt="The agent asks whether sharing should stop by itself after a while. It offers Stop after eight hours, which it recommends, Stop at midnight, and Keep going until turned off, with a box for another answer."></picture></figure>
+    </div>
+  </section>
+
+  <section id="all" class="screen"><div class="wrap split flip">
+    <div class="lead">
+      <h2>Every project on one page</h2>
+      <p>Start with what needs you. Below that, see how far along each project is, and open any of them for the full story.</p>
+      <p>Each one can have its own colours, artwork and words, so you know where you are at a glance.</p>
+    </div>
+    <figure class="paper"><picture><source media="(prefers-color-scheme: dark)" srcset="pictures/show/all-dark.webp"><img loading="lazy" src="pictures/show/all.webp" width="2000" height="2190" alt="The first page says one thing needs you, six are being worked on and nineteen are finished. Ridgeline, Stockwell and Switchover are listed with their progress."></picture></figure>
+  </div></section>
+
+  <section id="agents" class="screen">
+    <div class="wrap">
+      <div class="lead">
+        <h2>Your agents write it up for you</h2>
+        <p>A small skill teaches Claude Code, Codex and others to save what they made when they finish. It’s one command, and you never have to run it.</p>
+      </div>
+      <div class="tell">
+        <pre><code>agenttales shipped 1
+  --say "Pick an area and it downloads for
+         the walk. If the download is cut
+         off it carries on from where it
+         stopped."
+  --show area.png="Choosing an area"</code></pre>
+        <figure>
+          <img src="pictures/show/maps-with-no-signal.webp" loading="lazy" width="1200" height="750" alt="A map with an area marked for download, 57 of 84 megabytes done.">
+          <figcaption><b>Maps with no signal</b> Pick an area and it downloads for the walk. If the download is cut off it carries on from where it stopped.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="screen" id="fits">
+  <section id="boards" class="wrap split">
+    <div class="lead">
+      <h2>Keep the board you have</h2>
+      <p>AgentTales only reports. Planning, moving and approving work stay where they are.</p>
+    </div>
+    <dl>
+      <div><dt><a data-link="kangentic" href="https://www.kangentic.com">Kangentic</a></dt><dd>Found by itself. Answers go to the card’s agent.</dd></div>
+      <div><dt><a data-link="backlog" href="https://github.com/MrLesk/Backlog.md">Backlog.md</a> and <a data-link="beads" href="https://github.com/gastownhall/beads">Beads</a></dt><dd>Add a folder. Answers are saved on the task.</dd></div>
+      <div><dt><a data-link="taskmaster" href="https://github.com/eyaltoledano/claude-task-master">Task Master</a> and GitHub</dt><dd>Reads tasks, issues, pull requests and Projects. Reply in the tool itself.</dd></div>
+      <div><dt><a data-link="boards" href="https://github.com/cdimartino/agenttales/blob/main/docs/boards.md">Anything else</a></dt><dd>Save <code>agenttales.json</code>. Run <code>npx agenttales add</code> there.</dd></div>
+    </dl>
+  </section>
+
+  <section id="private" class="wrap split">
+    <div class="lead">
+      <h2>It stays on your computer</h2>
+      <p><a data-link="security" href="https://github.com/cdimartino/agenttales/blob/main/SECURITY.md">How that’s enforced</a></p>
+    </div>
+    <ul class="plain">
+      <li>No account, no tracking, and nothing sent online unless you add a GitHub repository.</li>
+      <li>No AI model of its own, so it costs no tokens.</li>
+      <li>Pressing a choice or Send writes back to your board.</li>
+      <li>Your settings and saved results are in one folder you can delete.</li>
+    </ul>
+  </section>
+
+  </div>
+
+  <section id="questions" class="screen">
+    <div class="wrap split">
+    <div class="lead">
+      <h2>Questions</h2>
+      <p>Something else? <a data-link="issues" href="https://github.com/cdimartino/agenttales/issues">Ask on GitHub</a></p>
+    </div>
+    <div>
+      <details name="question" open><summary>Can it change my code?</summary><p>AgentTales leaves your code alone. It adds files to your project only if you choose to share a look.</p><p>The agent you answer can change code. Treat your reply like any other instruction. Backlog.md and Beads save answers in their own files.</p><p>Turn off answers with <code>npx agenttales --read-only</code>.</p></details>
+      <details name="question"><summary>Does anything leave my computer?</summary><p>The page only answers to this computer, so other websites and devices can’t open it. Other accounts on this computer may have access.</p><p>If you add a GitHub repository, AgentTales reads issues, pull requests and pictures using your <code>gh</code> sign-in.</p><p>The agent you answer may send your words to its AI provider. <a data-link="privacy" href="https://github.com/cdimartino/agenttales/blob/main/docs/privacy.md">What each board sends</a></p></details>
+      <details name="question"><summary>Does it cost tokens?</summary><p>AgentTales uses none. There’s no AI model inside it and no key to set up.</p><p>An agent writing up its work uses tokens from its own session. The amount varies.</p></details>
+      <details name="question"><summary>How do I see my own projects?</summary><p>Run <code>npx agenttales</code> and leave it running. Kangentic projects appear automatically. For other local boards, open another terminal in the project folder and run <code>npx agenttales add</code>. GitHub has <a data-link="guides" href="https://github.com/cdimartino/agenttales/tree/main/docs/guide">its own steps</a>.</p><p>Missing a project? Run <code>npx agenttales doctor</code>.</p></details>
+      <details name="question"><summary>What if my agents don’t use the skill?</summary><p>You’ll still see something useful. AgentTales uses the board’s own summary, any pictures attached to the card, and pictures added by its commits. It picks those by name, so now and then it will choose a wrong one.</p><p>With the skill, the agent chooses the pictures and says what changed and what nobody has tried. <a data-link="agents" href="https://github.com/cdimartino/agenttales/blob/main/docs/agents.md">How to add it to Claude Code, Codex and others</a></p></details>
+      <details name="question"><summary>How does a project get its own look?</summary><p>Every project starts with its own colours and pattern, so you can tell them apart straight away.</p><p>To go further, add a small settings file with your own picture, colours, type, section names and card shapes. AgentTales checks contrast and layout in light and dark and repairs some problems. A look can’t run scripts or change the questions you’re asked. <a data-link="looks" href="https://github.com/cdimartino/agenttales/blob/main/docs/looks.md">Make a look</a></p></details>
+      <details name="question"><summary>What do I need, and how do I remove it?</summary><p>You need <a data-link="node" href="https://nodejs.org">Node 22.15 or later</a>. Most testing has been on Macs.</p><p>If you enabled startup, run <code>agenttales login off</code>. Stop AgentTales. Delete <code>~/.agenttales</code> to clear settings and saved results. Browser data, shared looks and sent messages stay. <a data-link="removal" href="https://github.com/cdimartino/agenttales/blob/main/docs/guide/getting-started.md#remove-your-settings">Full removal steps</a></p><p>Ctrl+C removes the demo projects. Clear leftovers with <code>npx agenttales demo --remove</code>.</p></details>
+    </div>
+    </div>
+  </section>
+
+</main>
+<footer class="end screen">
+  <div class="wrap">
+    <h2>Read your first tale</h2>
+    <p>Three made-up projects, nothing of yours touched.</p>
+    <div class="command"><code data-copy>npx agenttales demo</code></div>
+    <p class="links">
+      <a href="features.html">Every feature</a>
+      <a data-link="github" href="https://github.com/cdimartino/agenttales">GitHub</a>
+      <a data-link="guides" href="https://github.com/cdimartino/agenttales/tree/main/docs/guide">Guides</a>
+      <a data-link="issues" href="https://github.com/cdimartino/agenttales/issues">Report a problem</a>
+      <a data-link="licence" href="https://github.com/cdimartino/agenttales/blob/main/LICENSE">MIT licence</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

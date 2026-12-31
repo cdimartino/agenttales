@@ -1,0 +1,16 @@
+{
+  "name": "agenttales",
+  "version": "0.1.0",
+  "description": "See what your coding agents finished, what they're doing and what they need from you. Runs locally with optional replies, no account and no model.",
+  "homepage": "https://agenttales.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/cdimartino/agenttales.git" },
+  "bugs": "https://github.com/cdimartino/agenttales/issues",
+  "type": "module",
+  "bin": { "agenttales": "bin/agenttales.js" },
+  "files": ["bin", "src", "web", "examples", "skills", ".claude-plugin", "docs/looks.md", "docs/make-a-look.md"],
+  "engines": { "node": ">=22.15" },
+  "scripts": { "start": "node bin/agenttales.js", "demo": "node bin/agenttales.js demo", "test": "node --test" },
+  "keywords": ["agents", "coding-agents", "claude-code", "codex", "progress-report", "dashboard", "kangentic", "backlog"],
+  "license": "MIT",
+  "private": true
+}

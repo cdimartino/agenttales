@@ -1,0 +1,15 @@
+.ask{background:var(--amber-tile);border-radius:8px;padding:18px 20px;margin-top:14px;scroll-margin-top:16px}.ask p{max-width:76ch;margin-top:5px}.ask details{margin-top:10px}.detail{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;max-height:420px;overflow:auto;padding-block:8px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}label{display:block;font-weight:600;margin:12px 0 5px}
+textarea{width:100%;font:inherit;padding:10px 12px;border-radius:6px;border:1.5px solid var(--soft);background:var(--bg);color:var(--ink);resize:vertical}
+.send{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+#you,.said,.receipt{overflow-wrap:anywhere}
+#you article+h2{margin-top:32px}
+/* Let the browser find a font for choices beginning with a quoted mark. */
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px;font-family:sans-serif}
+.choices>*{max-width:100%;white-space:pre-wrap}
+.choices button,.act .button{border-color:var(--amber);background:var(--bg);color:var(--amber)}
+.choices button:hover,.act .button:hover{box-shadow:inset 0 0 0 1px var(--amber)}
+.choices small{display:block;color:var(--soft);font-size:14px;font-weight:500}
+.act,.receipt{margin-top:14px;padding:12px 16px;background:var(--bg);border-radius:6px}
+.act h4{margin:0}.act .button{margin-top:10px}
+@media(max-width:520px){.choices>*{width:100%}}

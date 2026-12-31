@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/cdimartino/agenttales/discussions # link: discussions
+    about: Talk to other people using AgentTales.
+  - name: Report a security problem privately
+    url: https://github.com/cdimartino/agenttales/security/advisories/new # link: report
+    about: Keep security details out of public issues.

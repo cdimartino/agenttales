@@ -1,0 +1,122 @@
+{
+ "name": "Switchover",
+ "about": "Moving a company’s payments from the old API to the new one without a day off.",
+ "steps": [
+  "Replaying",
+  "Switching",
+  "Watching"
+ ],
+ "cards": [
+  {
+   "id": "1",
+   "title": "Checkout",
+   "group": "Taking money",
+   "state": "done",
+   "finishedAt": 0.6,
+   "summary": "Checkout uses the new API. The slowest requests now take 190 ms where they took 680. No payment failed during the switch.",
+   "pictures": [
+    {
+     "file": "pictures/checkout-before-and-after.png",
+     "title": "Checkout speed on the day we switched"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Subscriptions",
+   "group": "Taking money",
+   "state": "done",
+   "finishedAt": 5,
+   "summary": "All 18,200 subscriptions renew through the new API. Two with expired cards were left alone and listed for support."
+  },
+  {
+   "id": "3",
+   "title": "Gift cards",
+   "group": "Taking money",
+   "state": "done",
+   "finishedAt": 8,
+   "summary": "Gift cards moved overnight. Balances were compared before and after and every one matched."
+  },
+  {
+   "id": "4",
+   "title": "Saved cards",
+   "group": "Taking money",
+   "state": "doing",
+   "step": "Switching",
+   "working": true,
+   "startedAt": 0.4
+  },
+  {
+   "id": "5",
+   "title": "Shop tills",
+   "group": "Taking money",
+   "state": "todo"
+  },
+  {
+   "id": "6",
+   "title": "Refunds",
+   "group": "Giving it back",
+   "state": "done",
+   "finishedAt": 1.4,
+   "summary": "We replayed a day of 4,812 refunds against both APIs. All but three got the same answer. Those three were being refunded twice by the old API. The new one stops it.",
+   "pictures": [
+    {
+     "file": "pictures/a-day-of-refunds-replayed.png",
+     "title": "One day of refunds, replayed"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "title": "Disputes",
+   "group": "Giving it back",
+   "state": "doing",
+   "step": "Replaying",
+   "working": true,
+   "startedAt": 0.8
+  },
+  {
+   "id": "8",
+   "title": "Store credit",
+   "group": "Giving it back",
+   "state": "todo"
+  },
+  {
+   "id": "9",
+   "title": "Invoices",
+   "group": "Keeping count",
+   "state": "done",
+   "finishedAt": 11,
+   "summary": "Invoices keep their old numbers. New ones carry on from the next number with no gap."
+  },
+  {
+   "id": "10",
+   "title": "Payouts",
+   "group": "Keeping count",
+   "state": "done",
+   "finishedAt": 7,
+   "summary": "Payouts reach the bank at the same time each day as before. Finance checked the first three."
+  },
+  {
+   "id": "11",
+   "title": "Tax reports",
+   "group": "Keeping count",
+   "state": "todo"
+  },
+  {
+   "id": "12",
+   "title": "Turn the old API off",
+   "group": "Keeping count",
+   "state": "planned"
+  },
+  {
+   "id": "13",
+   "title": "Bank transfers",
+   "group": "Taking money",
+   "state": "doing",
+   "step": "Replaying",
+   "working": false,
+   "startedAt": 3
+  }
+ ]
+}

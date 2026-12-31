@@ -1,0 +1,273 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: AgentTales DNS and permanent redirects. Follow docs/domains.md in order.
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues: [zones, site, redirects]
+  GitHubOwner:
+    Type: String
+    AllowedPattern: '[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?'
+  GitHubChallenge:
+    Type: String
+    AllowedPattern: '[A-Za-z0-9_-]{1,253}'
+
+Rules:
+  CertificateRegion:
+    Assertions:
+      - Assert: !Equals [!Ref 'AWS::Region', us-east-1]
+        AssertDescription: Start in us-east-1 because CloudFront needs its certificate there.
+
+Conditions:
+  PublishSite: !Not [!Equals [!Ref Stage, zones]]
+  Redirect: !Equals [!Ref Stage, redirects]
+
+Resources:
+  # Keep delegated zones even on deletion or replacement. Only a failed creation cleans up.
+  DevZone:
+    Type: AWS::Route53::HostedZone
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: agenttales.dev
+  DevRecords:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref DevZone
+      RecordSets:
+        - Name: agenttales.dev
+          Type: MX
+          TTL: '300'
+          ResourceRecords: ['0 .']
+        - Name: agenttales.dev
+          Type: TXT
+          TTL: '300'
+          ResourceRecords: ['"v=spf1 -all"']
+        - Name: _dmarc.agenttales.dev
+          Type: TXT
+          TTL: '300'
+          ResourceRecords: ['"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s"']
+        - Name: !Sub '_github-pages-challenge-${GitHubOwner}.agenttales.dev'
+          Type: TXT
+          TTL: '300'
+          ResourceRecords: [!Sub '"${GitHubChallenge}"']
+
+  OrgZone:
+    Type: AWS::Route53::HostedZone
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: agenttales.org
+  OrgRecords:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref OrgZone
+      RecordSets:
+        - Name: agenttales.org
+          Type: MX
+          TTL: '300'
+          ResourceRecords: ['0 .']
+        - Name: agenttales.org
+          Type: TXT
+          TTL: '300'
+          ResourceRecords: ['"v=spf1 -all"']
+        - Name: _dmarc.agenttales.org
+          Type: TXT
+          TTL: '300'
+          ResourceRecords: ['"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s"']
+
+  CcZone:
+    Type: AWS::Route53::HostedZone
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: agenttales.cc
+  CcRecords:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref CcZone
+      RecordSets:
+        - Name: agenttales.cc
+          Type: MX
+          TTL: '300'
+          ResourceRecords: ['0 .']
+        - Name: agenttales.cc
+          Type: TXT
+          TTL: '300'
+          ResourceRecords: ['"v=spf1 -all"']
+        - Name: _dmarc.agenttales.cc
+          Type: TXT
+          TTL: '300'
+          ResourceRecords: ['"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s"']
+
+  # Verify and claim the name on Pages before publishing any of these records.
+  Pages:
+    Type: AWS::Route53::RecordSetGroup
+    Condition: PublishSite
+    Properties:
+      HostedZoneId: !Ref DevZone
+      RecordSets:
+        - Name: agenttales.dev
+          Type: A
+          TTL: '300'
+          ResourceRecords:
+            - 185.199.108.153
+            - 185.199.109.153
+            - 185.199.110.153
+            - 185.199.111.153
+        - Name: agenttales.dev
+          Type: AAAA
+          TTL: '300'
+          ResourceRecords:
+            - 2606:50c0:8000::153
+            - 2606:50c0:8001::153
+            - 2606:50c0:8002::153
+            - 2606:50c0:8003::153
+        - Name: www.agenttales.dev
+          Type: CNAME
+          TTL: '300'
+          ResourceRecords: [!Sub '${GitHubOwner}.github.io.']
+
+  # ACM can validate only after the registrar delegates both zones.
+  RedirectCertificate:
+    Type: AWS::CertificateManager::Certificate
+    Condition: Redirect
+    Properties:
+      DomainName: agenttales.org
+      SubjectAlternativeNames: [www.agenttales.org, agenttales.cc, www.agenttales.cc]
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: agenttales.org
+          HostedZoneId: !Ref OrgZone
+        - DomainName: www.agenttales.org
+          HostedZoneId: !Ref OrgZone
+        - DomainName: agenttales.cc
+          HostedZoneId: !Ref CcZone
+        - DomainName: www.agenttales.cc
+          HostedZoneId: !Ref CcZone
+
+  SendToSite:
+    Type: AWS::CloudFront::Function
+    Condition: Redirect
+    Properties:
+      Name: !Sub '${AWS::StackName}-redirect'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Send every path to the same path on AgentTales
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          // Rebuilding the query would lose ordering and could double-encode escapes.
+          var query = request.rawQueryString();
+          return {
+            statusCode: 301,
+            statusDescription: 'Moved Permanently',
+            headers: {
+              location: { value: 'https://agenttales.dev' + request.uri + (query ? '?' + query : '') },
+              'cache-control': { value: 'public, max-age=3600' }
+            }
+          };
+        }
+
+  Redirects:
+    Type: AWS::CloudFront::Distribution
+    Condition: Redirect
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        IPV6Enabled: true
+        Aliases: [agenttales.org, www.agenttales.org, agenttales.cc, www.agenttales.cc]
+        ViewerCertificate:
+          AcmCertificateArn: !Ref RedirectCertificate
+          MinimumProtocolVersion: TLSv1.2_2021
+          SslSupportMethod: sni-only
+        # CloudFront requires an origin even though the function always answers first.
+        Origins:
+          - DomainName: agenttales.dev
+            Id: site
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: allow-all  # HTTP goes straight to HTTPS on .dev in one hop.
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad  # Managed-CachingDisabled
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt SendToSite.FunctionARN
+
+  # Z2FDTNDATAQYW2 is CloudFront's public alias zone in every account.
+  OrgAliases:
+    Type: AWS::Route53::RecordSetGroup
+    Condition: Redirect
+    Properties:
+      HostedZoneId: !Ref OrgZone
+      RecordSets:
+        - Name: agenttales.org
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt Redirects.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+        - Name: agenttales.org
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt Redirects.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+        - Name: www.agenttales.org
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt Redirects.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+        - Name: www.agenttales.org
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt Redirects.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+  CcAliases:
+    Type: AWS::Route53::RecordSetGroup
+    Condition: Redirect
+    Properties:
+      HostedZoneId: !Ref CcZone
+      RecordSets:
+        - Name: agenttales.cc
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt Redirects.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+        - Name: agenttales.cc
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt Redirects.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+        - Name: www.agenttales.cc
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt Redirects.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+        - Name: www.agenttales.cc
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt Redirects.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+
+Outputs:
+  DevServers:
+    Value: !Join [',', !GetAtt DevZone.NameServers]
+  OrgServers:
+    Value: !Join [',', !GetAtt OrgZone.NameServers]
+  CcServers:
+    Value: !Join [',', !GetAtt CcZone.NameServers]
+  Check:
+    Value: !Sub
+      - 'node tools/check-domains.js --github ${GitHubOwner} --dev ${Dev} --org ${Org} --cc ${Cc}'
+      - Dev: !Join [',', !GetAtt DevZone.NameServers]
+        Org: !Join [',', !GetAtt OrgZone.NameServers]
+        Cc: !Join [',', !GetAtt CcZone.NameServers]
