@@ -44,7 +44,8 @@ test('the site, README and board guides point readers to the next step', () => {
   const site = read('site/index.html') + read('site/features.html');
   for (const key of ['github','guides','releases','issues','discussions','security','licence'])
     assert.ok(site.includes('data-link="' + key + '" href="' + urls[key] + '"'), key);
-  for (const key of ['site','demo','releases','issues','discussions'])
+  assert.ok(!home.includes(urls.site), 'hold the site and browser demo until HTTPS works');
+  for (const key of ['github','releases','issues','discussions'])
     assert.ok(home.includes('][' + key + ']') && home.includes('[' + key + ']: ' + urls[key]), key);
   for (const file of fs.readdirSync(path.join(root, 'docs/guide')).filter(f => f.endsWith('.md')))
     assert.ok(home.includes('](docs/guide/' + file + ')'), file);
@@ -105,8 +106,10 @@ test('the launch checklist covers every public destination, cost and way back', 
       assert.ok(doc.includes('[' + name + ']: ' + url), name);
     }
   }
-  assert.ok(doc.includes(JSON.parse(read('package.json')).description.split('. ')[0] + '.'));
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.description, doc.split('## For GitHub’s About box\n\n')[1].split('\n')[0]);
   const topics = doc.match(/^Topics\n\n(.+)$/m)[1].split(', ');
+  assert.deepEqual(pkg.keywords, topics);
   assert.ok(topics.length > 0 && topics.length <= 20);
   for (const topic of topics) assert.match(topic, /^[a-z0-9-]{1,50}$/);
 });

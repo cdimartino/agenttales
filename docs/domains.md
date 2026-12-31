@@ -106,6 +106,14 @@ Allow minutes for registry updates and up to 48 hours for old answers to expire.
 
 Return to [the owner's Pages settings](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages). Choose **Continue verifying** if needed, then **Verify**. Wait for **Verified**. GitHub allows up to 24 hours for TXT changes. Recheck the login and value if it fails. Verification protects the name and its immediate subdomains including www from use by other GitHub accounts.
 
+Before assigning the domain, check that the launch identity can read the existing stack's parameter names. The AWS CLI uses [`cloudformation:GetTemplateSummary`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html) for both updates even when every parameter is supplied. Creating the zones does not test this permission.
+
+```sh
+aws cloudformation get-template-summary --stack-name agenttales-domains --region us-east-1 --query 'Parameters[].ParameterKey'
+```
+
+Expect `Stage`, `GitHubOwner` and `GitHubChallenge`. Stop on a refusal. Ask the owner to allow this read on the launch stack only.
+
 ## 6 · Claim the name before publishing addresses
 
 First finish [launch step 5](launch.md#5--site). Open `https://OWNER.github.io/agenttales/` with the approved login in place of OWNER and check the tab title and demo. Stop unless both work.

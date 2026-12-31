@@ -363,4 +363,6 @@ test('verify ownership independently and check the live preview before claiming 
   assert.doesNotMatch(steps.slice(1, 6).join('\n'), /OWNER\.github\.io|Finish the public site/);
   assert.match(steps[6], /OWNER\.github\.io\/agenttales\/[^]*Custom domain/);
   assert.match(steps[1], /aws sts get-caller-identity[^]*aws route53/);
+  assert.ok(steps[5].includes('cloudformation:GetTemplateSummary'));
+  assert.ok(steps[5].includes('aws cloudformation get-template-summary --stack-name agenttales-domains'));
 });

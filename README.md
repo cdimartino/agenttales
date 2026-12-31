@@ -2,8 +2,6 @@
 
 **See what your coding agents finished, what they’re doing and what they need from you.**
 
-[Website][site] · [Try it in your browser][demo] with nothing to install.
-
 AgentTales reads the board you already use and gives each project a page. See what changed for the people who use it, in plain words and pictures. Questions for you come first.
 
 <picture>
@@ -108,8 +106,6 @@ AgentTales reports on work. Your board stays in charge of creating, arranging, a
 [Releases][releases] · [Discussions][discussions] · [Report a problem][issues]
 
 [github]: https://github.com/cdimartino/agenttales
-[site]: https://agenttales.dev
-[demo]: https://agenttales.dev/demo/
 [releases]: https://github.com/cdimartino/agenttales/releases
 [discussions]: https://github.com/cdimartino/agenttales/discussions
 [issues]: https://github.com/cdimartino/agenttales/issues
