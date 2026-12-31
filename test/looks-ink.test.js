@@ -182,6 +182,16 @@ test('ink comparison distinguishes shade rounding from a lost stroke', () => {
   assert.equal(hasInk(paper, paper), false);
 });
 
+function missingInk(actual, expected) {
+  const painted = new Set(actual);
+  return expected.filter(point => !painted.has(point));
+}
+
+test('clipping must preserve every reference pixel even with extra edge ink', () => {
+  assert.deepEqual(missingInk([9,12,13], [12,13]), []);
+  assert.deepEqual(missingInk([9,12], [12,13]), [13]);
+});
+
 test("a question's letters stay in its own box", async t => {
   const f = await site(t); if (!f) return;
   const { board } = f.watch.state.get('a');
@@ -209,8 +219,8 @@ test("a question's letters stay in its own box", async t => {
     const [title, button] = await p.eval(`[middle, document.activeElement].map(e => {
       const r = e.getBoundingClientRect();
       return [Math.floor(r.x),Math.floor(r.y+scrollY),Math.ceil(r.width),Math.ceil(r.height)] })`);
-    // Compare the title's paint in both directions. Clipping can also
-    // change the card's rounded corners, far from any of the text.
+    // Compare each title to its own background. Clipping can change
+    // corner shading and add a faint edge pixel on hosted Linux.
     const withoutTitle = async () => {
       await p.eval("middle.style.visibility = 'hidden'");
       const paper = await shot();
@@ -230,7 +240,7 @@ test("a question's letters stay in its own box", async t => {
     };
     const actual = ink(normal,clippedPaper), expected = ink(lifted,openPaper);
     assert.ok(expected.length, 'title must paint');
-    assert.deepEqual(actual, expected, 'ordinary ink at ' + width);
+    assert.deepEqual(missingInk(actual, expected), [], 'ordinary ink at ' + width);
     // The rounded corners can rasterize differently with a clip. Compare
     // the entire straight span of each of the four sides of the outline.
     const [x,y,w,h] = button;
