@@ -38,10 +38,13 @@ The [S3 inventory](../cards/S3-true-pictures-of-every-feature.md#notes) links ea
 
 See [S6’s measurements and comparisons](../cards/S6-bring-in-the-approved-landing-page.md) and the [trials for people](open.md). Zen and WebKit were exercised with simulated wheel events. A person still needs to try their own browsers, VoiceOver, a real trackpad and mouse, and the ten-second introduction.
 
+## Launch checks
+
+On 31 December 2026 all 13 GitHub links on the tour opened without signing in.
+
 ## Not true yet
 
 - `npx agenttales demo` and `npx agenttales` work only once the package is on npm.
-- The GitHub links work only once the repository is public.
 
 Don't mention a setting for code links or snippets until it exists.
 

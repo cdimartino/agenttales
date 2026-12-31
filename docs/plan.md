@@ -126,8 +126,10 @@ The board contract, the commands and `agenttales.json` stop changing without war
 - **It sends words to agents that can change code.** One hole matters more than any feature. Keep the sending part small and separate.
 - **Private work in pictures.** Copies stay on one computer. Sharing a page with others would need its own design, and isn't planned.
 
+## Launch decisions
+
+The public repository opened under `cdimartino` on 31 December 2026 with fresh history. The owner approved the [Route 53 costs](domains.md#monthly-cost) and switched .dev and .org. Leave .cc at Spaceship for L2.
+
 ## For the owner to decide
 
-1. When it goes public, and under whose GitHub account. The last card, L1, stops for this.
-2. When to point the three domains at Route 53, and the small monthly cost of that. Also in L1.
-3. Whether to ask Kangentic for a supported way to read boards.
+Whether to ask Kangentic for a supported way to read boards.

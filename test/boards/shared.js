@@ -186,5 +186,6 @@ export function shared(board, made, { readMs = 3000, stampMs = 300 } = {}) {
     const p = await usual(dir);
     assert.equal(board.arrived(p, board.read(p).cards[0], 'at-missing'), null);
     assert.equal(board.arrived(p, null, 'at-missing'), null);
+    await made.idle?.();
   });
 }

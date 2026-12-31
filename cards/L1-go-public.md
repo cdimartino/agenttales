@@ -69,6 +69,11 @@ The initial rehearsal covered the approved design before publication was authori
 
 - Both .dev and .org delegations now match the stack on all eleven parent servers and in the latest registry checks. The stack check reports .cc as later. It returns 2 while the site and redirects are unpublished. Both revised AWS policies passed Access Analyzer with zero findings. The owner confirmed GitHub verification and attached the policies.
 
+### Public repository and first package
+
+- Opened the fresh history after all nine private jobs passed. Confirmed the tag and npm review controls. A signed-out download of the candidate matched all 416 release files. The tour's 13 GitHub links returned 200. The private reporting form led to sign-in. Nobody outside the project has tried the form.
+- Eight jobs passed in the first public run. The Windows Node 24 discovery test took 2.15 seconds with a 1.2-second deadline. It now checks all nine responsive projects before expiring the stuck read. Both local copies passed 753 tests with 24 skips. The targeted Windows test passed in 1.19 seconds. The application did not change.
+
 ### Not done
 
 No requested step was declined. L2 takes the .cc delegation, certificate and redirects. The repository is open. npm releases, Pages, live redirects and public install checks are pending. No one has tested the public route by hand.

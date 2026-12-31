@@ -5,7 +5,8 @@ Things agents could not try. Each says which card asked, the question, and how t
 | Card | Question | How to try it |
 |---|---|---|
 | G2 | Can a new reader go all the way from the public site to a result and clean removal? | Give them a made-up board, ask them to save a result and reply, then remove the app. Check what they think remains in the browser and project. The timed trial used an agent. |
-| S4 | Can the owner follow [the launch guide](launch.md) unaided? | At L1, note any step that needs an explanation. Only an agent has walked through the text. |
+| L1 | Can a signed-in reader outside the project open the private report form? | Follow the link in [SECURITY.md](../SECURITY.md) without submitting anything. Signed out, it asks for sign-in. |
+| S4 | Can the owner follow [the launch guide](launch.md) unaided? | L1 used help with sign-ins and permissions. Ask a new reader to find the next step before showing them the instructions sent during launch. |
 | S4 | Does Site wait for permission and deploy both ways? | At L1, check the first push skips Site. After enabling it, open the preview after a manual run and check the next approved main push. |
 | S4 | Do all three issue forms read well? | Signed in, open each without submitting and find the private security route. Check the blank fallback too. |
 | S4 | Do the public links work for a stranger? | After launch run `node tools/links.js --online` and open refused or missing destinations by hand. Check the private report with a non-maintainer account. |
@@ -22,7 +23,7 @@ Things agents could not try. Each says which card asked, the question, and how t
 | S7 | Can you tell a turn from leaving the route without a hint? Is either sound unpleasant? | Run `agenttales demo`, open Ridgeline and play both clips in *Sounds for the trail* with the captions hidden. |
 | B3 | Can the owner find the choices from the old dashboards on the right cards? | Preview the old `shipped` folder with `agenttales import`, match the renamed project with `--as`, then add `--yes` after checking the preview and backing up the copies. Look for a familiar picture and a card deliberately left without one. |
 | B3 | Can a new reader prepare an import without help? | Give them only the [import guide](import.md), a three-card board and a picture. Ask them to build the folder in scratch, predict what will come through and compare the result with their prediction. |
-| S5 | Can the owner follow docs/domains.md without help? | Follow the guide during L1. |
+| S5 | Can the owner follow docs/domains.md without help? | In L1 the owner needed help finding the DNSSEC control. Ask a new reader to find it using the revised guide, without changing any settings. |
 | B4 | Does AgentTales start after a real Mac sign-in? | Run `agenttales login on`, sign out and back in, then check the page and `agenttales login status` before starting it by hand. Run `login off`. The trial loaded the same plist without signing out. |
 | B4 | What does macOS call it, and does the name make sense to the owner? | After turning it on, ask the owner to find it under System Settings → General → Login Items. Record the name and whether they recognize it. |
 | B4 | Does it work with a real systemd user manager? | Use a Linux home with spaces, quotes and non-ASCII letters. Turn it on, sign out and in, kill only the test page, check the restart, then turn it off and check the unit and link are gone. Only the unit text, shell script and simulated service commands were checked here. |
