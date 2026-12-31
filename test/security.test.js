@@ -18,6 +18,7 @@ import { calm } from '../src/words.js';
 import { chrome } from '../tools/look.js';
 import { changed, protections } from '../tools/without.js';
 import { cli, kangentic, room } from './help.js';
+import { fakeBd } from './fake-bd.js';
 
 function fixture(dir, name, data = {}) {
   const folder = path.join(dir, name);
@@ -124,7 +125,7 @@ test("nothing named in a project's Git settings runs", async t => {
   const sync = t.mock.method(childProcess, 'execFileSync');
   syncBuiltinESMExports();
   t.after(() => { direct.mock.restore(); sync.mock.restore(); syncBuiltinESMExports(); });
-  assert.equal(mainCheckout(d), d);
+  assert.equal(path.normalize(mainCheckout(d)), d);
   const commits = { from: 'a'.repeat(40), to: 'b'.repeat(40) };
   await collect({ key: 'test', path: d }, [{ state: 'done', id: '1', evidence: { commits } }]);
   for (const [fn, arg] of [[direct, '--no-show-signature'], [sync, 'rev-parse']]) {
@@ -595,6 +596,20 @@ test('Chrome: a picture that is really a page is never run', async t => {
   assert.equal(await p.eval('!!window.ran'), false);
 });
 
+test('a Windows bd fixture passes literal arguments to one child, including in a CLI subprocess', async t => {
+  const bin = room(t), args = ['--readonly', '--', 'two words & "quotes"', 'x\\'];
+  const fixture = fakeBd(bin, 'console.log(JSON.stringify(process.argv.slice(2)))', true);
+  t.after(fixture.restore);
+  const program = path.join(bin, 'bd.exe');
+  const out = await new Promise((resolve, reject) => childProcess.execFile(program, args,
+    (err, text) => err ? reject(err) : resolve(text)));
+  assert.deepEqual(JSON.parse(out), args);
+  const source = 'require("node:child_process").execFile(process.argv[1], process.argv.slice(2), ' +
+    '(err, text) => { if (err) throw err; process.stdout.write(text) })';
+  const child = execFileSync(process.execPath, ['-e', source, program, ...args], { env: fixture.env() });
+  assert.deepEqual(JSON.parse(child), args);
+});
+
 test('every kind of board is left exactly as it was', async t => {
   const d = room(t), { db, repo } = kangentic(d);
   db.close();
@@ -611,8 +626,10 @@ test('every kind of board is left exactly as it was', async t => {
     add('home/github/paper/gulls', 'board.json', JSON.stringify({ v: 1, looked: new Date().toISOString(), items: [], next: Date.now() + 600000 })),
     add('sails', '.beads/metadata.json', '{"dolt_mode":"embedded"}')
   ];
-  const bin = add('bin', 'bd', '#!/usr/bin/env node\nconsole.log("[]")\n');
-  fs.chmodSync(path.join(bin,'bd'), 0o755);
+  const bin = path.join(d, 'bin');
+  fs.mkdirSync(bin);
+  const bd = fakeBd(bin, 'console.log("[]")');
+  t.after(bd.restore);
   const old = process.env.PATH;
   t.after(() => { process.env.PATH = old; });
   process.env.PATH = bin + path.delimiter + old;
@@ -630,7 +647,7 @@ test('every kind of board is left exactly as it was', async t => {
   const { base } = await listen(t, w);
   for (const slug of w.state.keys()) assert.equal((await get(base, '/api/projects/' + slug)).statusCode, 200);
   for (const args of [['status'], ['doctor','--port','0']]) {
-    const result = cli(args);
+    const result = cli(args, { env: bd.env() });
     assert.equal(result.code, 0, result.out);
   }
   assert.deepEqual(snapshot(), before);

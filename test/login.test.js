@@ -369,7 +369,7 @@ test('doctor distinguishes a working fallback from losing both executables', asy
   assert.ok((await check(p)).some(s => s.ok && s.say.includes(app) && s.say.includes(ROOT)));
   fs.unlinkSync(app);
   for (const f of [node, app]) assert.ok((await check(p)).some(s => !s.ok && s.say.includes(f)));
-  const moved = path.join(bin, windows ? 'agenttales.cmd' : 'agenttales');
+  const moved = path.join(bin, p.platform === 'win32' ? 'agenttales.cmd' : 'agenttales');
   fs.writeFileSync(moved, '', { mode: 0o700 });
   writeJson(p.state, { state: 'running', port: 12345, node: process.execPath });
   const lines = await check(p);

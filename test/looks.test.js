@@ -246,11 +246,7 @@ test('reject lost or stacked cards and a displaced question, repair words and st
   assert.equal(await p.eval("new Set(['done','doing'].map(s=>getComputedStyle(document.querySelector('button.'+s)).backgroundColor)).size"),2);
   await change('h2{color:#fff;background:linear-gradient(white,black)} .c::before{content:"";animation:bob 2s infinite alternate}@keyframes bob{to{translate:0 2px}}');
   assert.match(await p.eval("document.querySelector('#look-note').textContent"),/contrast/);
-  assert.ok(await p.eval('document.getAnimations().length'));
-  await p.eval("document.querySelector('#stop-motion').click()");
-  assert.equal(await p.eval("document.getAnimations().length"),0);
-  await p.eval("document.querySelector('#stop-motion').click();document.documentElement.classList.add('reduce-motion')");
-  assert.equal(await p.eval("document.getAnimations().length"),0);
+  await f.checkMotion();
   await p.eval("document.querySelector('#you button').focus()");
   for (let i=0;i<5;i++) {
     await p.key('Tab');

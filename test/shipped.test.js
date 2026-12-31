@@ -363,6 +363,19 @@ test('an ungrouped board keeps portrait results tall beside landscape pictures',
   } finally { await tab.close(); }
 });
 
+// Measure the browser clock on a blank page, independently of the gallery.
+// A 15 Hz virtual display cannot schedule a callback every 34 ms.
+function frameBudget(interval) {
+  return Math.max(34, Math.min(67, Math.ceil(interval)));
+}
+
+test('a slow display clock allows one refresh per frame, never an extra dropped frame', () => {
+  assert.equal(frameBudget(16.7),34);
+  assert.equal(frameBudget(33.3),34);
+  assert.equal(frameBudget(66.7),67);
+  assert.equal(frameBudget(150),67);
+});
+
 test('300 finished cards open with previews and scroll to the end', async t => {
   const browser = await browserFor(t);
   if (!browser) return;
@@ -381,6 +394,19 @@ test('300 finished cards open with previews and scroll to the end', async t => {
     entries[id] = {rules:2, auto:true, text:'The boat has a sail. '.repeat(26), media:[item]};
   }
   writeJson(path.join(dir,'shipped.json'), entries);
+  const blank = await browser.open('about:blank');
+  const interval = await blank.eval(`(async () => {
+    const frames = [];
+    let last = await new Promise(requestAnimationFrame);
+    for (let i=0; i<30; i++) {
+      const now = await new Promise(requestAnimationFrame);
+      frames.push(now-last);
+      last = now;
+    }
+    return frames.sort((a,b) => a-b)[2];
+  })()`);
+  await blank.close();
+  t.diagnostic('Idle frame interval: ' + interval + ' ms');
   const runs = [];
   for (let i=0; i<3; i++) {
     const tab = await browser.open(url);
@@ -409,7 +435,7 @@ test('300 finished cards open with previews and scroll to the end', async t => {
   }
   t.diagnostic(JSON.stringify(runs));
   assert.ok(runs.every(r => r.count === 300 && r.bottom && r.frames > 100 && !r.original && r.bytes < 1500000));
-  assert.ok(runs.some(r => r.open < 1000 && r.p95 <= 34));
+  assert.ok(runs.some(r => r.open < 1000 && r.p95 <= frameBudget(interval)));
 });
 
 test('newest first and a broken card cannot stop the following ones', async t => {

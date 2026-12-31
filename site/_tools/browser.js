@@ -20,13 +20,28 @@ export async function browser(run, t) {
   } finally { await session.close(); }
 }
 
-async function launch() {
-  const candidates = process.env.CHROME ? [process.env.CHROME] : [
+// Some Linux images put a Chromium launcher on PATH alongside Chrome.
+// The launcher may close the inherited debugging pipe.
+export function browserPaths(env) {
+  if (env.CHROME) return [env.CHROME];
+  const dirs = (env.PATH || '').split(path.delimiter).filter(Boolean);
+  return [
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    ...[process.env.ProgramFiles, process.env.LOCALAPPDATA].filter(Boolean).map(d => path.join(d, 'Google/Chrome/Application/chrome.exe')),
-    ...process.env.PATH.split(path.delimiter).flatMap(d => ['chromium', 'google-chrome', 'chromium-browser'].map(f => path.join(d, f))),
+    ...[env.ProgramFiles, env.LOCALAPPDATA].filter(Boolean).map(d => path.join(d, 'Google/Chrome/Application/chrome.exe')),
+    ...['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].flatMap(f => dirs.map(d => path.join(d, f))),
   ];
+}
+
+export function media(dark, still) {
+  return [
+    { name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' },
+    { name: 'prefers-reduced-motion', value: still ? 'reduce' : 'no-preference' },
+  ];
+}
+
+async function launch() {
+  const candidates = browserPaths(process.env);
   const file = candidates.find(f => fs.statSync(f, { throwIfNoEntry: false })?.isFile());
   if (!file) throw Object.assign(Error('Set CHROME to its full path.'), { code: 'NO_CHROME' });
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
@@ -34,7 +49,12 @@ async function launch() {
     '--remote-debugging-pipe', '--user-data-dir=' + profile, '--no-first-run', '--use-mock-keychain',
     '--disable-background-networking', '--disable-component-update', '--disable-sync',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--force-color-profile=srgb'],
-  { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
+  let startup = '';
+  child.stderr.on('data', chunk => {
+    if (/no usable sandbox|namespace|sandbox_linux/i.test(chunk)) startup = 'sandbox unavailable';
+    else if (/snapd|snap install/i.test(chunk)) startup = 'snap launcher';
+  });
   const interrupt = () => child.kill('SIGTERM');
   process.once('SIGTERM', interrupt);
   process.once('SIGINT', interrupt);
@@ -52,7 +72,11 @@ async function launch() {
   child.on('error', failed);
   child.stdio[3].on('error', failed);
   child.stdio[4].on('error', failed);
-  child.once('exit', () => failed(Error('Browser closed')));
+  child.once('exit', () => {
+    // A surviving Chrome helper may keep stderr open after the browser exits.
+    child.stderr.destroy();
+    failed(Error('Browser closed'));
+  });
   function send(method, params = {}, sessionId) {
     return new Promise((resolve, reject) => {
       if (child.exitCode !== null || child.signalCode) return reject(Error('Browser closed'));
@@ -80,7 +104,7 @@ async function launch() {
     }
   });
 
-  async function page(width, dark, visit, height = 800, deviceScaleFactor = 1) {
+  async function page(width, dark, visit, height = 800, deviceScaleFactor = 1, still = false) {
     const { browserContextId } = await send('Target.createBrowserContext');
     try {
       const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
@@ -106,7 +130,7 @@ async function launch() {
       }
       await Promise.all(['Runtime', 'Log', 'Network', 'Page'].map(d => call(d + '.enable')));
       await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: false });
-      await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }] });
+      await call('Emulation.setEmulatedMedia', { features: media(dark, still) });
       await call('Emulation.setFocusEmulationEnabled', { enabled: true });
       return await visit({ call, evaluate, until });
     } finally { await send('Target.disposeBrowserContext', { browserContextId }); }
@@ -124,6 +148,7 @@ async function launch() {
     return { page, errors, close };
   } catch (e) {
     await close();
+    if (startup) e.message += ' (' + startup + ')';
     throw e;
   }
 }

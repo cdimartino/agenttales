@@ -387,11 +387,7 @@ test('heading styles, alternating colours and gentle movement belong to the page
     assert.equal(fills[0],fills[1]);
     assert.ok(await p.eval(`getComputedStyle(document.querySelector('button.c')).clipPath.startsWith('polygon') &&
       getComputedStyle(document.querySelector('#map h2')).fontWeight==='800'`));
-    assert.ok(await p.eval("document.getAnimations().some(a=>a.effect.getTiming().duration>=3000)"));
-    await p.eval("document.querySelector('#stop-motion').click()");
-    assert.equal(await p.eval('document.getAnimations().length'),0);
-    await p.eval("document.querySelector('#stop-motion').click();document.documentElement.classList.add('reduce-motion')");
-    assert.equal(await p.eval('document.getAnimations().length'),0);
+    await f.checkMotion(3000);
     await p.close();
   }
 });

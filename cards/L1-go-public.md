@@ -46,9 +46,9 @@ The initial rehearsal covered the approved design before publication was authori
 
 - Applied the approved tour wording and spacing. The npm commands and GitHub destinations still depend on launch. Keep Pages off until both work.
 - On 31 December at 02:38 UTC the domain check still returned 2. All three names had DNSSEC enabled. No delegation wait has started. Check the registry again after the owner turns signing off at Spaceship.
-- Confirmed the proposed account, GitHub noreply identity and SSH access. Reserved the GitHub repository for the private tests. Confirm the included credit and hard spending limit before the first push.
+- Confirmed the proposed account, GitHub noreply identity and SSH access. After the owner checked the included credit and hard spending limit, pushed the clean single-commit export to the private repository. GitHub returned the expected tree and no parents or tags. Site skipped as intended.
 - The owner needed directions to disable DNSSEC. After the change, registry reports and direct DNS answers disagreed in both directions. Added the Spaceship controls and a test requiring both checks before starting the 24-hour wait.
 
 ### Not done
 
-The first push, hosted tests, public settings and private reporting form, npm releases, Pages, DNS deployment, name server changes, live redirects and signed-out checks are pending. No requested step was declined.
+The private test results, public settings and private reporting form, npm releases, Pages, DNS deployment, name server changes, live redirects and signed-out checks are pending. No requested step was declined.

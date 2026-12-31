@@ -319,13 +319,14 @@ test('terminal output names unmatched pieces and bad inputs safely', t => {
   assert.equal(cli(['import']).code, 1);
   assert.equal(cli(['import', f.root]).code, 1);
   f.write({ ['9\x1b[2J']: {}, 2: { text: 'Hidden' } });
-  f.write({ 8: {} }, 'strange\x1b.json');
+  // Win32 forbids ESC in filenames. CSI is legal and also a terminal control.
+  f.write({ 8: {} }, process.platform === 'win32' ? 'strange\x9b.json' : 'strange\x1b.json');
   const r = cli(['import', f.root]);
   assert.equal(r.code, 0);
   assert.match(r.out, /3 pieces in 2 files/);
   assert.match(r.out, /--as lamps=/);
   assert.match(r.out, /9.*2J/);
-  assert.doesNotMatch(r.out, /\x1b|Hidden/);
+  assert.doesNotMatch(r.out, /[\x1b\x9b]|Hidden/);
   assert.equal(f.run('--as', 'other=nosuch', '--yes').code, 1);
   assert.deepEqual(snapshot(), []);
 });

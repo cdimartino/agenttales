@@ -13,6 +13,7 @@ import { saveConfig } from '../../src/config.js';
 import { serve } from '../../src/server.js';
 import { Watch } from '../../src/watch.js';
 import { cli, room } from '../help.js';
+import { fakeBd } from '../fake-bd.js';
 import { shared, mistakes } from './shared.js';
 
 const issue = (id, fields = {}) => ({ id, title: id, status: 'open', issue_type: 'task', ...fields });
@@ -406,13 +407,14 @@ test('only a live heartbeat means working', () => {
 });
 
 const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'fake-bd-'));
-const original = { ...process.env };
+const original = { ...process.env, PATH: process.env.PATH };
+let bd;
 const log = path.join(bin, 'calls');
 const calls = dir => fs.readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse).filter(c => c.cwd === dir);
 before(() => {
   delete process.env.BEADS_DOLT_SERVER_HOST;
   fs.writeFileSync(log, '');
-  fs.writeFileSync(path.join(bin, 'bd'), `#!${process.execPath}
+  bd = fakeBd(bin, `
 const fs = require('node:fs'), env = process.env, args = process.argv.slice(2);
 const dir = env.BEADS_DIR, file = dir + '/issues.json';
 const data = JSON.parse(fs.readFileSync(file));
@@ -444,10 +446,11 @@ else {
   fs.writeFileSync(file, JSON.stringify(data));
   if (fail) process.exitCode = 1; else print({});
 }
-`, { mode: 0o755 });
+`);
   Object.assign(process.env, { PATH: bin + path.delimiter + original.PATH, BD_ALLOW_MIGRATE: '1', BD_REMOTE: 'bad', GIT_DIR: '/bad' });
 });
 after(() => {
+  bd.restore();
   for (const k of ['PATH', 'BD_ALLOW_MIGRATE', 'BD_REMOTE', 'GIT_DIR', 'BEADS_DOLT_SERVER_HOST']) {
     if (original[k] == null) delete process.env[k]; else process.env[k] = original[k];
   }
@@ -527,7 +530,7 @@ test('bd finds only the checked Git', { skip: process.platform === 'win32' }, as
 test('bd is isolated from the project and inherited settings, custom states and large bare lists work', async t => {
   const dir = room(t);
   make(dir, [], {}, { raw: JSON.stringify([issue('a', { status: 'stored', notes: 'x'.repeat(20_000_000) })]) });
-  fs.writeFileSync(path.join(dir, 'bd'), '#!/bin/sh\nexit 1', { mode: 0o755 });
+  fs.writeFileSync(path.join(dir, process.platform === 'win32' ? 'bd.exe' : 'bd'), '#!/bin/sh\nexit 1', { mode: 0o755 });
   const old = process.env.PATH;
   process.env.PATH = dir + path.delimiter + old;
   t.after(() => { process.env.PATH = old; });
@@ -656,8 +659,8 @@ test('one stuck project cannot hide nine others, even on first discovery', async
 test('status returns counts promptly', t => {
   const dir = room(t);
   make(dir);
-  assert.equal(cli(['add', dir]).code, 0);
-  assert.match(cli(['status'], { timeout: 5000 }).out, /1 of 3 done/);
+  assert.equal(cli(['add', dir], { env: bd.env() }).code, 0);
+  assert.match(cli(['status'], { env: bd.env(), timeout: 5000 }).out, /1 of 3 done/);
 });
 
 test('the existing page shows at most three blockers on todo and doing cards', async t => {
@@ -765,7 +768,7 @@ test('a slow first read does not keep a short command alive past discovery', t =
     import b from './src/boards/beads.js';
     const [p] = await b.find({folders:[process.argv[1]]}, {wait:250});
     try { b.read(p); } catch (error) { console.log(error.message); }
-  `, dir], { encoding: 'utf8', timeout: 1800 });
+  `, dir], { env: bd.env(), encoding: 'utf8', timeout: 1800 });
   assert.match(result, /still reading/);
 });
 

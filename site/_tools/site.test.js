@@ -8,7 +8,7 @@ import { links } from '../../tools/links.js';
 import http from 'node:http';
 import { once } from 'node:events';
 import { setTimeout as wait } from 'node:timers/promises';
-import { browser } from './browser.js';
+import { browser, browserPaths, media } from './browser.js';
 import { createHash } from 'node:crypto';
 import * as showcase from './showcase/board.mjs';
 import { names } from './showcase/board.mjs';
@@ -17,6 +17,25 @@ import { cli } from '../../test/help.js';
 
 const site = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(site, file), 'utf8');
+
+test('prefer installed Chrome over a chromium launcher and keep explicit browser choices', () => {
+  const env = { PATH: ['first','last'].join(path.delimiter) };
+  const choices = browserPaths(env);
+  const preferred = choices.indexOf(path.join('last','google-chrome'));
+  assert.ok(preferred >= 0 && preferred < choices.indexOf(path.join('first','chromium')));
+  assert.deepEqual(browserPaths({ CHROME: 'chosen' }), ['chosen']);
+});
+
+test('set motion independently of the host while keeping the requested theme', () => {
+  assert.deepEqual(media(true, false), [
+    { name: 'prefers-color-scheme', value: 'dark' },
+    { name: 'prefers-reduced-motion', value: 'no-preference' },
+  ]);
+  assert.deepEqual(media(false, true), [
+    { name: 'prefers-color-scheme', value: 'light' },
+    { name: 'prefers-reduced-motion', value: 'reduce' },
+  ]);
+});
 
 test('the open questions give people the S6 trials and how to try them', () => {
   const rows = read('../docs/open.md').split('\n').filter(line => line.startsWith('| S6 |'));
@@ -352,13 +371,13 @@ test('the landing page in Chrome', async t => {
     let key = 0;
     function visit(run, { width = 1440, height = 900, dark = false, still = false } = {}) {
       return page(width, dark, async ({ call, evaluate, until }) => {
-        if (still) await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+        assert.equal(await evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"), still);
         const { files, base } = request('tour' + ++key);
         await call('Page.navigate', { url: base + 'index.html' });
         await until("document.readyState === 'complete' && !!document.querySelector('.film button')");
         const wheel = (deltaY, timestamp) => call('Input.dispatchMouseEvent', { type: 'mouseWheel', timestamp, x: 400, y: 300, deltaX: 0, deltaY });
         await run({ call, evaluate, until, files, wheel });
-      }, height);
+      }, height, 1, still);
     }
 
     await t.test('ten full screens', () => visit(async ({ evaluate }) => {

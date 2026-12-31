@@ -6,7 +6,7 @@ import net from 'node:net';
 import path from 'node:path';
 import test from 'node:test';
 import { setTimeout as wait } from 'node:timers/promises';
-import { boards, boardFor, findProjects } from '../src/boards/index.js';
+import { boards, boardFor, findProjects, short } from '../src/boards/index.js';
 import { demoFolders } from '../src/commands/demo.js';
 import { configFile, loadConfig, saveConfig } from '../src/config.js';
 import { serve } from '../src/server.js';
@@ -107,7 +107,7 @@ test('every found project and every accepted folder is named, even when hidden o
     const found = await b.find(c);
     for (const p of found) assert.ok(known.some(x => x.name === p.name && (x.board.name || x.board) === b.name), p.name);
     for (const f of c.folders.filter(f => b.detects?.(f)))
-      assert.ok(found.some(p => p.path === f) || left.some(x => x.board === b.name && x.where === f), f);
+      assert.ok(found.some(p => p.path === f) || left.some(x => x.board === b.name && x.source.path === f && x.where === short(f)), f);
   }
   assert.equal(left.find(x => x.name === 'Far').why, 'away');
 });

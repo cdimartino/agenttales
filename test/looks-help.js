@@ -5,6 +5,7 @@ import { lookFor } from '../src/looks.js';
 import { serve } from '../src/server.js';
 import { Watch } from '../src/watch.js';
 import { chrome } from '../tools/look.js';
+import { browser as motionBrowser, media } from '../site/_tools/browser.js';
 
 import { room } from './help.js';
 import { after } from 'node:test';
@@ -256,16 +257,33 @@ export async function site(t) {
   watch.state.set('a',{project:{...f.project,name:'Kites',board},board:{cards,steps:['Making'],ideas:0}});
   const server = await serve(watch,{port:0});
   t.after(() => { server.closeAllConnections(); server.close(); });
+  const base = 'http://127.0.0.1:'+server.address().port;
+  const live = "document.querySelector('#live')?.textContent.startsWith('Up to date')";
   const open = async (route='/p/a',width=375,dark=false) => {
-    const page = await browser.open('http://127.0.0.1:'+server.address().port+route,{width,dark});
-    await page.until("document.querySelector('#live')?.textContent.startsWith('Up to date')");
+    const page = await browser.open(base+route,{width,dark});
+    await page.until(live);
     const close = page.close;
     let closed = false;
     page.close = async () => { if (!closed) { closed = true; await close(); } };
     t.after(page.close);
     return page;
   };
-  return {...f,open,sent,watch};
+  // Exercise the stop button and the actual media query even on a host
+  // whose accessibility settings disable animation by default.
+  const checkMotion = (minimum=0) => motionBrowser(page => page(375, false, async ({ call, evaluate, until }) => {
+    await call('Page.navigate', { url: base+'/p/a' });
+    await until(live);
+    const moving = `document.getAnimations().some(a=>a.effect.getTiming().duration>=${minimum})`;
+    assert.ok(await evaluate(moving));
+    await evaluate("document.querySelector('#stop-motion').click()");
+    assert.equal(await evaluate('document.getAnimations().length'),0);
+    await evaluate("document.querySelector('#stop-motion').click()");
+    assert.ok(await evaluate(moving));
+    await call('Emulation.setEmulatedMedia', { features: media(false,true) });
+    await until("document.documentElement.classList.contains('reduce-motion')");
+    assert.equal(await evaluate('document.getAnimations().length'),0);
+  }));
+  return {...f,open,sent,watch,checkMotion};
 }
 
 
