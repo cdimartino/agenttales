@@ -30,6 +30,9 @@ test('one list supplies outside addresses, checks are read only and writes settl
   assert.equal(read(dir, page), original);
   update(dir);
   assert.ok(read(dir, page).includes(links(dir).guides));
+  const demo = 'npx github:' + new URL(list.github).pathname.slice(1) + ' demo';
+  for (const file of ['README.md', page, 'site/features.html', 'docs/guide/getting-started.md'])
+    assert.ok(read(dir, file).includes(demo), file);
   assert.deepEqual(problems(dir), []);
   assert.deepEqual(update(dir), []);
   for (const [extra, message] of [
@@ -64,7 +67,7 @@ test('named definitions, form links and package fields follow the list', t => {
     assert.ok(problems(dir).some(s => s.includes('stale')), key);
     update(dir);
     const pkg = JSON.parse(read(dir, 'package.json'));
-    assert.ok(read(dir, 'README.md').includes(list.npm));
+    assert.ok(read(dir, 'docs/launch.md').includes(list.npm));
     assert.equal(pkg.homepage, list.site);
     assert.equal(pkg.repository.url, 'git+' + list.github + '.git');
     assert.equal(pkg.bugs, links(dir).issues);

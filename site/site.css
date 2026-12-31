@@ -24,6 +24,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--li
 .group figure, .group pre { margin-top: 1.6rem }
 .group video { border-radius: 12px }
 .group audio { width: 100%; height: 54px }
+#npm > code { display: block; margin-top: .5rem; font-size: clamp(.73rem, 3.65vw, 1rem) }
+#npm > code + p { margin-top: .9rem }
 .group pre { padding: 1.1rem; border-radius: 12px; white-space: pre-wrap; background: var(--tell); color: var(--tell-ink) }
 .group code { overflow-wrap: anywhere }
 .group figcaption, .coming h3 { color: var(--soft) }

@@ -42,9 +42,9 @@ test('verify the actual Pages artifact and refuse incorrect metadata and paths',
 test('the site, README and board guides point readers to the next step', () => {
   const urls = links(), home = read('README.md');
   const site = read('site/index.html') + read('site/features.html');
-  for (const key of ['github','npm','guides','releases','issues','discussions','security','licence'])
+  for (const key of ['github','guides','releases','issues','discussions','security','licence'])
     assert.ok(site.includes('data-link="' + key + '" href="' + urls[key] + '"'), key);
-  for (const key of ['site','demo','npm','releases','issues','discussions'])
+  for (const key of ['site','demo','releases','issues','discussions'])
     assert.ok(home.includes('][' + key + ']') && home.includes('[' + key + ']: ' + urls[key]), key);
   for (const file of fs.readdirSync(path.join(root, 'docs/guide')).filter(f => f.endsWith('.md')))
     assert.ok(home.includes('](docs/guide/' + file + ')'), file);
@@ -127,9 +127,21 @@ test('the documented public export retains the plan but excludes the automatic b
   assert.match(read('.gitignore'), /^kangentic\.json$/m);
 });
 
-test('publication retires the npm placeholder on Features', () => {
-  if (read('site/features.html').includes('class="coming" id="npm"'))
-    assert.match(read('docs/launch.md').split('## 4 ·')[1].split('## 5 ·')[0], /site\/features\.html/);
+const run = 'npx github:' + new URL(links().github).pathname.slice(1);
+for (const file of ['site/index.html', 'site/features.html', 'README.md', 'docs/guide/getting-started.md']) {
+  test('GitHub launch commands in ' + file, () => {
+    const text = read(file);
+    assert.ok(text.includes(run + ' demo'), 'missing demo');
+    assert.ok(text.includes(run + (file.endsWith('.html') ? '</code>' : '\n')), 'missing normal start');
+    assert.ok(!text.includes(links().npm));
+    assert.doesNotMatch(text, /npx agenttales\b|npm install -g agenttales\b/);
+  });
+}
+
+test('both copy buttons and the working feature point to the GitHub demo', () => {
+  assert.deepEqual([...read('site/index.html').matchAll(/<code data-copy>([^<]+)<\/code>/g)].map(m => m[1]),
+    [run + ' demo', run + ' demo']);
+  assert.match(read('site/features.html'), /class="works" id="npm"/);
 });
 
 test('stop a failed export before initializing Git and check for services before delegation', () => {
@@ -156,9 +168,10 @@ test('later snapshots omit the automatic board too', () => {
   assert.match(later, /git archive HEAD -- \. ':!kangentic\.json'/);
 });
 
-test('authorize direct publishing and verify plain commands before Pages', () => {
+test('defer registry publishing and verify GitHub commands before Pages', () => {
   assert.match(launchStep(4), /Allow npm publish/);
-  assert.match(launchStep(5), /npx agenttales`[^]*npx agenttales demo`[^]*SITE_PAGES/);
+  const before = launchStep(5).split('SITE_PAGES')[0];
+  assert.ok(before.includes('`' + run + '`') && before.includes('`' + run + ' demo`'));
 });
 
 test('the package describes replies as optional and keeps approval messages private', () => {

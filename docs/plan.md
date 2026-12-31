@@ -83,7 +83,7 @@ Tried read-only on 14 real Kangentic boards: 388 finished cards, 126 with pictur
 
 ### 0.3 · Someone else can install it
 
-- `npx agenttales`, published to npm, with releases built by GitHub from a tag
+- Run from GitHub with `npx github:cdimartino/agenttales`. After the later npm publication, use the shorter command and build registry releases from a GitHub tag
 - Tests pass on Windows and Linux, with Node 22 and 24
 - First run explains itself when no board is found
 - Automatic pictures: fewer wrong ones. Measure on the 438 hand-chosen pieces first
@@ -99,7 +99,7 @@ Built beside 0.2 to 0.4 and opened with them.
 - A landing page that shows what AgentTales does before it asks for anything: a true picture, the command to copy, what was shipped, waiting for you, the boards, how agents help, privacy, what it won't become, common questions
 - A second page with every feature, each with an example: a picture, a short film or real output
 - The demo, running in the browser with nothing to install
-- Links both ways between the site, GitHub, npm, the live demo, the guides, releases, issues and each board's own site, kept in one list
+- Links between the site, GitHub, the live demo, the guides, releases, issues and each board's own site, kept in one list. Add the npm links after registry publication
 - L1 sends agenttales.org and both `www.` names to agenttales.dev. After both DNSSEC checks clear, allow 30 minutes for .dev and 1 hour for .org before switching. Leave agenttales.cc at Spaceship. L2 adds it and its www after its own 24-hour wait. See [the DNS guide](domains.md)
 - Plain HTML on GitHub Pages. No tracking, cookies, sign-up or price. Only made-up projects in the pictures
 
@@ -129,6 +129,8 @@ The board contract, the commands and `agenttales.json` stop changing without war
 ## Launch decisions
 
 The public repository opened under `cdimartino` on 31 December 2026 with fresh history. The owner approved the [Route 53 costs](domains.md#monthly-cost) and switched .dev and .org. Leave .cc at Spaceship for L2.
+
+The first site launch uses `npx github:cdimartino/agenttales` directly from public GitHub. Keep npm publication separate until the owner has an account and the registry release has been tested.
 
 ## For the owner to decide
 

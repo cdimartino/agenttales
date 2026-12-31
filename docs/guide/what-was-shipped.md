@@ -25,7 +25,7 @@ With Git you can also run it from a subfolder or worktree. Elsewhere, add `--pro
 
 ## Ask your agent
 
-For Claude Code, run these from the AgentTales repository. Keep the slash after the dot.
+For Claude Code, use a checkout of the [AgentTales repository][github] even if you installed the command with npm. Run these from the top of that checkout and keep it in place. Keep the slash after the dot.
 
 ```sh
 claude plugin marketplace add ./
@@ -41,3 +41,5 @@ Or put this in your project’s `AGENTS.md`.
 See [how to offer choices](../agents.md#offer-choices-when-the-answers-are-clear).
 
 [codex]: https://developers.openai.com/codex/skills/
+
+[github]: https://github.com/cdimartino/agenttales

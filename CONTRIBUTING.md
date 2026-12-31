@@ -16,3 +16,5 @@ npm run demo         # three made-up projects
 - New behaviour needs a test. A visible change needs a picture in the pull request, in light and dark.
 - AgentTales reports on work and doesn't manage it, so features that move, assign or approve work belong in the board.
 - To support another board, start with [docs/boards.md](docs/boards.md).
+
+GitHub’s machines check pull requests. After the owner reviews and merges a change, the owner’s machines check the latest public `main` again. Never add a `self-hosted` job to an AgentTales workflow.

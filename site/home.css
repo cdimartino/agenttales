@@ -43,7 +43,7 @@ nav a:hover { text-decoration: underline }
 .intro > p:first-child { font-size: 1.19rem; line-height: 1.5; max-width: 46ch }
 .small { font-size: .95rem; margin-top: .8rem; color: var(--soft) }
 .command { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; width: fit-content; max-width: 100%; margin-top: 1.4rem; padding: .45rem .45rem .45rem 1.15rem; background: #0d3527; color: #f1f7f3; border-radius: 10px }
-.command code { font-size: 1.05rem }
+.command code { font-size: clamp(.73rem, 3.65vw, 1rem) }
 button { font: 650 1rem/1 system-ui, sans-serif; min-height: 44px; min-width: 5.6em; padding: 0 1.1rem; border: 0; border-radius: 7px; background: #fff; color: #12291f; cursor: pointer }
 button:hover { background: #ffe2ae }
 
@@ -122,7 +122,10 @@ details code { overflow-wrap: anywhere }
   #boards dl > div { grid-template-columns: 11rem 1fr; align-items: baseline }
 }
 @media (min-width: 62rem) {
-  .hero { grid-template-columns: 1.45fr 1fr; gap: 4rem; align-items: end }
+  .hero { grid-template-columns: 1.16fr 1fr; gap: 3rem; align-items: end }
+  .hero .command code { font-size: clamp(.78rem, 1.25vw, 1rem) }
+  .hero .command { gap: .5rem; padding-left: .75rem }
+  .hero .command button { min-width: 4.75rem; padding-inline: .5rem }
   .result { grid-template-columns: 1fr 1.25fr; gap: 4.5rem; align-items: start }
   .wall blockquote { font-size: 1.45rem; padding: 2rem 2.4rem }
   .wall { gap: 2.4rem 1.8rem }
@@ -198,4 +201,8 @@ details code { overflow-wrap: anywhere }
   .end .wrap { padding-bottom: 12rem }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+@media (max-width: 34rem) {
+  .command { padding: .65rem; gap: .55rem; justify-content: center }
+  .command button { width: 100% }
+}
 @media (max-width: 22rem) { nav { column-gap: 1.1rem } }

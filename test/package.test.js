@@ -161,6 +161,7 @@ async function serve(command, check, temp = env.TMPDIR) {
 test('every command works from the package', async () => {
   assert.match(cli('--help'), /agenttales demo/);
   assert.match(refused('unknown'), /no "unknown" command/);
+  const command = 'npx github:' + new URL(links(root).github).pathname.slice(1);
   const project = here('boats');
   fs.mkdirSync(project);
   fs.writeFileSync(here('boats', 'agenttales.json'), JSON.stringify({
@@ -168,7 +169,9 @@ test('every command works from the package', async () => {
   }));
   const trials = {
     add() {
-      assert.match(cli('add', project), /Watching boats.*run npx agenttales/s);
+      const message = cli('add', project);
+      assert.match(message, /Watching boats/);
+      assert.ok(message.includes('run ' + command), message);
     },
     status() {
       assert.match(cli('status'), /Boats: 1 of 1 done/);
@@ -197,7 +200,7 @@ test('every command works from the package', async () => {
     },
     look() {
       assert.match(cli('look', 'list'), /boats \(Boats\)/);
-      assert.match(cli('look', 'start', 'boats'), /npx agenttales look check boats/);
+      assert.ok(cli('look', 'start', 'boats').includes(command + ' look check boats'));
       const look = here('settings', 'looks', 'boats', 'look.json');
       fs.writeFileSync(look, '{}');
       fs.writeFileSync(here('settings', 'looks', 'boats', 'notes.md'), 'Plain harbour chart. No artwork.');
@@ -217,7 +220,9 @@ test('every command works from the package', async () => {
     },
     open: () => serve('open', (_get, _html, projects) => assert.deepEqual(projects, ['boats'])),
     remove() {
-      assert.match(cli('remove', 'boats'), /Boats is hidden.*npx agenttales add boats/);
+      const message = cli('remove', 'boats');
+      assert.match(message, /Boats is hidden/);
+      assert.ok(message.includes(command + ' add boats'), message);
       assert.deepEqual(JSON.parse(cli('status', '--json')).projects, []);
     },
     demo() {

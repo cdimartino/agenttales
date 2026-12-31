@@ -7,7 +7,7 @@ export { short };
 
 export function me() {
   const file = path.resolve(process.argv[1] || path.join(import.meta.dirname, '../bin/agenttales.js'));
-  if (file.split(path.sep).includes('_npx')) return 'npx agenttales';
+  if (file.split(path.sep).includes('_npx')) return 'npx github:cdimartino/agenttales';
   for (const dir of (process.env.PATH || '').split(path.delimiter)) {
     if (!path.isAbsolute(dir)) continue;
     try {

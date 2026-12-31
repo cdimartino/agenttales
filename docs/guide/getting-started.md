@@ -1,12 +1,11 @@
 # Getting started
 
-You need [Node.js][node] 22.15 or later and a copy of this repository. These commands use a Mac or Linux terminal. Start in the folder that contains `package.json`.
+You need [Node.js][node] 22.15 or later, Git and a terminal. The first command downloads AgentTales from GitHub. Confirm the install if prompted. These examples use a Mac or Linux.
 
 ## Try three projects
 
 ```sh
-npm install -g .
-agenttales demo
+npx github:cdimartino/agenttales demo
 ```
 
 ```text
@@ -15,7 +14,7 @@ AgentTales is at http://localhost:4870, showing 3 projects. Press Ctrl+C to stop
 …
 ```
 
-Keep the folder where it is. The install links to it. The port number varies. If the page doesn’t open, use the address printed in your terminal.
+The port number varies. If the page doesn’t open, use the address printed in your terminal.
 
 On **All boards**, choose Ridgeline. Read the question about sharing a walker’s location, then open **What was shipped** to see how maps work offline. Try Stockwell and Switchover too. The demo uses made-up data.
 
@@ -27,14 +26,32 @@ On **All boards**, choose Ridgeline. Read the question about sharing a walker’
 Press Ctrl+C in the terminal to stop the demo and remove its projects. If it closed unexpectedly, clear leftovers in the same terminal environment. The output below is for a clean stop.
 
 ```sh
-agenttales demo --remove
+npx github:cdimartino/agenttales demo --remove
 ```
 
 ```text
 There is no demo to remove.
 ```
 
+From a checkout, you can also run the demo in the folder containing `package.json`.
+
+```sh
+node bin/agenttales.js demo
+```
+
 ## See your own project
+
+```sh
+npx github:cdimartino/agenttales
+```
+
+To keep using npx, replace `agenttales` with `npx github:cdimartino/agenttales` in the examples below. For example, use `npx github:cdimartino/agenttales add` to add a folder.
+
+For the shorter commands, press Ctrl+C and install once from the top of a local copy of the [repository][github]. Keep that folder in place.
+
+```sh
+npm install -g .
+```
 
 ```sh
 agenttales
@@ -69,6 +86,13 @@ Showing Ridgeline again.
 Look for it on All boards in a few seconds. To open the page, run agenttales
 ```
 
+With the command installed, you can revisit the demo from any folder. Press Ctrl+C to stop it. The second command clears leftovers after an interrupted session.
+
+```sh
+agenttales demo
+agenttales demo --remove
+```
+
 ## Remove your settings
 
 If you [start at login](start-at-login.md), switch that off first.
@@ -85,6 +109,7 @@ For a global npm install, remove the command too.
 npm uninstall -g agenttales
 ```
 
-Remove any skills you copied separately. Keep the repository until you no longer need it.
+Remove any skills you copied separately.
 
+[github]: https://github.com/cdimartino/agenttales
 [node]: https://nodejs.org

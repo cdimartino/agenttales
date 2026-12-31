@@ -42,9 +42,9 @@ See [S6’s measurements and comparisons](../cards/S6-bring-in-the-approved-land
 
 On 31 December 2026 all 13 GitHub links on the tour opened without signing in.
 
-## Not true yet
+The approved GitHub launch uses `npx github:cdimartino/agenttales demo` and `npx github:cdimartino/agenttales`. Both ran in empty folders without the npm registry. Keep the short registry commands off the page until a published package passes the same checks.
 
-- `npx agenttales demo` and `npx agenttales` work only once the package is on npm.
+## Not true yet
 
 Don't mention a setting for code links or snippets until it exists.
 
@@ -60,9 +60,9 @@ The launch copy follows these six corrections. At the smallest snapping sizes th
 
 | Where | Suggested wording | Why |
 |---|---|---|
-| Privacy and removal | Delete the AgentTales folder to clear its settings and saved results. See the [removal steps](guide/getting-started.md#remove-your-settings) for login, the command, browser data and shared looks. | “Forgotten everything” misses browser drafts, preferences, shared files and messages already sent. After npx alone, use `npx agenttales demo --remove`. |
+| Privacy and removal | Delete the AgentTales folder to clear its settings and saved results. See the [removal steps](guide/getting-started.md#remove-your-settings) for login, the command, browser data and shared looks. | “Forgotten everything” misses browser drafts, preferences, shared files and messages already sent. After npx alone, use `npx github:cdimartino/agenttales demo --remove`. |
 | Boards | Task Master and GitHub show tasks, issues, pull requests and Projects. Reply in the tool itself. | Task Master supplies no card link. |
-| Your projects | Run `npx agenttales`. In another terminal use `npx agenttales add` in the project folder for local boards, including your own file. Follow the GitHub guide for its special folder. | npx alone puts no permanent command on the path. An ordinary checkout won’t enable GitHub. Use npx for doctor too. |
+| Your projects | Run `npx github:cdimartino/agenttales`. In another terminal use `npx github:cdimartino/agenttales add` in the project folder for local boards, including your own file. Follow the GitHub guide for its special folder. | npx alone puts no permanent command on the path. An ordinary checkout won’t enable GitHub. Use npx for doctor too. |
 | Questions and links | On Kangentic, reply to the agent. Check the receipt to see if the answer arrived or is waiting. Open a pull request when the board supplies its link. | Delivery can be held. Backlog.md and Beads save replies on the board. |
 | Privacy and code | Only pressing a choice or sending a message writes back to the board. Sharing a look explicitly adds files to your project. Other accounts on the computer may have access. | A choice sends immediately. Local access has no sign-in. |
 | Looks and tokens | AgentTales checks contrast and layout and repairs some problems. Your agent’s write-up uses its own session and the cost varies. | Checks cover particular cases. There’s no measured universal token allowance. |

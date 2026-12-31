@@ -4,7 +4,7 @@ title: Go public
 release: 0.3
 size: S
 needs: G2
-owns: docs/launch.md, docs/domains.md, infra/, links.json, package.json, CHANGELOG.md, README.md, SECURITY.md, docs/landing-page.md, docs/open.md, docs/plan.md, docs/guide/, site/, test/, .claude-plugin/plugin.json, .github/workflows/, src/chrome.js, web/shipped/, tools/check-domains.js
+owns: docs/launch.md, docs/domains.md, infra/, links.json, package.json, CHANGELOG.md, README.md, SECURITY.md, docs/landing-page.md, docs/open.md, docs/plan.md, docs/guide/, site/, test/, .claude-plugin/plugin.json, .github/workflows/, src/chrome.js, src/first-run.js, tools/links.js, web/shipped/, tools/check-domains.js
 state: open
 ---
 # L1 · Go public
@@ -17,7 +17,7 @@ Everything here needs the owner. Prepare all of it, then ask.
 
 - Read [the G2 findings and choices](../docs/gates/0.3.md#what-l1-asks-the-owner). Settle the public identity, export contents and approved tour wording before publishing.
 - Check docs/launch.md once more and docs/domains.md against how GitHub, npm, AWS and Spaceship work today.
-- Before asking, compare the approved S6 front page with [the brief](../docs/landing-page.md). Every item under *Not true yet* must work or leave the page with the owner's agreement. Check GitHub and both plain npx commands before opening the site.
+- Before asking, compare the approved S6 front page with [the brief](../docs/landing-page.md). Every item under *Not true yet* must work or leave the page with the owner's agreement. Check GitHub and both GitHub npx commands before opening the site.
 - Ask with `Needs owner:` for the choices only he can make: whose GitHub account, whether to publish the history or a fresh start, and that the domains may be set up in his Route 53 at the monthly cost written in docs/domains.md. Recommend an answer to each.
 - After his answer, do only the steps he agreed to. He signs in, pays, accepts terms and changes the name servers at Spaceship himself. Follow the order in docs/domains.md, and run `tools/check-domains.js` after each step. Then check the public site, repository and package as a stranger.
 
@@ -27,10 +27,14 @@ Everything here needs the owner. Prepare all of it, then ask.
 
 Launch .dev and .org together. After both registry and parent DNS checks clear, wait the previous DS lifetime for each name separately. That is 30 minutes for .dev and 1 hour for .org. Repeat both checks before asking for a switch. Keep .cc on Spaceship for L2, with its own 24-hour wait. Its Route 53 zone may exist but its certificate, addresses and redirects must wait. A surprising delegation is still a fault.
 
+### GitHub distribution first, 31 December 2026
+
+Launch from the reviewed GitHub repository. Verify both GitHub npx commands before Pages. Defer the registry package, its links, the stable release tag and the trusted publisher until the owner can publish separately.
+
 ## Done when
 
 - The owner's words agreeing to each public step are quoted in the notes
-- agenttales.dev, the GitHub repository and `npx agenttales` all work from a clean folder, and link to each other
+- agenttales.dev, the GitHub repository and `npx github:cdimartino/agenttales` all work from a clean folder, and link to each other
 - agenttales.org, www.agenttales.org and www.agenttales.dev lead to agenttales.dev over HTTPS, keeping the path
 - Steps he didn't agree to are listed as not done
 
@@ -74,6 +78,19 @@ The initial rehearsal covered the approved design before publication was authori
 - Opened the fresh history after all nine private jobs passed. Confirmed the tag and npm review controls. A signed-out download of the candidate matched all 416 release files. The tour's 13 GitHub links returned 200. The private reporting form led to sign-in. Nobody outside the project has tried the form.
 - Eight jobs passed in the first public run. The Windows Node 24 discovery test took 2.15 seconds with a 1.2-second deadline. It now checks all nine responsive projects before expiring the stuck read. Both local copies passed 753 tests with 24 skips. The targeted Windows test passed in 1.19 seconds. The application did not change.
 
+- The next public run exposed a separate Windows Node 22 cleanup failure. The missing-reply test now waits for the stand-in to close before removing its folder. Its targeted run passed. Two offline npm commands timed out locally, then both copies passed the full checks again.
+- All nine [public jobs](https://github.com/cdimartino/agenttales/actions/runs/52990677132) passed on `e1bd167`. One Windows job needed a fresh runner after Chrome timed out at startup. Kept the same limits. The rerun passed 368 tests, including both fixes. The signed-out archive matched again. The preview package dry run held 107 files in 1,693,528 bytes.
+
+### Hourly checks and slow starts
+
+- The first timer run skipped while the switch was off. After enabling it, the next run identified the already checked public commit and skipped both builds. No job was left waiting. Delivery of failure email remains unconfirmed.
+- A simulated 2.5-second cold start reproduced all three Mac failures. Two Backlog.md tests now allow five seconds for each fake command and distinguish a version timeout from an answer timeout. The PNG test allows ten seconds for worker startup, five rejections and the successful next image together. The three cases passed with the same delay on Node 22 and 24. The full local suite passed 753 tests with 24 skips. The application and 34 ms scrolling target are unchanged.
+
+### Running from GitHub
+
+- Ran the normal, read-only and demo commands from the public GitHub repository with new folders, homes and caches, no registry access and no browser launch. The first two returned empty boards and the demo returned all three samples. Verified clean shutdown. First-run help still suggested the unavailable registry command on the original public version.
+- Switched both copy buttons and the setup and removal examples to the GitHub command. Removed the registry links from the README and Features. The inventory has 56 working entries and one coming. Checked light and dark at 992 × 640 and 375 × 812. All ten desktop sections fit at 640 pixels with every question opened individually. The tests also checked that both commands fit at 320 pixels.
+
 ### Not done
 
-No requested step was declined. L2 takes the .cc delegation, certificate and redirects. The repository is open. npm releases, Pages, live redirects and public install checks are pending. No one has tested the public route by hand.
+The owner deferred npm publication. No release tag, publisher trust or registry links on the tour. L2 takes the .cc delegation, certificate and redirects. Pages, HTTPS and the redirects await the final GitHub command checks. No person has walked through the live site and installation.

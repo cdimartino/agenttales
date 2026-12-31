@@ -116,7 +116,7 @@ const fs = require('node:fs');
 const args = process.argv.slice(2), { MODE, LOG, BACKLOG_CWD, GIT_ALLOW_PROTOCOL, GIT_TERMINAL_PROMPT, PATH } = process.env;
 fs.appendFileSync(LOG, JSON.stringify({ args, cwd: process.cwd(), BACKLOG_CWD, GIT_ALLOW_PROTOCOL, GIT_TERMINAL_PROMPT, PATH }) + '\\n');
 if (args[0] === '--version') {
-  if (MODE === 'version-hang') setTimeout(() => {}, 5000);
+  if (MODE === 'version-hang') setTimeout(() => {}, 30000);
   console.log(MODE === 'old' ? '1.57.4' : MODE === 'unknown' ? '?' : '2.1.1');
 } else if (MODE === 'places') {
   const path = require('node:path');
@@ -138,7 +138,7 @@ if (args[0] === '--version') {
   console.error('Task is locked.\\nprivate detail');
   process.exitCode = 1;
 } else if (MODE === 'hang') {
-  setTimeout(() => {}, 5000);
+  setTimeout(() => {}, 30000);
 } else if (args[1] === 'edit') {
   const file = 'backlog/tasks/task-1.md';
   const comment = args.find(x => x.startsWith('--comment=')).slice('--comment='.length);
@@ -199,18 +199,20 @@ test('the exact words go after -- with a reference, in this project and offline'
 });
 
 for (const [mode, why] of [['old', /Backlog.md 2/], ['unknown', /Backlog.md 2/], ['upgrade', /backlog task list.*update/],
-  ['refuse', /^Task is locked$/], ['version-hang', /version/], ['hang', /too long/], ['lost', /can’t be seen/]]) {
+  ['refuse', /^Task is locked$/], ['version-hang', /too long to report its version/], ['hang', /too long to answer/], ['lost', /can’t be seen/]]) {
   test('command failure: ' + mode, async t => {
     const { p, project, card, calls } = fake(t, mode);
     if (mode === 'upgrade') fs.writeFileSync(config(project), 'project_name: Older\n');
     const before = fs.readFileSync(config(project), 'utf8');
-    const send = board.answer(p, card, 'Radio', 'at-test', mode.endsWith('hang') ? 750 : undefined);
+    // Allow the fake CLI to start and log the command before its simulated hang.
+    const send = board.answer(p, card, 'Radio', 'at-test', mode.endsWith('hang') ? 5000 : undefined);
     if (mode === 'lost') {
       const result = await send;
       assert.equal(result.state, 'unsure');
       assert.match(result.say, why);
     } else await assert.rejects(send, e => why.test(e.message) && !!e.uncertain === (mode === 'hang'));
     if (['old', 'unknown', 'upgrade', 'version-hang'].includes(mode)) assert.equal(calls().length, 1);
+    if (mode === 'hang') assert.deepEqual(calls().map(c => c.args.slice(0, 2)), [['--version'], ['task', 'answer']]);
     assert.equal(fs.readFileSync(config(project), 'utf8'), before);
     assert.deepEqual(board.read(p).cards[0], card);
   });

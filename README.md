@@ -15,18 +15,24 @@ Ridgeline is made up. Here it’s on a Kangentic board, where you can answer fro
 
 ## Try it
 
-With [Node.js][node] 22.15 or later, run this from a copy of this repository.
+With [Node.js][node] 22.15 or later and Git, run this in a terminal. Allow npx to download AgentTales from GitHub when prompted.
 
 ```sh
-node bin/agenttales.js demo
+npx github:cdimartino/agenttales demo
 ```
 
 `demo` opens three made-up projects in your browser. Try Ridgeline, Stockwell and Switchover. Press Ctrl+C in the terminal to stop the demo and remove its projects.
 
-If it closed unexpectedly, clear leftover files in the same terminal environment. Use this command from the repository, or `agenttales demo --remove` after installation.
+If it closed unexpectedly, clear leftover files in the same terminal environment.
 
 ```sh
-node bin/agenttales.js demo --remove
+npx github:cdimartino/agenttales demo --remove
+```
+
+If you already have a copy of the repository, you can also run the demo from its top folder.
+
+```sh
+node bin/agenttales.js demo
 ```
 
 ## What it does
@@ -37,14 +43,20 @@ node bin/agenttales.js demo --remove
 
 ## Your own projects
 
-From the same folder, install AgentTales and open the page. Keep the folder in place. The install links to it.
+Open your boards without a permanent install.
+
+```sh
+npx github:cdimartino/agenttales
+```
+
+For the shorter commands below, stop the first copy with Ctrl+C. From the top of a local copy of the [repository][github], install the command once. Keep that folder in place.
 
 ```sh
 npm install -g .
 agenttales
 ```
 
-Leave it running. In another terminal, open your project folder and follow its guide below. For Backlog.md, Beads, Task Master or your own file, run this once.
+Leave it running. If you skipped installation, replace `agenttales` with `npx github:cdimartino/agenttales` in each command. In another terminal, open your project folder and follow its guide below. For Backlog.md, Beads, Task Master or your own file, run this once.
 
 ```sh
 agenttales add
@@ -67,7 +79,7 @@ agenttales add
 
 AgentTales can find summaries and pictures on its own. Ask your agent to [save the result](docs/guide/what-was-shipped.md) it wants you to see or [make a look for your project](docs/guide/a-look-for-your-project.md).
 
-For Claude Code, install both skills from the AgentTales folder.
+For Claude Code, install both skills from a checkout of the [AgentTales repository][github]. Keep that folder in place.
 
 ```sh
 claude plugin marketplace add ./
@@ -93,11 +105,11 @@ AgentTales reports on work. Your board stays in charge of creating, arranging, a
 
 [All guides](docs/guide/README.md) · [Start at login](docs/guide/start-at-login.md) · [Troubleshooting](docs/guide/when-something-is-wrong.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT licence](LICENSE)
 
-[npm][npm] · [Releases][releases] · [Discussions][discussions] · [Report a problem][issues]
+[Releases][releases] · [Discussions][discussions] · [Report a problem][issues]
 
+[github]: https://github.com/cdimartino/agenttales
 [site]: https://agenttales.dev
 [demo]: https://agenttales.dev/demo/
-[npm]: https://www.npmjs.com/package/agenttales
 [releases]: https://github.com/cdimartino/agenttales/releases
 [discussions]: https://github.com/cdimartino/agenttales/discussions
 [issues]: https://github.com/cdimartino/agenttales/issues

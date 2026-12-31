@@ -108,13 +108,17 @@ In Environments create `npm`. Require owner review, allow only selected **tags**
 
 ## 4 · npm
 
+**Current launch.** Run directly from the public GitHub repository with Node 22.15 or later and Git. Verify the reviewed public commit and hosted checks. Skip the registry instructions below and go to step 5. Leave `NPM_RELEASES` unset. No registry account, package, tag or trusted publisher is needed for this route. The command follows the public default branch, so review each change before pushing.
+
+### Later npm publication
+
 **Where** [Publish a public package](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/) and [set up trusted publishing](https://docs.npmjs.com/trusted-publishers/). Use the approved public copy.
 
 **Do** Enable two-factor authentication on the owner’s npm account. Use Node 24 with npm 11.5.1 or later. Check `npm login` and `npm whoami`. The first publication reserves the name and is public, even under a preview tag.
 
 1. Prepare a prerelease such as `0.1.0-rc.0`. Remove the `private` field in package.json. Match the version in package.json, .claude-plugin/plugin.json and the first [changelog](../CHANGELOG.md) heading. Use the actual release date after a comma, for example `## 0.1.0-rc.0, 30 December 2026`. Run `tools/check.sh`, inspect `npm pack --dry-run` and commit. Push the reviewed main branch. The owner publishes once by hand with `npm publish --tag next --access public`. This first upload lacks workflow provenance. Check `npm view agenttales@next version`. From an empty folder with a fresh cache, try `npx agenttales@next demo`, then the plain commands in step 5 and check the plain install resolves. If any plain command fails, keep the checkout instructions public, hold the new instructions and Features changes until the stable package works, then publish those edits on main.
 2. Restore the intended stable version in both manifests and add its dated changelog heading. Update the [README](../README.md) and [first guide](guide/getting-started.md) with the commands for the upcoming stable version and update [their command tests](../test/guide.test.js). Show `npx agenttales demo` and `npx agenttales` for one-off use and `npm install -g agenttales` before using the bare command. Test those examples against the local tarball as [the package tests](../test/package.test.js) do, so checks need no published package. Keep the checkout option until the stable version is live. npm packs the README at publication.
-3. Update [site/features.html](../site/features.html). Move `#npm` into a working example with the tested command, update its navigation link and both counts, and revise `#node` and the other checkout instructions. Expect 56 working entries and one coming if only npm changed. Check [the inventory tests](../site/_tools/site.test.js) and remove the npm caveat from [Not true yet](landing-page.md#not-true-yet). Run `node tools/site.js` and the same checks, commit and push main.
+3. Update [site/features.html](../site/features.html). Once registry commands work, switch the GitHub commands and the working `#npm` example to the tested registry commands. Restore the npm links in the README and Features. Expect 56 working entries and one coming if only npm changed. Check [the inventory tests](../site/_tools/site.test.js) and update the [launch checks](landing-page.md#launch-checks). Run `node tools/site.js` and the same checks, commit and push main.
 4. On [npm][npm] → Settings, add GitHub Actions as trusted publisher. Use the exact owner and repository from [GitHub][github], workflow filename `release.yml` and environment `npm`. Under allowed actions select **Allow npm publish**. Staging alone cannot run the release workflow. Leave dist-tag management off. Complete the first successful trusted publish within **two days** or recreate the trust.
 5. Set the GitHub Actions repository variable `NPM_RELEASES` to `on`. On the tested main commit create the matching tag, for example `git tag v0.1.0`, then `git push --no-follow-tags origin refs/tags/v0.1.0`. Under Actions → Release, wait for tests and review the exact tag and commit before approving the deployment.
 
@@ -128,7 +132,7 @@ In Environments create `npm`. Require owner review, allow only selected **tags**
 
 **Where** [Repository][github] → Settings → Pages → Build and deployment. See [Pages with Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-**Do** Signed out, check the tour’s GitHub links and compare the page with [the approved brief](landing-page.md). In an empty folder and fresh npm cache run `npx agenttales` with empty project and settings folders as in step 7. Stop it and run `npx agenttales demo`. Check the three projects and stop it with Ctrl+C. Only when both work, select GitHub Actions as the source. Set the Actions repository variable `SITE_PAGES` to `on`. Under Actions → Site choose Run workflow on `main`. Later pushes to main repeat it.
+**Do** Signed out, check the tour’s GitHub links and compare the page with the [approved brief](landing-page.md). With an empty home, project folder, board directory and fresh cache each time, run `npx github:cdimartino/agenttales` and `npx github:cdimartino/agenttales demo`. Expect no projects in the first case and the three samples in the second. Stop each with Ctrl+C and confirm cleanup. Only when both work, select GitHub Actions as the source. Set the Actions repository variable `SITE_PAGES` to `on`. Under Actions → Site choose Run workflow on `main`. Later pushes to main repeat it.
 
 **See** Open the [preview][preview]. Check the tab says AgentTales and follow Features → Demo → Ridgeline → AgentTales. Share previews use the final address and wait for step 6.
 
@@ -144,17 +148,17 @@ In Environments create `npm`. Require owner review, allow only selected **tags**
 
 **Where** Use a signed-out browser, a fresh folder and the [list below](#links-that-cant-work-yet).
 
-**Do** Use the gear beside About to add [the copy below](#for-githubs-about-box). From the checkout run `node tools/links.js --online`. Exit 0 means all answered, 1 means a missing address and 2 means an inconclusive check with no known missing address. Open failures and refusals by hand. The private form needs a signed-in account. The preview may now redirect to the custom domain.
+**Do** Use the gear beside About to add [the copy below](#for-githubs-about-box). Until npm publication, exclude the deferred registry destination and check the other destinations individually. After publication run `node tools/links.js --online` from the checkout. Exit 0 means all answered, 1 means a missing address and 2 means an inconclusive check with no known missing address. Open failures and refusals by hand. The private form needs a signed-in account. The preview may now redirect to the custom domain.
 
 Paste [home][home] and [Features][features] into an unsent draft to inspect the previews. Open [Issues][issues] → New issue. Expect a sign-in prompt when signed out. Signed in, open all three forms without sending.
 
-In a new empty folder on the Mac use a fresh shell without credentials. Run `export HOME="$PWD" npm_config_cache="$PWD/cache" AGENTTALES_HOME="$PWD/home" KANGENTIC_DATA_DIR="$PWD/boards"`, then `npx agenttales --port 0 --read-only`. Check the printed address shows no projects, then press Ctrl+C. Run `npx agenttales demo` and stop it with Ctrl+C.
+In a new empty folder on the Mac use a fresh shell without credentials. Run `export HOME="$PWD" npm_config_cache="$PWD/cache" AGENTTALES_HOME="$PWD/home" KANGENTIC_DATA_DIR="$PWD/boards"`, then `npx github:cdimartino/agenttales --port 0 --read-only`. Check the printed address shows no projects, then press Ctrl+C. Run `npx github:cdimartino/agenttales demo` and stop it with Ctrl+C.
 
-**See** Follow links between GitHub, npm, the guides and the site. Check both previews, the privacy warning, three made-up projects and clean shutdown.
+**See** Follow links between GitHub, the guides and the site. Check both previews, the privacy warning, three made-up projects and clean shutdown.
 
 **Cost** $0 beyond the running site.
 
-**Undo** Discard the draft, close the forms and clear a stranded demo with `npx agenttales demo --remove`. Reverse earlier steps in order from 6 back if necessary.
+**Undo** Discard the draft, close the forms and clear a stranded demo with `npx github:cdimartino/agenttales demo --remove`. Reverse earlier steps in order from 6 back if necessary.
 
 ## For GitHub’s About box
 
@@ -176,7 +180,7 @@ Local Markdown links work before launch. The redirect example in [the domain che
 | [Guide directory][guides], [removal][removal], [agents][agents], [import][import], [login][login], [boards][boards], [looks][looks] | 2 |
 | [Security][security], [privacy][privacy], [licence][licence], [scope][scope] | 2 |
 | [Discussions][discussions] and [private vulnerability reports][report] | 3 |
-| [npm package][npm] | 4 |
+| [npm package][npm] | Deferred until the registry release in step 4 |
 | [Pages preview][preview] | 5 |
 | [Website][site], [home][home], [Features][features], [share picture][share] | 6 |
 | [Browser demo][demo], [Ridgeline][ridgeline], [Stockwell][stockwell], [Switchover][switchover] | 6 |
