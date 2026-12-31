@@ -443,8 +443,7 @@ test('the landing page in Chrome', async t => {
       const [top, bottom] = await evaluate(`(() => {
         const part = document.querySelector('#shipped');
         // Simulate extra content independently of font metrics and tour copy.
-        part.querySelector('dl').append(part.querySelector('dl > div').cloneNode(true),
-          part.querySelector('dl > div').cloneNode(true));
+        part.style.minHeight = 'calc(100vh + 120px)';
         part.scrollIntoView();
         return [part.offsetTop, part.offsetTop + part.offsetHeight - innerHeight];
       })()`);

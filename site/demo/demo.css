@@ -32,7 +32,9 @@ html { scroll-padding-top: 72px }
   #demo .short { display: inline }
 }
 @media (max-width: 400px) {
-  #demo .in { padding-inline: 8px; gap: 6px }
+  /* Reserve room for a third line without shrinking the controls. */
+  #demo .in { padding: 4px 8px; gap: 6px }
+  #demo-note { line-height: 1.25 }
   #demo button { padding-inline: 7px }
 }
 @media (max-width: 360px) {

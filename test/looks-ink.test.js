@@ -204,7 +204,9 @@ test("a question's letters stay in its own box", async t => {
       return paper;
     };
     const normal = await shot(), clippedPaper = await withoutTitle();
-    await p.eval("boxes.forEach(e => e.style.overflow = 'visible')");
+    // Expand the clip beyond the ink while keeping the same painting
+    // context. Removing it can change text rasterization on Linux.
+    await p.eval("boxes.forEach(e => e.style.overflowClipMargin = '32px')");
     const lifted = await shot(), openPaper = await withoutTitle();
     const ink = (image,paper) => {
       const pixels = image.rows(title[1]-8,title[3]+16);
@@ -213,7 +215,8 @@ test("a question's letters stay in its own box", async t => {
     };
     const actual = ink(normal,clippedPaper), expected = ink(lifted,openPaper);
     assert.ok(expected.some(Boolean), 'title must paint');
-    assert.ok(actual.equals(expected), 'ordinary ink at ' + width);
+    const diff = actual.findIndex((v,i) => v !== expected[i]);
+    assert.equal(diff, -1, 'ordinary ink at ' + width + ', first differing byte ' + diff);
     // The rounded corners can rasterize differently with a clip. Compare
     // the entire straight span of each of the four sides of the outline.
     const [x,y,w,h] = button;
