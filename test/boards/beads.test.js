@@ -648,12 +648,30 @@ test('a failure keeps the last good board and a later change recovers', async t 
 
 test('one stuck project cannot hide nine others, even on first discovery', async t => {
   const folders = Array.from({ length: 10 }, () => room(t));
-  folders.forEach((dir, i) => make(dir, usual, {}, i ? {} : { delay: 5000 }));
-  const projects = await board.find({ folders }, { wait: 800, limit: 1200 });
+  folders.forEach((dir, i) => make(dir, usual, {}, i ? {} : { delay: 30000 }));
+  // Starting ten processes can outlast discovery on Windows. Expire the
+  // first read only after observing the other nine, regardless of startup time.
+  const deadline = new AbortController();
+  t.after(() => deadline.abort());
+  t.mock.method(AbortSignal, 'timeout', ms => {
+    assert.equal(ms, 15000);
+    return deadline.signal;
+  }, { times: 1 });
+  const projects = await board.find({ folders }, { wait: 800, limit: 15000 });
   assert.equal(projects.length, 10);
+  await until(() => projects.slice(1).every(p => {
+    try { return board.read(p).cards.length === 3; }
+    catch (error) {
+      assert.match(error.message, /still reading/);
+      return false;
+    }
+  }), 10000);
   assert.throws(() => board.read(projects[0]), /still reading/);
-  assert.equal(board.read(projects[9]).cards.length, 3);
-  await wait(500);
+  deadline.abort();
+  await until(() => {
+    try { board.read(projects[0]); }
+    catch (error) { return /took too long/.test(error.message); }
+  });
   assert.throws(() => board.read(projects[0]), /took too long/);
 });
 

@@ -351,6 +351,13 @@ test('check the parent DNS answers as well as the registry report before startin
   assert.match(step, /DNSSEC → Disable[^]*Check[^]*step 0[^]*ANSWER: 0[^]*30 minutes[^]*1 hour[^]*24 hours[^]*L2/);
 });
 
+test('the DNSSEC check obtains both complete parent lists even with an empty local resolver answer', () => {
+  const doc = read('docs/domains.md');
+  for (const tld of ['dev','org'])
+    assert.ok(doc.includes('dig @a.root-servers.net ' + tld + '. NS +norecurse +noall +authority'));
+  assert.match(doc, /empty list/i);
+});
+
 test('verify ownership independently and check the live preview before claiming the name', () => {
   const steps = read('docs/domains.md').split(/^## \d+ · /m).slice(1);
   assert.doesNotMatch(steps.slice(1, 6).join('\n'), /OWNER\.github\.io|Finish the public site/);

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0, not released
+## 0.1.0-rc.0, 31 December 2026
 
 The first version, called Tellboard until 29 December 2026, taken out of the dashboards built for one person's projects in December 2026.
 

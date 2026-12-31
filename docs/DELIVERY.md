@@ -24,7 +24,7 @@ The owner is Chris. Only these stop. End the turn with `Needs owner: <one questi
 
 1. Spending money, or agreeing to a licence, contract or terms.
 2. Signing in, making an account, or a password.
-3. Publishing, pushing, or sending anything off this Mac. That includes adding a remote. Looking things up is fine.
+3. Publishing or sending anything off this Mac. Looking things up is fine.
 4. Installing or updating software for the whole Mac. A copy in this worktree's `build/scratch/` is fine if its licence allows it.
 5. Something only a person or a machine we do not have can do, **when the card cannot be finished honestly without it**.
 6. Changing or deleting anything outside this repository's folders.
@@ -71,7 +71,7 @@ L1 is the owner's. It stops for him before anything is public.
 - Each card has its own worktree and branch, cut from `main` after what it waits for has landed.
 - Commit in small steps that each pass. Say what and why.
 - The last commit before review sets `state: done` in the card's file and adds its notes: what you did, what surprised you, what was not tried.
-- Nothing is pushed. `tools/land.sh` lands a branch on the local `main`. Only the Merge column runs it. It writes the main folder's `.git` and runs `tools/check.sh`, so ask for leave to run it outside the sandbox the first time.
+- Push to GitHub from the reviewed release copy so the private history and the owner's approvals never leave this Mac. `tools/land.sh` lands a branch on the local `main`. Only the Merge column runs it. It writes the main folder's `.git` and runs `tools/check.sh`, so ask for leave to run it outside the sandbox the first time.
 - Never commit `kangentic.json` or anything in `.kangentic/`. The app writes those.
 - Plans and reviews live in `.kangentic/plans/` of the worktree and go with it. Anything worth keeping goes in the card's notes.
 

@@ -6,7 +6,7 @@ Agents wrote and ran these checks on made-up boards. Nobody outside the project 
 
 ## Report a problem privately
 
-Once the repository is public and reporting is enabled, use the [private report form][report] or choose *Report a vulnerability* in the repository’s security section. [GitHub’s instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) explain who can use the form.
+Use the [private report form][report] or choose *Report a vulnerability* in the repository’s security section. [GitHub’s instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) explain who can use the form.
 
 If the button is missing, open an issue saying only that you have a security report and need a private contact. Keep details, project names, keys and screenshots out of public issues. Use a made-up board to show what happened.
 

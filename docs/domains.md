@@ -18,7 +18,7 @@ For an emergency return before a stack exists, use the corresponding line below 
 
 ```sh
 dig @ns-tld1.charlestonroadregistry.com agenttales.dev DS +norecurse
-dig @a0.org.afilias-nst.info agenttales.org DS +norecurse
+dig @v0n0.pir-ns.org agenttales.org DS +norecurse
 dig @ac1.nstld.com agenttales.cc DS +norecurse
 ```
 
@@ -87,7 +87,14 @@ Save a copy of the current records for each name, including mail and verificatio
 
 In [Spaceship Advanced DNS](https://www.spaceship.com/application/advanced-dns-application/) select each domain and **turn off DNSSEC** if enabled. Choose **DNSSEC → Disable** and confirm. Keep the current name servers in place. If the control is unavailable, ask Spaceship support to remove the registry DS records before the move to unsigned zones.
 
-Run **Check** until the .dev and .org name server lines say waiting without a DNSSEC warning. The registry report and DNS can disagree during the change. Also run the corresponding `dig` commands in step 0 for each name being moved. Repeat for every server returned by `dig +short NS dev.` and `dig +short NS org.` respectively. Each must show `status: NOERROR`, the `aa` flag and `ANSWER: 0`. If the checks disagree, leave the servers alone and retry later.
+Run **Check** until the .dev and .org name server lines say waiting without a DNSSEC warning. The registry report and DNS can disagree during the change. Also run the corresponding `dig` commands in step 0 for each name being moved. For each domain repeat the DS query against **every** parent server. Get the current names from the rightmost column of the root referrals below. An empty list is a failed check. A local resolver can return no servers even when the parent is answering.
+
+```sh
+dig @a.root-servers.net dev. NS +norecurse +noall +authority
+dig @a.root-servers.net org. NS +norecurse +noall +authority
+```
+
+On 31 December the root listed five servers for .dev and six for .org. Each DS answer must show `status: NOERROR`, the `aa` flag and `ANSWER: 0`. If the checks disagree, leave the servers alone and retry later.
 
 Record when both checks first pass for each domain separately. **Wait** for its previous DS lifetime to expire. On 30 December the lifetimes were **30 minutes** for .dev, **1 hour** for .org and **24 hours** for .cc. Use any longer lifetime the provider gives. Repeat both checks immediately before each switch. Leave .cc at Spaceship until L2. Its wait does not delay the other two.
 
