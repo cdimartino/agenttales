@@ -477,6 +477,7 @@ async function until(check, limit = 4000) {
   }
 }
 shared(board, {
+  idle: () => bd.idle(),
   empty: dir => make(dir, []), usual: dir => make(dir),
   huge: (dir, n) => make(dir, Array.from({ length: n }, (_, i) => issue(String(i)))),
   broken: dir => fs.writeFileSync(metadata(dir), '{'),

@@ -396,6 +396,15 @@ test('the landing page in Chrome', async t => {
         assert.deepEqual(answers, Array(7).fill(640));
       }, { width: 992, height: 640, dark }));
 
+    await t.test('the result still fits with wider system lettering', () => visit(async ({ evaluate }) => {
+      const height = await evaluate(`(() => {
+        const part = document.querySelector('#shipped');
+        part.style.letterSpacing = '0.06em';
+        return part.offsetHeight;
+      })()`);
+      assert.equal(height, 640);
+    }, { width: 992, height: 640 }));
+
     await t.test('a light touch nudges only the contents and settles back', () => visit(async ({ evaluate, wheel }) => {
       const top = "document.querySelector('.hero').getBoundingClientRect().top";
       const start = await evaluate(top);

@@ -1,0 +1,45 @@
+name: Try one test
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: Hosted runner
+        required: true
+        type: choice
+        options: [ubuntu-latest, macos-latest, windows-latest]
+      node:
+        description: Node version
+        required: true
+        type: choice
+        options: ['22.15.0', '24', '26']
+      file:
+        description: Test file relative to the repository root
+        required: true
+        type: string
+      pattern:
+        description: Test name pattern (leave blank for the whole file)
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    if: contains(fromJSON('["ubuntu-latest","macos-latest","windows-latest"]'), inputs.system) && contains(fromJSON('["22.15.0","24","26"]'), inputs.node)
+    runs-on: ${{ inputs.system }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: '${{ inputs.node }}', package-manager-cache: false }
+      - name: Run the selected file
+        shell: bash
+        env:
+          FILE: ${{ inputs.file }}
+          PATTERN: ${{ inputs.pattern }}
+        run: |
+          [[ "$FILE" =~ ^(test|site/_tools|examples|menubar)/([a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.test\.js$ && -f "$FILE" ]] || exit 2
+          if [[ -n "$PATTERN" ]]; then
+            node --test --test-name-pattern="$PATTERN" -- "$FILE"
+          else
+            node --test -- "$FILE"
+          fi

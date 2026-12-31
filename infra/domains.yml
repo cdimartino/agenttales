@@ -132,6 +132,9 @@ Resources:
     Type: AWS::CertificateManager::Certificate
     Condition: Redirect
     Properties:
+      Tags:
+        - Key: AgentTalesStack
+          Value: !Ref 'AWS::StackName'
       DomainName: agenttales.org
       SubjectAlternativeNames: [www.agenttales.org, agenttales.cc, www.agenttales.cc]
       ValidationMethod: DNS
@@ -149,6 +152,9 @@ Resources:
     Type: AWS::CloudFront::Function
     Condition: Redirect
     Properties:
+      Tags:
+        - Key: AgentTalesStack
+          Value: !Ref 'AWS::StackName'
       Name: !Sub '${AWS::StackName}-redirect'
       AutoPublish: true
       FunctionConfig:
@@ -173,6 +179,9 @@ Resources:
     Type: AWS::CloudFront::Distribution
     Condition: Redirect
     Properties:
+      Tags:
+        - Key: AgentTalesStack
+          Value: !Ref 'AWS::StackName'
       DistributionConfig:
         Enabled: true
         IPV6Enabled: true

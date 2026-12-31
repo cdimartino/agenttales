@@ -347,11 +347,67 @@ test('the picture and its folder have legal Windows names', t => {
   assert.ok(fs.existsSync(path.join(root, folder, picture.file)));
 });
 
-test('the test workflow only reads contents and pins every action to a commit', () => {
-  const yaml = fs.readFileSync(path.join(import.meta.dirname, '../.github/workflows/test.yml'), 'utf8');
-  const actions = [...yaml.matchAll(/\buses:\s*(\S+)/g)].map(m => m[1]);
-  assert.equal(actions.length, 2);
-  for (const action of actions) assert.match(action, /^actions\/(checkout|setup-node)@[0-9a-f]{40}$/);
-  assert.equal(yaml.match(/\bpermissions:/g)?.length, 1);
-  assert.match(yaml, /^permissions:\n  contents: read\njobs:/m);
+const workflow = name => fs.readFileSync(path.join(import.meta.dirname, '../.github/workflows', name + '.yml'), 'utf8');
+
+test('test jobs only read contents, pin both actions and keep inputs out of shell code', () => {
+  for (const name of ['test', 'release', 'try']) {
+    const job = workflow(name).split('\n  publish:')[0];
+    const actions = [...job.matchAll(/\buses:\s*(\S+)/g)].map(m => m[1]);
+    assert.equal(actions.length, 2);
+    for (const [i, action] of ['checkout', 'setup-node'].entries())
+      assert.match(actions[i], new RegExp('^actions/' + action + '@[0-9a-f]{40}$'));
+    assert.equal(job.match(/\bpermissions:/g)?.length, 1);
+    assert.match(job, /^permissions:\n  contents: read\n/m);
+    assert.match(job, /persist-credentials: false/);
+    for (const block of job.matchAll(/^ +(?:- )?run: .*\n(?:          .*\n)*/gm))
+      assert.doesNotMatch(block[0], /inputs\./);
+  }
+});
+
+test('try one file is manual only and quotes its file and optional pattern', () => {
+  const yaml = workflow('try');
+  assert.match(yaml, /^on:\n  workflow_dispatch:\n    inputs:/m);
+  assert.deepEqual(yaml.split('\npermissions:')[0].match(/^  \w+:/gm), ['  workflow_dispatch:']);
+  assert.match(yaml, /shell: bash/);
+  assert.match(yaml, /--test-name-pattern="\$PATTERN"/);
+  assert.match(yaml, /node --test -- "\$FILE"/);
+});
+
+test('Windows test shards cover each file once on both Node versions', () => {
+  const yaml = workflow('test');
+  assert.match(yaml, /workflow_dispatch:/);
+  assert.match(yaml, /node --test --test-shard=\$\{\{ matrix.shard \}\}/);
+  const rows = [...yaml.matchAll(/- \{ os: (\S+), node: '([^']+)', shard: '([^']+)' \}/g)]
+    .map(([, os, node, shard]) => [os, node, shard]);
+  const want = [];
+  for (const os of ['ubuntu-latest', 'macos-latest', 'windows-latest']) {
+    for (const node of os === 'ubuntu-latest' ? ['22.15.0', '24', '26'] : ['22.15.0', '24']) {
+      const parts = os === 'windows-latest' ? ['1/2', '2/2'] : ['1/1'];
+      for (const part of parts) want.push([os, node, part]);
+    }
+  }
+  assert.deepEqual(rows.sort(), want.sort());
+});
+
+test('the two Windows parts discover every test file exactly once', t => {
+  // Let Node shard inert files with the real names, without starting the suite again.
+  const dir = room(t), root = path.resolve(import.meta.dirname, '..');
+  const files = ['examples', 'menubar', 'site', 'test'].flatMap(folder =>
+    fs.readdirSync(path.join(root, folder), { recursive: true })
+      .filter(file => folder === 'test' ? file.endsWith('.js') : file.endsWith('.test.js'))
+      .map(file => folder + '/' + file.replaceAll('\\', '/')));
+  for (const file of files) {
+    const name = path.join(dir, file);
+    fs.mkdirSync(path.dirname(name), { recursive: true });
+    fs.writeFileSync(name, 'console.log(' + JSON.stringify('found: ' + file) + ')');
+  }
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
+  const parts = [...workflow('test').matchAll(/windows-latest, node: '24', shard: '([^']+)'/g)];
+  const found = parts.flatMap(([, shard]) => {
+    const output = execFileSync(process.execPath, ['--test', '--test-reporter=tap', '--test-shard=' + shard],
+      { cwd: dir, env, encoding: 'utf8' });
+    return [...output.matchAll(/^# found: (.+)$/gm)].map(m => m[1]);
+  });
+  assert.deepEqual(found.sort(), files.sort());
 });

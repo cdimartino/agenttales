@@ -31,8 +31,10 @@ html { scroll-padding-top: 72px }
   #demo .long { display: none }
   #demo .short { display: inline }
 }
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   #demo .in { padding-inline: 8px; gap: 6px }
   #demo button { padding-inline: 7px }
+}
+@media (max-width: 360px) {
   #demo { font-size: 13px }
 }

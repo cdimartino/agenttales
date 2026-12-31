@@ -140,6 +140,7 @@ export function shared(board, made, { readMs = 3000, stampMs = 300 } = {}) {
     assert.equal(board.stamp(p), before);
     await made.change(dir);
     assert.notEqual(board.stamp(p), before, 'stamp() stayed the same. Change it when a card changes.');
+    await made.idle?.();
   });
   check('read only', async dir => {
     await made.usual(dir);
@@ -149,6 +150,8 @@ export function shared(board, made, { readMs = 3000, stampMs = 300 } = {}) {
     board.stamp(p);
     const b = board.read(p);
     board.arrived?.(p, b.cards[0], 'at-missing');
+    // A receipt check can still hold the project as its working directory.
+    await made.idle?.();
     assert.deepEqual(snapshot(dir), before, 'Reading changed project files. Open them read only.');
   });
   check('empty', async dir => {

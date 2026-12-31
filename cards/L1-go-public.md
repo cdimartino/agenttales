@@ -4,7 +4,7 @@ title: Go public
 release: 0.3
 size: S
 needs: G2
-owns: docs/launch.md, docs/domains.md, infra/, links.json, package.json, CHANGELOG.md, README.md, SECURITY.md, docs/landing-page.md, docs/open.md, docs/plan.md, docs/guide/, site/, test/, .claude-plugin/plugin.json
+owns: docs/launch.md, docs/domains.md, infra/, links.json, package.json, CHANGELOG.md, README.md, SECURITY.md, docs/landing-page.md, docs/open.md, docs/plan.md, docs/guide/, site/, test/, .claude-plugin/plugin.json, .github/workflows/, src/chrome.js, web/shipped/
 state: open
 ---
 # L1 · Go public
@@ -12,6 +12,8 @@ state: open
 Everything here needs the owner. Prepare all of it, then ask.
 
 ## Build
+
+- Change `web/shipped/` only if the isolated gallery misses the 34 ms target while the plain scrolling page passes.
 
 - Read [the G2 findings and choices](../docs/gates/0.3.md#what-l1-asks-the-owner). Settle the public identity, export contents and approved tour wording before publishing.
 - Check docs/launch.md once more and docs/domains.md against how GitHub, npm, AWS and Spaceship work today.
@@ -48,7 +50,11 @@ The initial rehearsal covered the approved design before publication was authori
 - On 31 December at 02:38 UTC the domain check still returned 2. All three names had DNSSEC enabled. No delegation wait has started. Check the registry again after the owner turns signing off at Spaceship.
 - Confirmed the proposed account, GitHub noreply identity and SSH access. After the owner checked the included credit and hard spending limit, pushed the clean single-commit export to the private repository. GitHub returned the expected tree and no parents or tags. Site skipped as intended.
 - The owner needed directions to disable DNSSEC. After the change, registry reports and direct DNS answers disagreed in both directions. Added the Spaceship controls and a test requiring both checks before starting the 24-hour wait.
+- On 31 December both checks cleared all three names at 03:04:43 UTC. Wait until 1 January at 03:05 UTC or later and repeat both before any delegation. The ownership code fits the template. The current name servers returned no common web, verification or mail records.
+- The first two private test runs failed. Browser startup and motion checks now work on the hosted machines. Wider lettering reproduced both Linux layout failures locally. The result section needed 741 pixels instead of 640 and the demo notice needed 70 instead of at most 64. Adjusted column widths and spacing. Checked both themes at 992 and 375 pixels, including the 44-pixel controls.
+- Fixed a contrast check that sampled neighbouring ink beyond a shortened label. It still rejects low contrast inside the label. Compared the actual title paint with and without clipping. Waited for the simulated Windows receipt check to release the folder and avoided a broken pipe while listing the export. These changes passed locally, with 743 tests passing and 24 skipped. They still need hosted tests.
+- On this Mac all three 300-card runs opened in 101–146 ms with a 95th percentile frame interval of 16.7–16.8 ms. Both hosted Macs measured 66.7 ms while scrolling despite a 16.6 ms idle interval. Kept the 34 ms limit and added a plain scrolling comparison. Windows also ran out of network buffers and reached the 15-minute job limit. Nobody tried these layouts or scrolling on a hosted machine by hand.
 
 ### Not done
 
-The private test results, public settings and private reporting form, npm releases, Pages, DNS deployment, name server changes, live redirects and signed-out checks are pending. No requested step was declined.
+No requested step was declined. Passing private builds, public access and settings, private reporting, npm releases, Pages, DNS deployment, name server changes, live redirects and public installation checks are pending.

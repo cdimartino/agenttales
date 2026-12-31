@@ -351,6 +351,14 @@ test('the sticky notice is legible, keyboard reachable and clears linked questio
         assert.match(notice.text, /made-up projects/i);
         assert.match(notice.text, /nothing/i);
         assert.ok(notice.height <= 64, JSON.stringify(notice));
+        if (width === 375) {
+          const height = await evaluate(`(() => {
+            const bar = document.querySelector('#demo');
+            bar.style.letterSpacing = '0.06em';
+            return bar.offsetHeight;
+          })()`);
+          assert.ok(height <= 64, 'wide lettering: ' + height);
+        }
         assert.equal(notice.targets.length, 2);
         assert.ok(notice.targets.every(size => size >= 44));
         for (const [fg, bg] of notice.colors) assert.ok(ratio(fg, bg) >= 4.5);

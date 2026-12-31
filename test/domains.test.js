@@ -39,6 +39,12 @@ test('the three zones publish the mail rules accepted by the checker', () => {
   }
 });
 
+test('the redirect resources carry the stack name for scoped access', () => {
+  for (const name of ['RedirectCertificate', 'SendToSite', 'Redirects']) {
+    assert.match(resource(name), /^      Tags:\n        - Key: AgentTalesStack\n          Value: !Ref 'AWS::StackName'$/m, name);
+  }
+});
+
 test('the deployed function keeps the path and unparsed query on the fixed HTTPS host', () => {
   const code = template().match(/FunctionCode: \|\n((?:        .*\n)+)/)[1];
   const redirect = runInNewContext(code + '\nhandler');

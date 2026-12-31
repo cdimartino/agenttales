@@ -79,8 +79,16 @@ export async function measure(p,file,which,allowMends = false) {
       if (!n.data.trim()) continue;
       const r = document.createRange(), c = getComputedStyle(n.parentElement);
       r.selectNodeContents(n);
-      for (const q of r.getClientRects()) words.push({text:n.data.trim().slice(0,32),fg:rgb(c.color),
-        large:parseFloat(c.fontSize) >= (+c.fontWeight >= 700 ? 18.67 : 24),box:box(q)});
+      // Chrome can report the entire range behind an ellipsis, extending
+      // across the next label. Count the ink inside the actual clip only.
+      const clip = c.overflowX === 'hidden' && c.textOverflow === 'ellipsis'
+        ? n.parentElement.getBoundingClientRect() : null;
+      for (const q of r.getClientRects()) {
+        const left = clip ? Math.max(q.left, Math.round(clip.left)) : q.left;
+        const right = clip ? Math.min(q.right, Math.round(clip.right)) : q.right;
+        if (right > left) words.push({text:n.data.trim().slice(0,32),fg:rgb(c.color),
+          large:parseFloat(c.fontSize) >= (+c.fontWeight >= 700 ? 18.67 : 24),box:[left,q.y+scrollY,right-left,q.height]});
+      }
     }
     const cells = ['done','doing','waiting','todo','planned'].map(state => {
       const e = document.querySelector('button.c.'+state);

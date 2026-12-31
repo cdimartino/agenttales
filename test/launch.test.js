@@ -113,12 +113,15 @@ test('the launch checklist covers every public destination, cost and way back', 
 
 test('the documented public export retains the plan but excludes the automatic board', {
   skip: !fs.existsSync(path.join(root, '.git')) && 'Export without Git metadata',
-}, () => {
+}, t => {
   const command = read('docs/launch.md').match(/^git archive HEAD -- \. ':!kangentic.json' \| tar -x -C "\$public" &&$/m);
   assert.ok(command, 'Give the exact public export command');
-  const archive = execFileSync('git', ['archive', 'HEAD', '--', '.', ':!kangentic.json'],
-    { cwd: root, maxBuffer: 128 * 1024 * 1024 });
-  const names = execFileSync('tar', ['-tf', '-'], { input: archive, encoding: 'utf8' }).split(/\r?\n/);
+  // tar can close stdin at the end marker while Node is still writing padding.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'launch-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const archive = path.join(dir, 'export.tar');
+  execFileSync('git', ['archive', '--output', archive, 'HEAD', '--', '.', ':!kangentic.json'], { cwd: root });
+  const names = execFileSync('tar', ['-tf', archive], { encoding: 'utf8' }).split(/\r?\n/);
   assert.ok(names.includes('docs/DELIVERY.md') && names.some(name => name.startsWith('cards/G2-')));
   assert.ok(!names.includes('kangentic.json'));
   assert.match(read('.gitignore'), /^kangentic\.json$/m);

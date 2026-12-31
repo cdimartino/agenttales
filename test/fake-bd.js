@@ -8,11 +8,20 @@ import path from 'node:path';
 // its arguments, environment, pipes and cancellation still go through execFile.
 function useNode(program) {
   const original = childProcess.execFile;
-  childProcess.execFile = (file, ...rest) => file === program
-    ? original(process.execPath, [program + '.cjs', ...rest[0]], ...rest.slice(1))
-    : original(file, ...rest);
+  const pending = new Set();
+  childProcess.execFile = (file, ...rest) => {
+    if (file !== program) return original(file, ...rest);
+    const child = original(process.execPath, [program + '.cjs', ...rest[0]], ...rest.slice(1));
+    const closed = new Promise(resolve => child.once('close', resolve));
+    pending.add(closed);
+    closed.then(() => pending.delete(closed));
+    return child;
+  };
   syncBuiltinESMExports();
-  return () => { childProcess.execFile = original; syncBuiltinESMExports(); };
+  return {
+    idle: () => Promise.all(pending),
+    restore() { childProcess.execFile = original; syncBuiltinESMExports(); },
+  };
 }
 
 // Only the CLI subprocesses in these tests preload this module with a path.
@@ -22,12 +31,12 @@ if (preload) useNode(preload);
 export function fakeBd(bin, script, windows = process.platform === 'win32') {
   if (!windows) {
     fs.writeFileSync(path.join(bin, 'bd'), '#!' + process.execPath + '\n' + script, { mode: 0o755 });
-    return { restore() {}, env: () => process.env };
+    return { idle() {}, restore() {}, env: () => process.env };
   }
   const program = path.join(fs.realpathSync(bin), 'bd.exe');
   fs.writeFileSync(program, '');
   fs.writeFileSync(program + '.cjs', script);
   const url = new URL(import.meta.url);
   url.searchParams.set('fixture', program);
-  return { restore: useNode(program), env: () => ({ ...process.env, NODE_OPTIONS: '--import=' + url.href }) };
+  return { ...useNode(program), env: () => ({ ...process.env, NODE_OPTIONS: '--import=' + url.href }) };
 }

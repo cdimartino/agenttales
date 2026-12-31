@@ -195,10 +195,25 @@ test("a question's letters stay in its own box", async t => {
     const [title, button] = await p.eval(`[middle, document.activeElement].map(e => {
       const r = e.getBoundingClientRect();
       return [Math.floor(r.x),Math.floor(r.y+scrollY),Math.ceil(r.width),Math.ceil(r.height)] })`);
-    const normal = await shot();
+    // Compare the title's paint in both directions. Clipping can also
+    // change the card's rounded corners, far from any of the text.
+    const withoutTitle = async () => {
+      await p.eval("middle.style.visibility = 'hidden'");
+      const paper = await shot();
+      await p.eval("middle.style.visibility = ''");
+      return paper;
+    };
+    const normal = await shot(), clippedPaper = await withoutTitle();
     await p.eval("boxes.forEach(e => e.style.overflow = 'visible')");
-    const lifted = await shot();
-    assert.ok(normal.rows(title[1]-8,title[3]+16).equals(lifted.rows(title[1]-8,title[3]+16)), 'ordinary ink');
+    const lifted = await shot(), openPaper = await withoutTitle();
+    const ink = (image,paper) => {
+      const pixels = image.rows(title[1]-8,title[3]+16);
+      const background = paper.rows(title[1]-8,title[3]+16);
+      return pixels.map((v,i) => v ^ background[i]);
+    };
+    const actual = ink(normal,clippedPaper), expected = ink(lifted,openPaper);
+    assert.ok(expected.some(Boolean), 'title must paint');
+    assert.ok(actual.equals(expected), 'ordinary ink at ' + width);
     // The rounded corners can rasterize differently with a clip. Compare
     // the entire straight span of each of the four sides of the outline.
     const [x,y,w,h] = button;

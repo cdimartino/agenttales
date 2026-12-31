@@ -324,7 +324,7 @@ test('a release waits for the owner and the full test matrix', () => {
   for (const job of [tests, publish]) assert.match(job, /^    if: vars\.NPM_RELEASES == 'on'$/m);
   const matrix = job => job.match(/^      matrix:\n(?:        .+\n)+/m)[0];
   assert.equal(matrix(tests), matrix(workflow('test')));
-  assert.match(tests, /^      - run: node --test$/m);
+  assert.match(tests, /^      - run: node --test --test-shard=\$\{\{ matrix.shard \}\}$/m);
   assert.match(publish, /^    needs: test$/m);
   assert.match(publish, /^    environment: npm$/m);
   assert.match(publish, /^      id-token: write$/m);

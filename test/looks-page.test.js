@@ -140,6 +140,27 @@ test('titles stay readable above drawings and clear of moving cards and squeezed
   assert.deepEqual(bad,[]);
 });
 
+test('a clipped title uses its own background and still catches low contrast', async t => {
+  const f = await site(t); if (!f) return;
+  const p = await f.open('/p/a',1280);
+  await p.eval(`{
+    const row = document.createElement('div'), sheet = new CSSStyleSheet();
+    row.id = 'pair';
+    for (const title of ['Orders that send themselves', 'Returns']) {
+      const label = document.createElement('span');
+      label.textContent = title;
+      row.append(label);
+    }
+    document.body.append(row);
+    sheet.replaceSync('#pair {display:flex} #pair span {width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white;background:black} #pair span+span {color:black;background:white} #pair.bad span:first-child {color:#333}');
+    document.adoptedStyleSheets.push(sheet);
+  }`);
+  const check = () => measure(p,path.join(f.project.path,'pair.png'),'title');
+  await check();
+  await p.eval("document.querySelector('#pair').className = 'bad'");
+  await assert.rejects(check(), /title Orders that send themselves/);
+});
+
 test('the pixel check catches a finished card painted into the shelf', async t => {
   const f = await site(t); if (!f) return;
   paintLook(f.shared,'tiles');

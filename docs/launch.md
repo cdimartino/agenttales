@@ -84,9 +84,11 @@ git -C "$public" diff --cached --stat
 
 Stop on error. Review the full staged diff, both identities and the exclusions again, run the checks there, commit and push only the reviewed changes.
 
+For diagnostics only, include `[skip ci]` in the private snapshot commit message. In Actions → Try one test, choose the system and Node version and enter a test file and optional name pattern. Then run Test manually on the same commit for the full check.
+
 **See** Under Actions, Test must pass on every system and Site should be skipped. Review the logs for private data too. Once domain verification also passes, make it public in Settings → General → Danger Zone with the owner’s approval. Check the README and history signed out.
 
-**Cost** On GitHub Free a private run uses up to about $2.50 of the shared $12 monthly allowance at the seven jobs’ 15-minute limits. Stop if the allowance runs out. Public standard runners are free.
+**Cost** On GitHub Free a private run uses up to [$2.73 of included credit](https://docs.github.com/en/billing/reference/actions-runner-pricing) at the nine jobs’ 15-minute limits. Each Windows version of Node runs in two parts. Manual diagnostics use the same allowance. Stop if the allowance runs out. Public standard runners are free.
 
 **Undo** In Settings → General → Danger Zone, make it private or delete it. If already launched, reverse steps 6 and 5 first. Other people may keep copies.
 

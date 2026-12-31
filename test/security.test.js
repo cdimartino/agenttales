@@ -601,6 +601,9 @@ test('a Windows bd fixture passes literal arguments to one child, including in a
   const fixture = fakeBd(bin, 'console.log(JSON.stringify(process.argv.slice(2)))', true);
   t.after(fixture.restore);
   const program = path.join(bin, 'bd.exe');
+  const pending = childProcess.execFile(program, args);
+  await fixture.idle();
+  assert.equal(pending.exitCode, 0, 'let the fixture release its working directory before cleanup');
   const out = await new Promise((resolve, reject) => childProcess.execFile(program, args,
     (err, text) => err ? reject(err) : resolve(text)));
   assert.deepEqual(JSON.parse(out), args);
