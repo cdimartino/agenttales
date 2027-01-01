@@ -435,6 +435,11 @@ test('a fresh home uses default locations and the running page notices add', asy
         assert.equal(cli(['add'], { env, cwd: project }).code, 0);
       }
       await until(async () => (await api()).projects.some(x => x.name === name));
+      if (kind === 'Kangentic') {
+        // Let the first Git scan release the fixture before Windows kills the server.
+        const { slug } = (await api()).projects.find(x => x.name === name);
+        await until(async () => (await (await fetch(base + '/api/projects/' + slug)).json()).looking === null);
+      }
       const result = cli(['status'], { env });
       assert.ok(result.out.includes(name), result.out);
       assert.equal(result.code, kind === 'broken' ? 1 : 0);

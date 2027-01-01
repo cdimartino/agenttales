@@ -539,7 +539,8 @@ const preload = [
   "import { syncBuiltinESMExports } from 'node:module';", '(' + monitor + ')();',
 ].join('\n');
 
-test('real CLI and server stay local until a repository is added, and both controls are detected', {timeout: 20000}, async t => {
+// Allow for the eight-second observation and several cold CLI starts on Windows.
+test('real CLI and server stay local until a repository is added, and both controls are detected', {timeout: 40000}, async t => {
   const d = room(t), { db, repo } = kangentic(d);
   db.close();
   fs.appendFileSync(path.join(repo,'.git/config'), '\n[remote "origin"]\nurl = https://github.com/hill/maps\n');
