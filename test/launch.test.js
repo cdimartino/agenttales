@@ -191,18 +191,22 @@ test('the documented public export retains the plan but excludes the automatic b
   assert.match(read('.gitignore'), /^kangentic\.json$/m);
 });
 
-const run = 'npx github:' + new URL(links().github).pathname.slice(1);
+const run = 'npx agenttales';
 for (const file of ['site/index.html', 'site/features.html', 'README.md', 'docs/guide/getting-started.md']) {
-  test('GitHub launch commands in ' + file, () => {
+  test('npm launch commands in ' + file, () => {
     const text = read(file);
     assert.ok(text.includes(run + ' demo'), 'missing demo');
     assert.ok(text.includes(run + (file.endsWith('.html') ? '</code>' : '\n')), 'missing normal start');
-    assert.ok(!text.includes(links().npm));
-    assert.doesNotMatch(text, /npx agenttales\b|npm install -g agenttales\b/);
+    assert.doesNotMatch(text, /npx github:|npm install -g \.(?:$|\s)|later(?:<\/a>)? and Git/);
+    if (file.endsWith('.md')) {
+      assert.ok(text.includes('npm install -g agenttales'));
+      assert.ok(text.includes('npx --allow-git=root github:' + new URL(links().github).pathname.slice(1)));
+    }
+    if (['README.md', 'site/features.html'].includes(file)) assert.ok(text.includes(links().npm));
   });
 }
 
-test('both copy buttons and the working feature point to the GitHub demo', () => {
+test('both copy buttons and the working feature point to the npm demo', () => {
   assert.deepEqual([...read('site/index.html').matchAll(/<code data-copy>([^<]+)<\/code>/g)].map(m => m[1]),
     [run + ' demo', run + ' demo']);
   assert.match(read('site/features.html'), /class="works" id="npm"/);
@@ -232,7 +236,7 @@ test('later snapshots omit the automatic board too', () => {
   assert.match(later, /git archive HEAD -- \. ':!kangentic\.json'/);
 });
 
-test('defer registry publishing and verify GitHub commands before Pages', () => {
+test('verify registry commands before Pages', () => {
   assert.match(launchStep(4), /Allow npm publish/);
   const before = launchStep(5).split('SITE_PAGES')[0];
   assert.ok(before.includes('`' + run + '`') && before.includes('`' + run + ' demo`'));

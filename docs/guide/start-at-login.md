@@ -1,6 +1,6 @@
 # Start at login
 
-[Install AgentTales](getting-started.md) in a folder you’ll keep. Stop the terminal copy with Ctrl+C. Preview the files and the steps before changing anything.
+[Install AgentTales](getting-started.md) with `npm install -g agenttales`. Stop the terminal copy with Ctrl+C. Preview the files and the steps before changing anything.
 
 ```sh
 agenttales login on --dry-run

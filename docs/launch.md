@@ -2,7 +2,7 @@
 
 [0. Protect the names](#0--protect-the-names) · [1. Decide](#1--decide) · [2. Repository](#2--repository) · [3. Settings](#3--settings) · [4. npm](#4--npm) · [5. Site](#5--site) · [6. Domains](#6--domains) · [7. Check](#7--check)
 
-**Live on 1 January 2027.** [The site][home], [public repository][github] and `npx github:cdimartino/agenttales` are available. The www name on .dev redirects over HTTPS. Both .org redirects are paused for L3 and .cc stays at Spaceship for L2. Step 4, the npm release, is deferred.
+**Live on 1 January 2027.** [The site][home], [public repository][github] and `npx agenttales` are available. The www name on .dev redirects over HTTPS. Both .org redirects are paused for L3 and .cc stays at Spaceship for L2. Step 4 covers releases.
 
 For the live service, start at [Check](#7--check). The earlier steps record the launch sequence. The owner approves public changes, signs in, accepts terms and pays. Stop at the last successful step if a check fails. Recheck prices and provider instructions before changes. Costs below are in US dollars, checked 30 December 2026.
 
@@ -126,7 +126,7 @@ For GitHub Actions use the owner and repository shown on [GitHub][github], workf
 
 **Where** [Repository][github] → Settings → Pages → Build and deployment. See [Pages with Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-**Do** Signed out, check the tour’s GitHub links and compare the page with the [approved brief](landing-page.md). With an empty home, project folder, board directory and fresh cache each time, run `npx github:cdimartino/agenttales` and `npx github:cdimartino/agenttales demo`. Expect no projects in the first case and the three samples in the second. Stop each with Ctrl+C and confirm cleanup. Only when both work, select GitHub Actions as the source. Set the Actions repository variable `SITE_PAGES` to `on`. Under Actions → Site choose Run workflow on `main`. Later pushes to main repeat it.
+**Do** Signed out, check the tour’s GitHub links and compare the page with the [approved brief](landing-page.md). With an empty home, project folder, board directory and fresh cache each time, run `npx agenttales` and `npx agenttales demo`. Expect no projects in the first case and the three samples in the second. Stop each with Ctrl+C and confirm cleanup. Only when both work, select GitHub Actions as the source. Set the Actions repository variable `SITE_PAGES` to `on`. Under Actions → Site choose Run workflow on `main`. Later pushes to main repeat it.
 
 **See** Open the [preview][preview]. Check the tab says AgentTales and follow Features → Demo → Ridgeline → AgentTales. Share previews use the final address and wait for step 6.
 
@@ -142,17 +142,17 @@ For GitHub Actions use the owner and repository shown on [GitHub][github], workf
 
 **Where** Use a signed-out browser, a fresh folder and the [list below](#links-that-cant-work-yet).
 
-**Do** Use the gear beside About to add [the copy below](#for-githubs-about-box). Until npm publication, exclude the deferred registry destination and check the other destinations individually. After publication run `node tools/links.js --online` from the checkout. Exit 0 means all answered, 1 means a missing address and 2 means an inconclusive check with no known missing address. Open failures and refusals by hand. The private form needs a signed-in account. The preview may now redirect to the custom domain.
+**Do** Use the gear beside About to add [the copy below](#for-githubs-about-box). Run `node tools/links.js --online` from the checkout. Exit 0 means all answered, 1 means a missing address and 2 means an inconclusive check with no known missing address. Open failures and refusals by hand. The private form needs a signed-in account. The preview may now redirect to the custom domain.
 
 Paste [home][home] and [Features][features] into an unsent draft to inspect the previews. Open [Issues][issues] → New issue. Expect a sign-in prompt when signed out. Signed in, open all three forms without sending.
 
-In a new empty folder on the Mac use a fresh shell without credentials. Run `export HOME="$PWD" npm_config_cache="$PWD/cache" AGENTTALES_HOME="$PWD/home" KANGENTIC_DATA_DIR="$PWD/boards"`, then `npx github:cdimartino/agenttales --port 0 --read-only`. Check the printed address shows no projects, then press Ctrl+C. Run `npx github:cdimartino/agenttales demo` and stop it with Ctrl+C.
+In a new empty folder on the Mac use a fresh shell without credentials. Run `export HOME="$PWD" npm_config_cache="$PWD/cache" AGENTTALES_HOME="$PWD/home" KANGENTIC_DATA_DIR="$PWD/boards"`, then `npx agenttales --port 0 --read-only`. Check the printed address shows no projects, then press Ctrl+C. Run `npx agenttales demo` and stop it with Ctrl+C.
 
 **See** Follow links between GitHub, the guides and the site. Check both previews, the privacy warning, three made-up projects and clean shutdown.
 
 **Cost** $0 beyond the running site.
 
-**Undo** Discard the draft, close the forms and clear a stranded demo with `npx github:cdimartino/agenttales demo --remove`. Reverse earlier steps in order from 6 back if necessary.
+**Undo** Discard the draft, close the forms and clear a stranded demo with `npx agenttales demo --remove`. Reverse earlier steps in order from 6 back if necessary.
 
 ## For GitHub’s About box
 
@@ -174,7 +174,7 @@ Local Markdown links work before launch. The www link in [the domain check](doma
 | [Guide directory][guides], [removal][removal], [agents][agents], [import][import], [login][login], [boards][boards], [looks][looks] | 2 |
 | [Security][security], [privacy][privacy], [licence][licence], [scope][scope] | 2 |
 | [Discussions][discussions] and [private vulnerability reports][report] | 3 |
-| [npm package][npm] | Deferred until the registry release in step 4 |
+| [npm package][npm] | Check the stable release in step 4 |
 | [Pages preview][preview] | 5 |
 | [Website][site], [home][home], [Features][features], [share picture][share] | 6 |
 | [Browser demo][demo], [Ridgeline][ridgeline], [Stockwell][stockwell], [Switchover][switchover] | 6 |

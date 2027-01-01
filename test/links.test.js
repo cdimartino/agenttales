@@ -31,9 +31,8 @@ test('one list supplies outside addresses, checks are read only and writes settl
   update(dir);
   assert.ok(read(dir, page).includes(links(dir).guides));
   assert.ok(read(dir, 'src/first-run.js').includes('npx --allow-git=root github:' + new URL(list.github).pathname.slice(1)));
-  const demo = 'npx github:' + new URL(list.github).pathname.slice(1) + ' demo';
-  for (const file of ['README.md', page, 'site/features.html', 'docs/guide/getting-started.md'])
-    assert.ok(read(dir, file).includes(demo), file);
+  for (const file of ['README.md', 'docs/guide/getting-started.md'])
+    assert.ok(read(dir, file).includes('npx --allow-git=root github:' + new URL(list.github).pathname.slice(1)), file);
   assert.deepEqual(problems(dir), []);
   assert.deepEqual(update(dir), []);
   for (const [extra, message] of [

@@ -1,11 +1,11 @@
 # Getting started
 
-You need [Node.js][node] 22.15 or later, Git and a terminal. The first command downloads AgentTales from GitHub. Confirm the install if prompted. These examples use a Mac or Linux.
+You need [Node.js][node] 22.15 or later and a terminal. The first command downloads AgentTales from npm. Confirm the install if prompted. These examples use a Mac or Linux.
 
 ## Try three projects
 
 ```sh
-npx github:cdimartino/agenttales demo
+npx agenttales demo
 ```
 
 ```text
@@ -26,14 +26,16 @@ On **All boards**, choose Ridgeline. Read the question about sharing a walker’
 Press Ctrl+C in the terminal to stop the demo and remove its projects. If it closed unexpectedly, clear leftovers in the same terminal environment. The output below is for a clean stop.
 
 ```sh
-npx github:cdimartino/agenttales demo --remove
+npx agenttales demo --remove
 ```
 
 ```text
 There is no demo to remove.
 ```
 
-From a checkout, you can also run the demo in the folder containing `package.json`.
+To try the newest code before a release, run `npx --allow-git=root github:cdimartino/agenttales`. This needs Git.
+
+From a checkout of the [repository][github], you can also run the demo in the folder containing `package.json`.
 
 ```sh
 node bin/agenttales.js demo
@@ -42,15 +44,15 @@ node bin/agenttales.js demo
 ## See your own project
 
 ```sh
-npx github:cdimartino/agenttales
+npx agenttales
 ```
 
-To keep using npx, replace `agenttales` with `npx github:cdimartino/agenttales` in the examples below. For example, use `npx github:cdimartino/agenttales add` to add a folder.
+To keep using npx, replace `agenttales` with `npx agenttales` in the examples below. For example, use `npx agenttales add` to add a folder.
 
-For the shorter commands, press Ctrl+C and install once from the top of a local copy of the [repository][github]. Keep that folder in place.
+For the shorter commands, press Ctrl+C and install once from npm.
 
 ```sh
-npm install -g .
+npm install -g agenttales
 ```
 
 ```sh

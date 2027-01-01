@@ -91,12 +91,11 @@ const manual = new Map([
   ['claude plugin install agenttales@agenttales', 'needs Claude Code'],
   ['backlog task list', 'needs Backlog.md'],
 ]);
-const remote = 'github:' + new URL(links().github).pathname.slice(1);
-const npx = 'npx ' + remote;
+const npx = 'npx agenttales';
 const serves = [npx, npx + ' demo', 'agenttales', 'agenttales demo', 'node bin/agenttales.js demo', 'agenttales --read-only', 'agenttales --port 0'];
 // Never evaluate Markdown as shell code or pass arbitrary flags to a program.
 const github = '~/.agenttales/github/OWNER/ridgeline';
-const allowed = new Set([...serves, npx + ' demo --remove', 'npm uninstall -g agenttales', 'mkdir -p ' + github, 'agenttales add ' + github, 'npm install -g .', 'node bin/agenttales.js demo --remove',
+const allowed = new Set([...serves, npx + ' demo --remove', 'npm uninstall -g agenttales', 'mkdir -p ' + github, 'agenttales add ' + github, 'npm install -g agenttales', 'node bin/agenttales.js demo --remove',
   'agenttales demo --remove', 'agenttales add', 'agenttales status', 'agenttales remove ridgeline',
   'agenttales add ridgeline', 'agenttales login off', 'agenttales login status', 'agenttales login on --dry-run',
   'agenttales doctor', 'agenttales doctor --report', 'agenttales look list', 'agenttales look off ridgeline',
@@ -155,14 +154,14 @@ async function setup(t, page) {
   tool('gh', `printf 'HTTP/2 200 OK\\n\\n%s' '${JSON.stringify(body)}'`);
   const app = path.join(dir, 'app');
   if (page && read(page).includes(npx)) {
-    // Install the local package in place of the GitHub download. Never fetch in tests.
+    // Install the local package in place of registry downloads. Never fetch in tests.
     const npm = args => execFileSync('npm', args, { cwd: root, env, encoding: 'utf8', timeout: 30000 });
-    const [pack] = JSON.parse(npm(['pack', '--json', '--pack-destination', dir]));
+    const [pack] = Object.values(JSON.parse(npm(['pack', '--json', '--pack-destination', dir])));
     npm(['install', '--prefix', path.join(dir, '_npx'), '--ignore-scripts', path.join(dir, pack.filename)]);
-    env.EXPECTED_GITHUB = remote;
-    tool('npx', '[ "$1" = "$EXPECTED_GITHUB" ] || exit 2\nshift\nexec "$HOME/_npx/node_modules/.bin/agenttales" "$@"');
+    env.PACK = path.join(dir, pack.filename);
+    tool('npx', '[ "$1" = agenttales ] || exit 2\nshift\nexec "$HOME/_npx/node_modules/.bin/agenttales" "$@"');
   }
-  if (page && read(page).includes('npm install -g .')) {
+  if (page && read(page).includes('npm install -g agenttales')) {
     for (const item of ['bin', 'src', 'package.json', 'web', 'examples', 'skills'])
       fs.cpSync(path.join(root, item), path.join(app, item), { recursive: true });
   } else fs.symlinkSync(root, app, 'dir');
@@ -215,13 +214,15 @@ async function setup(t, page) {
     assert.ok(allowed.has(command) || shipped.test(command), 'unlisted command: ' + command);
     const cwd = /^(npm|node) /.test(command) ? app : project;
     if (serves.includes(command)) return show(command, { cwd, env });
-    const out = run(command, cwd);
+    const out = command === 'npm install -g agenttales'
+      ? execFileSync('npm', ['install', '-g', '--ignore-scripts', env.PACK], { cwd: project, env, encoding: 'utf8', timeout: 30000 })
+      : run(command, cwd);
     if (command === 'agenttales add ' + github) {
       // The first status triggers a background read and reports that no copy exists yet.
       assert.throws(() => run('agenttales status'), error => error.stdout.includes('hasn’t been read yet'));
       assert.match(run('agenttales status'), /ridgeline: 0 of 0 done/);
     }
-    if (command === 'npm install -g .') {
+    if (command === 'npm install -g agenttales') {
       env.PATH = path.join(env.npm_config_prefix, 'bin') + ':' + env.PATH;
       fs.accessSync(path.join(env.npm_config_prefix, 'bin/agenttales'), fs.constants.X_OK);
     }

@@ -1,6 +1,6 @@
 {
   "name": "agenttales",
-  "version": "0.1.0-rc.0",
+  "version": "0.1.0",
   "description": "See what your coding agents finished, what they're doing and what they need from you.",
   "homepage": "https://agenttales.dev",
   "repository": { "type": "git", "url": "git+https://github.com/cdimartino/agenttales.git" },

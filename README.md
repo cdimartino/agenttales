@@ -15,10 +15,10 @@ Ridgeline is made up. Here it’s on a Kangentic board, where you can answer fro
 
 ## Try it
 
-With [Node.js][node] 22.15 or later and Git, run this in a terminal. Allow npx to download AgentTales from GitHub when prompted.
+With [Node.js][node] 22.15 or later, run this in a terminal. Allow npx to download AgentTales from npm when prompted.
 
 ```sh
-npx github:cdimartino/agenttales demo
+npx agenttales demo
 ```
 
 `demo` opens three made-up projects in your browser. Try Ridgeline, Stockwell and Switchover. Press Ctrl+C in the terminal to stop the demo and remove its projects.
@@ -26,8 +26,10 @@ npx github:cdimartino/agenttales demo
 If it closed unexpectedly, clear leftover files in the same terminal environment.
 
 ```sh
-npx github:cdimartino/agenttales demo --remove
+npx agenttales demo --remove
 ```
+
+To try the newest code before a release, run `npx --allow-git=root github:cdimartino/agenttales`. This needs Git.
 
 If you already have a copy of the repository, you can also run the demo from its top folder.
 
@@ -46,17 +48,17 @@ node bin/agenttales.js demo
 Open your boards without a permanent install.
 
 ```sh
-npx github:cdimartino/agenttales
+npx agenttales
 ```
 
-For the shorter commands below, stop the first copy with Ctrl+C. From the top of a local copy of the [repository][github], install the command once. Keep that folder in place.
+For the shorter commands below, stop the first copy with Ctrl+C. Install the command once from [npm][npm].
 
 ```sh
-npm install -g .
+npm install -g agenttales
 agenttales
 ```
 
-Leave it running. If you skipped installation, replace `agenttales` with `npx github:cdimartino/agenttales` in each command. In another terminal, open your project folder and follow its guide below. For Backlog.md, Beads, Task Master or your own file, run this once.
+Leave it running. If you skipped installation, replace `agenttales` with `npx agenttales` in each command. In another terminal, open your project folder and follow its guide below. For Backlog.md, Beads, Task Master or your own file, run this once.
 
 ```sh
 agenttales add
@@ -113,4 +115,5 @@ AgentTales reports on work. Your board stays in charge of creating, arranging, a
 [releases]: https://github.com/cdimartino/agenttales/releases
 [discussions]: https://github.com/cdimartino/agenttales/discussions
 [issues]: https://github.com/cdimartino/agenttales/issues
+[npm]: https://www.npmjs.com/package/agenttales
 [node]: https://nodejs.org

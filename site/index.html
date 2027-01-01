@@ -35,7 +35,7 @@
     <h1>What did your agents do last night?</h1>
     <div class="intro">
       <p>AgentTales visualizes the work your coding agents do. See what they’ve finished, what’s under way and what’s waiting for you.</p>
-      <div class="command"><code data-copy>npx github:cdimartino/agenttales demo</code></div>
+      <div class="command"><code data-copy>npx agenttales demo</code></div>
       <p class="small">Free and open source. Runs on your computer.</p>
     </div>
   </div>
@@ -179,7 +179,7 @@
       <div><dt><a data-link="kangentic" href="https://www.kangentic.com">Kangentic</a></dt><dd>Found by itself. Answers go to the card’s agent.</dd></div>
       <div><dt><a data-link="backlog" href="https://github.com/MrLesk/Backlog.md">Backlog.md</a> and <a data-link="beads" href="https://github.com/gastownhall/beads">Beads</a></dt><dd>Add a folder. Answers are saved on the task.</dd></div>
       <div><dt><a data-link="taskmaster" href="https://github.com/eyaltoledano/claude-task-master">Task Master</a> and GitHub</dt><dd>Reads tasks, issues, pull requests and Projects. Reply in the tool itself.</dd></div>
-      <div><dt><a data-link="boards" href="https://github.com/cdimartino/agenttales/blob/main/docs/boards.md">Anything else</a></dt><dd>Save <code>agenttales.json</code>. Run <code>npx github:cdimartino/agenttales add</code> there.</dd></div>
+      <div><dt><a data-link="boards" href="https://github.com/cdimartino/agenttales/blob/main/docs/boards.md">Anything else</a></dt><dd>Save <code>agenttales.json</code>. Run <code>npx agenttales add</code> there.</dd></div>
     </dl>
   </section>
 
@@ -205,13 +205,13 @@
       <p>Something else? <a data-link="issues" href="https://github.com/cdimartino/agenttales/issues">Ask on GitHub</a></p>
     </div>
     <div>
-      <details name="question" open><summary>Can it change my code?</summary><p>AgentTales leaves your code alone. It adds files to your project only if you choose to share a look.</p><p>The agent you answer can change code. Treat your reply like any other instruction. Backlog.md and Beads save answers in their own files.</p><p>Turn off answers with <code>npx github:cdimartino/agenttales --read-only</code>.</p></details>
+      <details name="question" open><summary>Can it change my code?</summary><p>AgentTales leaves your code alone. It adds files to your project only if you choose to share a look.</p><p>The agent you answer can change code. Treat your reply like any other instruction. Backlog.md and Beads save answers in their own files.</p><p>Turn off answers with <code>npx agenttales --read-only</code>.</p></details>
       <details name="question"><summary>Does anything leave my computer?</summary><p>The page only answers to this computer, so other websites and devices can’t open it. Other accounts on this computer may have access.</p><p>If you add a GitHub repository, AgentTales reads issues, pull requests and pictures using your <code>gh</code> sign-in.</p><p>The agent you answer may send your words to its AI provider. <a data-link="privacy" href="https://github.com/cdimartino/agenttales/blob/main/docs/privacy.md">What each board sends</a></p></details>
       <details name="question"><summary>Does it cost tokens?</summary><p>AgentTales uses none. There’s no AI model inside it and no key to set up.</p><p>An agent writing up its work uses tokens from its own session. The amount varies.</p></details>
-      <details name="question"><summary>How do I see my own projects?</summary><p>Run <code>npx github:cdimartino/agenttales</code> and leave it running. Kangentic projects appear automatically. For other local boards, open another terminal in the project folder and run <code>npx github:cdimartino/agenttales add</code>. GitHub has <a data-link="guides" href="https://github.com/cdimartino/agenttales/tree/main/docs/guide">its own steps</a>.</p><p>Missing a project? Run <code>npx github:cdimartino/agenttales doctor</code>.</p></details>
+      <details name="question"><summary>How do I see my own projects?</summary><p>Run <code>npx agenttales</code> and leave it running. Kangentic projects appear automatically. For other local boards, open another terminal in the project folder and run <code>npx agenttales add</code>. GitHub has <a data-link="guides" href="https://github.com/cdimartino/agenttales/tree/main/docs/guide">its own steps</a>.</p><p>Missing a project? Run <code>npx agenttales doctor</code>.</p></details>
       <details name="question"><summary>What if my agents don’t use the skill?</summary><p>You’ll still see something useful. AgentTales uses the board’s own summary, any pictures attached to the card, and pictures added by its commits. It picks those by name, so now and then it will choose a wrong one.</p><p>With the skill, the agent chooses the pictures and says what changed and what nobody has tried. <a data-link="agents" href="https://github.com/cdimartino/agenttales/blob/main/docs/agents.md">How to add it to Claude Code, Codex and others</a></p></details>
       <details name="question"><summary>How does a project get its own look?</summary><p>Every project starts with its own colours and pattern, so you can tell them apart straight away.</p><p>To go further, add a small settings file with your own picture, colours, type, section names and card shapes. AgentTales checks contrast and layout in light and dark and repairs some problems. A look can’t run scripts or change the questions you’re asked. <a data-link="looks" href="https://github.com/cdimartino/agenttales/blob/main/docs/looks.md">Make a look</a></p></details>
-      <details name="question"><summary>What do I need, and how do I remove it?</summary><p>You need <a data-link="node" href="https://nodejs.org">Node 22.15 or later</a> and Git. Most testing has been on Macs.</p><p>If you enabled startup, run <code>agenttales login off</code>. Stop AgentTales. Delete <code>~/.agenttales</code> to clear settings and saved results. Browser data, shared looks and sent messages stay. <a data-link="removal" href="https://github.com/cdimartino/agenttales/blob/main/docs/guide/getting-started.md#remove-your-settings">Full removal steps</a></p><p>Ctrl+C removes the demo projects. Clear leftovers with <code>npx github:cdimartino/agenttales demo --remove</code>.</p></details>
+      <details name="question"><summary>What do I need, and how do I remove it?</summary><p>You need <a data-link="node" href="https://nodejs.org">Node 22.15 or later</a>. Most testing has been on Macs.</p><p>If you enabled startup, run <code>agenttales login off</code>. Stop AgentTales. Delete <code>~/.agenttales</code> to clear settings and saved results. Browser data, shared looks and sent messages stay. <a data-link="removal" href="https://github.com/cdimartino/agenttales/blob/main/docs/guide/getting-started.md#remove-your-settings">Full removal steps</a></p><p>Ctrl+C removes the demo projects. Clear leftovers with <code>npx agenttales demo --remove</code>.</p></details>
     </div>
     </div>
   </section>
@@ -221,7 +221,7 @@
   <div class="wrap">
     <h2>Read your first tale</h2>
     <p>Three made-up projects, nothing of yours touched.</p>
-    <div class="command"><code data-copy>npx github:cdimartino/agenttales demo</code></div>
+    <div class="command"><code data-copy>npx agenttales demo</code></div>
     <p class="links">
       <a href="features.html">Every feature</a>
       <a data-link="github" href="https://github.com/cdimartino/agenttales">GitHub</a>

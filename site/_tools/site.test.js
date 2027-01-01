@@ -260,7 +260,7 @@ async function keyboard({ call, evaluate, until }, file) {
     if (button) {
       await press('Enter', 13);
       await until("document.activeElement.nextElementSibling.textContent === 'Copied'");
-      assert.equal(await evaluate('window.copied'), 'npx github:' + new URL(links().github).pathname.slice(1) + ' demo');
+      assert.equal(await evaluate('window.copied'), 'npx agenttales demo');
       copies++;
     }
     previous = index;
@@ -798,7 +798,7 @@ test('the answer capture identifies its local Kangentic stand-in before acceptin
 
 test('the tour explains file discovery and links to complete removal instructions', () => {
   const file = landing.split('Anything else</a>')[1].split('</dd>')[0];
-  assert.ok(file.includes('agenttales.json') && file.includes('npx github:' + new URL(links().github).pathname.slice(1) + ' add'));
+  assert.ok(file.includes('agenttales.json') && file.includes('npx agenttales add'));
   const removal = landing.split('how do I remove it?')[1].split('</details>')[0];
   assert.ok(removal.includes('href="' + links().removal + '"'));
 });

@@ -1,6 +1,6 @@
 # Start AgentTales at login
 
-Use the account you normally work in. Install a lasting copy of AgentTales first. An `npx` download can disappear.
+Use the account you normally work in. Install a lasting copy with `npm install -g agenttales` first. An `npx` download can disappear.
 
 ```sh
 agenttales login on --dry-run
