@@ -96,7 +96,47 @@ function check(f, what, state, index = 0, comparison = expected) {
   return lines[index].say;
 }
 
-test('L1 passes with four live names and .cc still at Spaceship', () => {
+function pausedOrg() {
+  const f = facts('org');
+  for (const a of f.answers) Object.assign(a, absent, { wwwAlias: [] });
+  f.hosts = [{}, {}];
+  return f;
+}
+
+test('L1 and the stack Check mark .org and .cc later while the .dev site stays live', () => {
+  const cc = { tld: 'cc', registry: { servers: ['launch2.spaceship.net', 'launch1.spaceship.net'] } };
+  for (const options of [{ github: 'sample' }, expected]) {
+    const rows = domains.judge([facts(), pausedOrg(), cc], options);
+    const report = domains.report(rows);
+    assert.equal(report.code, 0, report.text);
+    assert.deepEqual(rows.filter(r => r.state === 'later').map(r => r.name),
+      ['agenttales.org', 'www.agenttales.org', 'agenttales.cc']);
+    assert.match(report.text, /agenttales[.]org[^]*later.*L3/);
+    assert.equal(rows.filter(r => r.what === 'certificate').length, 2);
+  }
+});
+
+test('paused .org still fails on unsafe DNS, a partial publication or missing evidence', () => {
+  for (const options of [{}, expected]) {
+    for (const change of [{ ns: 'REFUSED' }, { ns: otherServers }, { mx: [] },
+      { txt: ['v=spf1 +all'] }, { dmarc: [] }, { wildcard: true }, { wwwAlias: ['other.test'] },
+      { www6: ['2001:db8::1'] }, { a: ['192.0.2.4'] }]) {
+      const f = pausedOrg();
+      Object.assign(f.answers[2], change);
+      assert.equal(domains.report(domains.judge([f], options)).code, 1, JSON.stringify(change));
+    }
+    for (const key of ['ns', 'mx', 'a', 'aaaa', 'www', 'www6', 'wwwAlias']) {
+      const f = pausedOrg();
+      f.answers[1][key] = null;
+      assert.equal(domains.report(domains.judge([f], options)).code, 2, key);
+    }
+    const f = pausedOrg();
+    f.registry.signed = true;
+    check(f, 'name servers', 'wrong', 0, options);
+  }
+});
+
+test('if .org addresses appear, validate both names and every redirect again', () => {
   const cc = { tld: 'cc', registry: { servers: ['launch2.spaceship.net', 'launch1.spaceship.net'] } };
   const rows = domains.judge([facts(), facts('org'), cc], expected);
   assert.equal(rows.filter(row => row.what === 'certificate').length, 4);
@@ -207,10 +247,8 @@ test('redirect records need both families on both names', () => {
   const f = facts('org');
   f.answers[0].www6 = [];
   check(f, 'redirect records', 'wrong');
-  f.answers.forEach(a => Object.assign(a, absent));
-  check(f, 'redirect records', 'waiting');
-  check(f, 'HTTPS redirect', 'waiting');
-  check(f, 'HTTP redirect', 'waiting');
+  f.answers[1].a = [];
+  check(f, 'redirect records', 'wrong');
 });
 
 test('issuing, expiring, mismatched and untrusted certificates and incorrect pages', () => {
@@ -280,16 +318,16 @@ test('the owner walkthrough is recorded for L1', () => {
   assert.match(read('docs/open.md'), /^\| S5 \| [^|]*domains\.md[^|]*\| [^|]*\bL1\b[^|]*\|$/m);
 });
 
-test('launch and rollback commands use the template stages with all parameters', () => {
+test('the launch guide stops at site and keeps the paused redirect stage out of commands', () => {
   const doc = read('docs/domains.md');
   const stages = template().match(/AllowedValues: \[([^\]]+)\]/)[1].split(', ');
   const commands = doc.replace(/\\\n\s*/g, ' ').match(/^aws cloudformation deploy .+$/gm);
-  assert.ok(commands.length >= 3);
+  assert.equal(commands.length, 2);
   for (const command of commands) {
     for (const param of ['Stage', 'GitHubOwner', 'GitHubChallenge']) assert.ok(command.includes(param + '='));
   }
   const used = [...doc.matchAll(/Stage=(\w+)/g)].map(match => match[1]);
-  assert.deepEqual(used.slice(0, 3), stages);
+  assert.deepEqual(used, stages.filter(stage => stage !== 'redirects'));
   for (const stage of used) assert.ok(stages.includes(stage));
 });
 

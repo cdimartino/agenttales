@@ -80,6 +80,19 @@ export function judge(facts, expected = {}) {
     const published = active.some(a => fields.some(field => a[field]?.length));
     const records = dev ? 'site records' : 'redirect records';
     const step = dev ? 7 : 9;
+    // L3 pauses only the web addresses. Keep auditing the delegated zone above.
+    // A CNAME can look like an empty A/AAAA answer on an authoritative server.
+    if (tld === 'org' && !published && active.length === 4 && !missing(fields)) {
+      if (active.some(a => a.wwwAlias?.length)) {
+        add(records, 'wrong', 'Unexpected www alias during the pause.', step);
+      } else if (active.some(a => a.wwwAlias === null)) {
+        add(records, unknown, 'Could not check the www alias. Retry.', step);
+      } else {
+        for (const host of [name, 'www.' + name])
+          rows.push({ name: host, what: 'redirect', state: 'later', say: 'Paused until L3.' });
+      }
+      continue;
+    }
     if (dev) {
       record('ownership', ['challenge'], active.every(a => a.challenge?.some(Boolean)),
         'Challenge present. Confirm Verified on GitHub.', 'Restore the GitHub challenge.', !published && active.every(a => !a.challenge?.length));
@@ -194,7 +207,7 @@ async function inspect(server, name, github) {
     ...dev ? {
       challenge: txt('_github-pages-challenge-' + github + '.'),
       www: query('CNAME', www).then(list => list?.map(normalize)),
-    } : { www: query('A', www), www6: query('AAAA', www) },
+    } : { www: query('A', www), www6: query('AAAA', www), wwwAlias: query('CNAME', www) },
   };
   await Promise.all(Object.entries(records).map(async ([key, promise]) => { answer[key] = await promise; }));
   return answer;

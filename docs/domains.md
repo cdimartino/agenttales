@@ -1,6 +1,8 @@
 # Point the AgentTales domains
 
-**Do step 0 today.** Steps 1–10 are for launch (L1), with the owner's go-ahead. Allow about 20 minutes at the keyboard, with pauses that can last days. Times are estimates unless a provider is cited. L1 connects .dev and .org. Leave .cc on Spaceship for L2. The third hosted zone is reserved and billed, with no web records. Run the step 0 check after each step. From step 3 use the stack’s Check command instead.
+**Live on 1 January 2027.** The stack stays at `site`. [AgentTales](https://agenttales.dev/) is live on GitHub Pages and www.agenttales.dev redirects to it over HTTPS. Route 53 serves .dev and .org. The two .org redirects are paused for L3. Leave the issued certificate and its validation records in place. The .cc zone is reserved and billed, with the name still at Spaceship for L2.
+
+For a routine check, run the command in step 0 or the stack’s **Check** output and read [step 10](#10--check-the-result). Steps 1–8 document setup for an approved launch or recovery. Do not repeat them on a healthy site. Run the check after each change.
 
 ## 0 · Make the names safe now
 
@@ -26,7 +28,7 @@ Only for domains with refusing servers, open [Spaceship Advanced DNS](https://ww
 
 Check that Spaceship shows its own servers and run the command again. Expect **waiting** for .dev and .org and **later** for .cc. That means no Amazon delegation, so confirm the actual provider in Spaceship. If already safely delegated to your own zones, keep them and compare against the stack as in step 3.
 
-**Reading the check.** Follow the named lines at each step. Later lines can wait. A wrong line needs attention. If the tool couldn't look, retry with unrestricted DNS and web access before trusting that line. Exit codes are 0 for all right apart from **later** on .cc, 1 for anything wrong and 2 otherwise. The tool reads all three registries and asks the .dev and .org Amazon servers directly. For .cc it accepts only the two current Spaceship servers, launch1.spaceship.net and launch2.spaceship.net. Investigate any change, including a partial Amazon delegation. Cached answers can lag by [up to 48 hours](https://www.spaceship.com/knowledgebase/connect-domain-custom-nameservers/).
+**Reading the check.** Follow the named lines at each step. Later lines can wait. A wrong line needs attention. If the tool couldn't look, retry with unrestricted DNS and web access before trusting that line. Exit codes are 0 when every line is **right** or **later**, 1 for anything wrong and 2 otherwise. Only the .org web redirects and .cc delegation can be **later**. The tool reads all three registries and asks the .dev and .org Amazon servers directly. For .cc it accepts only the two current Spaceship servers, launch1.spaceship.net and launch2.spaceship.net. Investigate any change, including a partial Amazon delegation. Cached answers can lag by [up to 48 hours](https://www.spaceship.com/knowledgebase/connect-domain-custom-nameservers/).
 
 ## 1 · Prepare the accounts
 
@@ -120,7 +122,7 @@ First finish [launch step 5](launch.md#5--site). Open `https://OWNER.github.io/a
 
 In the **agenttales repository → Settings → Pages → Custom domain**, enter `agenttales.dev` and **Save**. [GitHub Pages settings](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) control a GitHub Actions deployment. A repository CNAME file has no effect there.
 
-Allow a few minutes. A DNS warning is expected. Reload and confirm the saved name, **Verified** in step 5 and **claimed** right in Check. It asks a Pages address directly. If any of those three checks fails, stop here and inspect the Pages deployment. Site records, certificates, redirects and page should still be waiting. If DNS already points at an unclaimed name, withdraw the site records as described below immediately. With GitHub CLI already signed in, you can also check the repository from its folder on the Mac.
+Allow a few minutes. A DNS warning is expected. Reload and confirm the saved name, **Verified** in step 5 and **claimed** right in Check. It asks a Pages address directly. If any of those three checks fails, stop here and inspect the Pages deployment. The .dev web records, certificates, www redirect and page should still be waiting. If DNS already points at an unclaimed name, withdraw the site records as described below immediately. With GitHub CLI already signed in, you can also check the repository from its folder on the Mac.
 
 ```sh
 gh api 'repos/{owner}/{repo}/pages' --jq '{cname,protected_domain_state}'
@@ -145,28 +147,17 @@ Browsers require HTTPS on .dev. There is no HTTP fallback during issuance. [GitH
 
 If stuck after a day, confirm the DNS check in GitHub and repeat checks 4–7. To restart issuance safely, withdraw site records first as below, keep verification, remove the custom domain and repeat steps 6–8.
 
-## 9 · Turn on the two .org redirects
+## 9 · Keep .org paused for L3
 
-Run **Check** again. Require **name servers** right for .dev and .org and every .dev line right. Otherwise AWS can wait for a certificate that cannot be issued.
+Leave the stack at `site`. The earlier CloudFront attempts rolled back. Do not deploy the template’s `redirects` stage. Keep the four assigned .org servers, null MX, SPF denial and rejecting DMARC. Do not add a wildcard or web addresses.
 
-```sh
-aws cloudformation deploy --region us-east-1 --stack-name agenttales-domains --template-file domains.yml \
-  --parameter-overrides Stage=redirects GitHubOwner="${owner:?repeat step 2}" GitHubChallenge="${code:?repeat step 2}"
-```
-
-Allow 15–45 minutes. Watch stack Events and [Certificate Manager](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates). Expect validation of agenttales.org and www.agenttales.org, then **Issued**, then CloudFront deployment and **UPDATE_COMPLETE**. Leave validation CNAMEs in place for renewals. If validation stalls, compare those records in Route 53 with ACM and recheck step 4. [ACM times out after 72 hours](https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html). To abort an update still in `UPDATE_IN_PROGRESS`, use a second session with the same profile and repeat the identity check.
-
-```sh
-aws cloudformation cancel-update-stack --region us-east-1 --stack-name agenttales-domains
-```
-
-Wait for `UPDATE_ROLLBACK_COMPLETE`, check the site again and fix the cause before retrying.
+The checker reports both .org redirects as **later** when all four servers confirm no web addresses. A failed lookup is inconclusive. A partial address set or unexpected www alias needs investigation. If web addresses appear, the checker still requires IPv4 and IPv6 on both names, trusted certificates and exact redirects. Check with the owner before changing anything.
 
 ## 10 · Check the result
 
-Expect **Check** to exit 0 with .cc marked **later** and every other line right. The checker tests the HTTPS home page, www on .dev over HTTPS and both .org redirects over both HTTP and HTTPS. Each redirect must give a single 301 keeping `/a%20check/x?y=%2F&z=1` exactly. It samples one IPv4 address per host and checks IPv6 records in DNS.
+Expect **Check** to exit 0 with both .org redirects marked **later** for L3 and .cc marked **later** for L2. Every other line must be right, including .org delegation, mail and the wildcard check. The checker samples an IPv4 address for HTTPS and checks IPv6 records in DNS.
 
-Allow two minutes. Open [the site](https://agenttales.dev/) and [a redirected link](https://www.agenttales.org/?from=org) in a private window. Expect the same site at agenttales.dev with the query intact. Retry after caches expire if Check passes first. Remove any temporary AWS access.
+Open [the site](https://agenttales.dev/) and [the www redirect](https://www.agenttales.dev/?from=www) in a private window. Expect the same site with the query intact. The checker requires a single HTTPS 301 from www.agenttales.dev to agenttales.dev keeping `/a%20check/x?y=%2F&z=1` exactly.
 
 ## Going back
 
@@ -179,7 +170,7 @@ aws cloudformation describe-stacks --region us-east-1 --stack-name agenttales-do
   --query "Stacks[0].[StackStatus,Parameters[?ParameterKey=='Stage'].ParameterValue | [0]]" --output text
 ```
 
-1. **Only from `redirects`** repeat the deploy in step 7 to stop both .org redirects. Wait for `UPDATE_COMPLETE` and **redirect records** waiting. CloudFront removal can take tens of minutes. Browsers may remember our 301 for an hour.
+1. **Only from `redirects`** repeat the deploy in step 7 to stop both .org redirects. Wait for `UPDATE_COMPLETE` and both .org redirects marked **later**. CloudFront removal can take tens of minutes. Browsers may remember our 301 for an hour.
 2. **Only from `site`** repeat just the deploy in step 3 to withdraw site records. Wait for `UPDATE_COMPLETE`, then continue at item 3.
 3. **Already at `zones`** or just arrived here? If the repository still has a custom domain, confirm **site records** waiting and allow at least five minutes from confirmed withdrawal for old addresses to expire. Only then remove the custom domain in repository Pages settings. Confirm the original github.io site opens again. Keep profile verification and the TXT. If you stop here the zones still cost money.
 4. **Leave Route 53 altogether from `zones`.** Save the TXT name and value while the stack exists. To keep verification, copy the GitHub TXT to Spaceship before switching back. Confirm any records there are safe to reactivate. Restore Spaceship's own servers on each name as in step 0. Confirm in Spaceship and run the bare command from step 0. Wait for the .dev and .org **name servers** lines to say waiting and .cc to say later and another 48 hours for caches. Only then delete the stack. Keep DNSSEC off while using these unsigned zones. Once the 48 hours have passed and Spaceship alone serves the names, restore its default DNSSEC if it hasn't done so automatically.
@@ -202,7 +193,7 @@ USD, read 30 December 2026. **Budget $1.50 a month plus DNS queries** at light t
 | [Public GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) and [ACM public certificate](https://aws.amazon.com/certificate-manager/pricing/) | $0 |
 | [CloudFront pay as you go](https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/) | $0 within the account's shared monthly 1 TB out, 10 million requests and 2 million function runs. Traffic above those amounts costs extra. |
 
-[Pages supports one apex and its www](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages). Route 53 [points to a service](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html) that must handle HTTPS and send the 301. One CloudFront distribution with a [function that preserves the raw query](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/general-helper-methods.html) handles both extra domains without a bucket.
+[Pages supports one apex and its www](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages). Route 53 [points to a service](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html) that must handle HTTPS and send the 301. The unused CloudFront stage includes a [function that preserves the raw query](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/general-helper-methods.html). No distribution is live.
 
 | Other ways | Extra per month at light traffic | Trade-off |
 |---|---|---|

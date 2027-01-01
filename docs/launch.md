@@ -2,7 +2,9 @@
 
 [0. Protect the names](#0--protect-the-names) · [1. Decide](#1--decide) · [2. Repository](#2--repository) · [3. Settings](#3--settings) · [4. npm](#4--npm) · [5. Site](#5--site) · [6. Domains](#6--domains) · [7. Check](#7--check)
 
-Do step 0 today. The rest waits for [the launch card](../cards/L1-go-public.md) and the owner’s approval of each public step. The owner signs in, accepts terms and pays. Stop at the last successful step if a check fails. Recheck prices and provider instructions at launch. Costs below are in US dollars, checked 30 December 2026.
+**Live on 1 January 2027.** [The site][home], [public repository][github] and `npx github:cdimartino/agenttales` are available. The www name on .dev redirects over HTTPS. Both .org redirects are paused for L3 and .cc stays at Spaceship for L2. Step 4, the npm release, is deferred.
+
+For the live service, start at [Check](#7--check). The earlier steps record the launch sequence. The owner approves public changes, signs in, accepts terms and pays. Stop at the last successful step if a check fails. Recheck prices and provider instructions before changes. Costs below are in US dollars, checked 30 December 2026.
 
 ## 0 · Protect the names
 
@@ -142,7 +144,7 @@ In Environments create `npm`. Require owner review, allow only selected **tags**
 
 ## 6 · Domains
 
-**Where** and **Do** Resume with [steps 6–10](domains.md#6--claim-the-name-before-publishing-addresses) in order. **See** Confirm [the site][home] opens with GitHub’s certificate and HTTPS enforced. **Cost** [Monthly budget and renewals](domains.md#monthly-cost). **Undo** [Going back](domains.md#going-back).
+**Where** and **Do** Follow [steps 6–10](domains.md#6--claim-the-name-before-publishing-addresses) for .dev. Keep the stack at `site`. Expect **later** for .org web redirects and .cc delegation. The .org zone and mail checks must still pass. **See** Confirm [the site][home] opens with GitHub’s certificate and HTTPS enforced. **Cost** [Monthly budget and renewals](domains.md#monthly-cost). **Undo** [Going back](domains.md#going-back).
 
 ## 7 · Check
 
@@ -172,7 +174,7 @@ coding-agents, ai-agents, claude-code, codex, developer-tools, progress-report, 
 
 ## Links that can’t work yet
 
-Local Markdown links work before launch. The redirect example in [the domain check](domains.md#10--check-the-result) also waits for step 6. Provider dashboards require their own sign-ins.
+Local Markdown links work before launch. The www link in [the domain check](domains.md#10--check-the-result) now works. Provider dashboards require their own sign-ins.
 
 | Destination | Ready after step |
 |---|---|

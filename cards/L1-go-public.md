@@ -5,7 +5,7 @@ release: 0.3
 size: S
 needs: G2
 owns: docs/launch.md, docs/domains.md, infra/, links.json, package.json, CHANGELOG.md, README.md, SECURITY.md, docs/landing-page.md, docs/open.md, docs/plan.md, docs/guide/, site/, test/, .claude-plugin/plugin.json, .github/workflows/, src/chrome.js, src/first-run.js, tools/links.js, web/shipped/, tools/check-domains.js
-state: open
+state: done
 ---
 # L1 · Go public
 
@@ -23,9 +23,9 @@ Everything here needs the owner. Prepare all of it, then ask.
 
 - Once the repository is public, turn on private vulnerability reporting with the owner's approval. Check the form linked in SECURITY.md as a stranger.
 
-### .org and .dev first, .cc later
+### .dev live, .org and .cc later
 
-Launch .dev and .org together. After both registry and parent DNS checks clear, wait the previous DS lifetime for each name separately. That is 30 minutes for .dev and 1 hour for .org. Repeat both checks before asking for a switch. Keep .cc on Spaceship for L2, with its own 24-hour wait. Its Route 53 zone may exist but its certificate, addresses and redirects must wait. A surprising delegation is still a fault.
+Launch .dev. Both .org web redirects are paused for L3 and do not block L1. Check .org delegation, mail and the absence of wildcards. After both registry and parent DNS checks clear, wait the previous DS lifetime for each name separately. That is 30 minutes for .dev and 1 hour for .org. Repeat both checks before asking for a switch. Keep .cc on Spaceship for L2, with its own 24-hour wait. Its Route 53 zone may exist but its certificate, addresses and redirects must wait. A surprising delegation is still a fault.
 
 ### GitHub distribution first, 31 December 2026
 
@@ -35,7 +35,7 @@ Launch from the reviewed GitHub repository. Verify both GitHub npx commands befo
 
 - The owner's words agreeing to each public step are quoted in the notes
 - agenttales.dev, the GitHub repository and `npx github:cdimartino/agenttales` all work from a clean folder, and link to each other
-- agenttales.org, www.agenttales.org and www.agenttales.dev lead to agenttales.dev over HTTPS, keeping the path
+- www.agenttales.dev leads to agenttales.dev over HTTPS, keeping the path
 - Steps he didn't agree to are listed as not done
 
 ## Notes
@@ -101,8 +101,11 @@ The initial rehearsal covered the approved design before publication was authori
 ### Live site
 
 - GitHub issued a trusted certificate for both .dev names. Enabled HTTPS enforcement and verified the home page, browser demo and the permanent www redirect with a path and query. Set the repository website and restored both README links. The launch test now requires both.
-- The redirect deployment stopped at the certificate request. The checker returned 2 with both .dev names working and both .org names waiting.
+- CloudFront rejected both the stack-issued certificate and a separately issued certificate. Both updates rolled back. Before the pause the domain check returned 2 with both .dev names working and both .org names waiting.
+
+- On 1 January, the old checker returned 2 because the paused redirects had no addresses. Both the bare command and the stack’s unchanged Check now exit 0. The .dev certificate had 89 days left. The www redirect kept the exact path and query in one HTTPS 301. The four .org servers agreed on delegation, mail and no wildcard. Both .org web names show later for L3 and .cc shows later for L2.
+- The hourly build runs the project tests on each new public commit. The new regression cases failed first, including an unexpected www alias that can look like missing addresses. They exercise the paused names with and without the stack’s server lists. A bad delegation, mail policy, wildcard or partial address set still fails. A failed lookup stays inconclusive. No live DNS records or accounts changed.
 
 ### Not done
 
-The .org certificate and redirects are pending. The owner deferred npm publication. No release tag, publisher trust or registry links on the tour. L2 takes the .cc delegation, certificate and redirects. No person has walked through the live site and installation.
+The owner paused the redirects for agenttales.org and www.agenttales.org. L3 is parked in the backlog. The separate certificate was issued and remains unused. No alternate redirect service was set up. The owner deferred npm publication. No release tag, publisher trust or registry links on the tour. L2 takes the .cc delegation, certificate and redirects. No person has walked through the live site and installation.
