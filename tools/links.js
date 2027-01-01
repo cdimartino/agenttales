@@ -141,7 +141,8 @@ function rewrite(file, line, list, used, stray, report) {
     return list[name];
   }
   if (file.endsWith('.md') || html.test(file) || file === 'src/first-run.js')
-    slot(/\bnpx github:[\w-]+\/[\w.-]+\b/g, () => 'npx github:' + new URL(address('github')).pathname.slice(1));
+    slot(/\b(npx (?:--allow-git=root )?github:)[\w-]+\/[\w.-]+\b/g,
+      (_, prefix) => prefix + new URL(address('github')).pathname.slice(1));
   if (html.test(file)) {
     slot(/\bdata-link="([\w-]+)" (href|content)="[^"]*"/g, (_, name, attr) =>
       'data-link="' + name + '" ' + attr + '="' + address(name).replaceAll('&', '&amp;') + '"');

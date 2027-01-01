@@ -7,7 +7,16 @@ export { short };
 
 export function me() {
   const file = path.resolve(process.argv[1] || path.join(import.meta.dirname, '../bin/agenttales.js'));
-  if (file.split(path.sep).includes('_npx')) return 'npx github:cdimartino/agenttales';
+  const parts = file.split(path.sep);
+  const cache = parts.lastIndexOf('_npx');
+  if (cache !== -1) {
+    try {
+      const manifest = parts.slice(0, cache + 2).join(path.sep) + path.sep + 'package.json';
+      const source = JSON.parse(fs.readFileSync(manifest, 'utf8')).dependencies?.agenttales;
+      if (/^git(?:hub:|[+:])/.test(source)) return 'npx --allow-git=root github:cdimartino/agenttales';
+    } catch { /* Older or incomplete caches may lack a manifest. */ }
+    return 'npx agenttales';
+  }
   for (const dir of (process.env.PATH || '').split(path.delimiter)) {
     if (!path.isAbsolute(dir)) continue;
     try {

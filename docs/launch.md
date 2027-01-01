@@ -45,19 +45,19 @@ For a fresh start, run this in the reviewed checkout on the Mac. The archive omi
 ```sh
 set -o pipefail &&
 public="$(mktemp -d "$HOME/agenttales-public.XXXXXX")" &&
-git archive HEAD -- . ':!kangentic.json' | tar -x -C "$public" &&
+git archive HEAD -- . ':!kangentic.json' ':!cards/C6-*' | tar -x -C "$public" &&
+node "$public/tools/prepare-public.js" &&
 cd "${public:?}" &&
 git init -b main
 ```
 
-Keep approval quotes in a final `## Owner approvals` section of the private L1 card. Both exports include the card. Strip that section from the public copy before staging, even when refreshing it. Review the remaining notes for private details.
+Keep approval quotes in a final `## Owner approvals` section of the private card for each release. Both exports omit the private C6 card. The [preparation script](../tools/prepare-public.js) writes its public summary and strips approval sections from all cards before staging. Run it only inside the fresh export. Stop if it fails. Check every outgoing commit, including the files and author details, and any package archive for private material. Get a privacy review before pushing and recheck the remote tip immediately before each push.
 
 Stop on any error and confirm `pwd` shows the new folder. Copy your private commit address from [GitHub email settings](https://github.com/settings/emails) after enabling email privacy. Run these lines separately. Use the name you want on public commits.
 
 ```sh
 git config --local user.name 'YOUR PUBLIC NAME'
 git config --local user.email 'PASTE YOUR NOREPLY ADDRESS'
-sed -i '' '/^## Owner approvals$/,$d' cards/L1-go-public.md &&
 git add .
 git diff --cached --stat
 git var GIT_AUTHOR_IDENT
@@ -78,8 +78,8 @@ test ! -e "$public/kangentic.json" &&
 changes=$(git -C "$public" status --porcelain) &&
 test -z "$changes" &&
 git -C "$public" rm -r -- . &&
-git archive HEAD -- . ':!kangentic.json' | tar -x -C "$public" &&
-sed -i '' '/^## Owner approvals$/,$d' "$public/cards/L1-go-public.md" &&
+git archive HEAD -- . ':!kangentic.json' ':!cards/C6-*' | tar -x -C "$public" &&
+node "$public/tools/prepare-public.js" &&
 git -C "$public" add -A &&
 git -C "$public" diff --cached --stat
 ```
@@ -110,25 +110,17 @@ In Environments create `npm`. Require owner review, allow only selected **tags**
 
 ## 4 · npm
 
-**Current launch.** Run directly from the public GitHub repository with Node 22.15 or later and Git. Verify the reviewed public commit and hosted checks. Skip the registry instructions below and go to step 5. Leave `NPM_RELEASES` unset. No registry account, package, tag or trusted publisher is needed for this route. The command follows the public default branch, so review each change before pushing.
+**Where** [npm package][npm] → Settings → Trusted Publisher. See [npm’s instructions](https://docs.npmjs.com/trusted-publishers/) and [the release checklist](releasing.md).
 
-### Later npm publication
+**Do** The owner enables two-factor authentication and publishes the reviewed preview tarball once by hand with `--tag next --access public`. Compare the registry bytes to the reviewed pack. This upload has no workflow provenance. Keep the current instructions live until stable passes.
 
-**Where** [Publish a public package](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/) and [set up trusted publishing](https://docs.npmjs.com/trusted-publishers/). Use the approved public copy.
+For GitHub Actions use the owner and repository shown on [GitHub][github], workflow `release.yml` and environment `npm`. Select **Allow npm publish** and leave dist-tag management off. Complete the first trusted publish within two days or recreate the trust. Enable `NPM_RELEASES` only with approval. The owner reviews the tested tag before approving the deployment.
 
-**Do** Enable two-factor authentication on the owner’s npm account. Use Node 24 with npm 11.5.1 or later. Check `npm login` and `npm whoami`. The first publication reserves the name and is public, even under a preview tag.
-
-1. Prepare a prerelease such as `0.1.0-rc.0`. Remove the `private` field in package.json. Match the version in package.json, .claude-plugin/plugin.json and the first [changelog](../CHANGELOG.md) heading. Use the actual release date after a comma, for example `## 0.1.0-rc.0, 30 December 2026`. Run `tools/check.sh`, inspect `npm pack --dry-run` and commit. Push the reviewed main branch. The owner publishes once by hand with `npm publish --tag next --access public`. This first upload lacks workflow provenance. Check `npm view agenttales@next version`. From an empty folder with a fresh cache, try `npx agenttales@next demo`, then the plain commands in step 5 and check the plain install resolves. If any plain command fails, keep the checkout instructions public, hold the new instructions and Features changes until the stable package works, then publish those edits on main.
-2. Restore the intended stable version in both manifests and add its dated changelog heading. Update the [README](../README.md) and [first guide](guide/getting-started.md) with the commands for the upcoming stable version and update [their command tests](../test/guide.test.js). Show `npx agenttales demo` and `npx agenttales` for one-off use and `npm install -g agenttales` before using the bare command. Test those examples against the local tarball as [the package tests](../test/package.test.js) do, so checks need no published package. Keep the checkout option until the stable version is live. npm packs the README at publication.
-3. Update [site/features.html](../site/features.html). Once registry commands work, switch the GitHub commands and the working `#npm` example to the tested registry commands. Restore the npm links in the README and Features. Expect 56 working entries and one coming if only npm changed. Check [the inventory tests](../site/_tools/site.test.js) and update the [launch checks](landing-page.md#launch-checks). Run `node tools/site.js` and the same checks, commit and push main.
-4. On [npm][npm] → Settings, add GitHub Actions as trusted publisher. Use the exact owner and repository from [GitHub][github], workflow filename `release.yml` and environment `npm`. Under allowed actions select **Allow npm publish**. Staging alone cannot run the release workflow. Leave dist-tag management off. Complete the first successful trusted publish within **two days** or recreate the trust.
-5. Set the GitHub Actions repository variable `NPM_RELEASES` to `on`. On the tested main commit create the matching tag, for example `git tag v0.1.0`, then `git push --no-follow-tags origin refs/tags/v0.1.0`. Under Actions → Release, wait for tests and review the exact tag and commit before approving the deployment.
-
-**See** Check the stable version with `npm view agenttales@latest version` and follow npm’s provenance link to that commit. Disallow token publishing in npm settings. Verify the packaged instructions and make the published commands the default in both guides. Check and push any changes. Create a GitHub release from the published tag with the dated notes.
+**See** Confirm the stable version, links and provenance on npm and run the [published checks](releasing.md). With approval, select **Require two-factor authentication and disallow tokens** in npm publishing access.
 
 **Cost** $0 for [public packages](https://docs.npmjs.com/about-public-packages/) and standard public CI.
 
-**Undo** Remove `NPM_RELEASES`, cancel pending runs and remove the trust. Deprecate a bad version and publish a fix. Under [npm’s unpublish policy](https://docs.npmjs.com/policies/unpublish/), removal requires no dependent packages. After 72 hours it also requires one maintainer and fewer than 300 downloads in the last week. A removed version can never be reused. Removing every version blocks new publication for 24 hours. Removing a GitHub release leaves npm unchanged.
+**Undo** Follow [Stop or withdraw](releasing.md#stop-or-withdraw). Deleting a GitHub release leaves npm unchanged.
 
 ## 5 · Site
 

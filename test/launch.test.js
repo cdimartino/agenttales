@@ -176,16 +176,18 @@ test('the launch checklist covers every public destination, cost and way back', 
 test('the documented public export retains the plan but excludes the automatic board', {
   skip: !fs.existsSync(path.join(root, '.git')) && 'Export without Git metadata',
 }, t => {
-  const command = read('docs/launch.md').match(/^git archive HEAD -- \. ':!kangentic.json' \| tar -x -C "\$public" &&$/m);
-  assert.ok(command, 'Give the exact public export command');
+  const archiveStep = `git archive HEAD -- . ':!kangentic.json' ':!cards/C6-*' | tar -x -C "$public" &&`;
+  const prepare = 'node "$public/tools/prepare-public.js" &&';
+  assert.equal(launchStep(2).split(archiveStep + '\n' + prepare).length, 3, 'both exports must prepare the archive');
   // tar can close stdin at the end marker while Node is still writing padding.
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'launch-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const archive = path.join(dir, 'export.tar');
-  execFileSync('git', ['archive', '--output', archive, 'HEAD', '--', '.', ':!kangentic.json'], { cwd: root });
+  execFileSync('git', ['archive', '--output', archive, 'HEAD', '--', '.', ':!kangentic.json', ':!cards/C6-*'], { cwd: root });
   const names = execFileSync('tar', ['-tf', archive], { encoding: 'utf8' }).split(/\r?\n/);
   assert.ok(names.includes('docs/DELIVERY.md') && names.some(name => name.startsWith('cards/G2-')));
   assert.ok(!names.includes('kangentic.json'));
+  assert.ok(!names.some(name => name.startsWith('cards/C6-')));
   assert.match(read('.gitignore'), /^kangentic\.json$/m);
 });
 
@@ -208,7 +210,7 @@ test('both copy buttons and the working feature point to the GitHub demo', () =>
 
 test('stop a failed export before initializing Git and check for services before delegation', () => {
   const doc = read('docs/launch.md');
-  assert.match(doc, /set -o pipefail &&[^]*git archive .* &&\ncd "\$\{public:\?\}" &&\ngit init -b main/);
+  assert.match(doc, /set -o pipefail &&[^]*git archive .* &&\nnode .*prepare-public\.js" &&\ncd "\$\{public:\?\}" &&\ngit init -b main/);
   const domain = read('docs/domains.md');
   assert.match(domain.split('## 1 ·')[0], /dig .* DS/);
   assert.match(domain.split('## 4 ·')[1], /mail[^]*Nameservers → Change/);
@@ -241,11 +243,39 @@ test('the package describes replies as optional and keeps approval messages priv
   assert.match(launchStep(2), /approval quotes[^]*before staging/);
 });
 
-test('both public exports strip the private section of the launch card', () => {
-  const lines = launchStep(2).split('\n').filter(line => line.startsWith('sed '));
-  assert.equal(lines.length, 2);
-  for (const line of lines) {
-    assert.ok(line.includes("'/^## Owner approvals$/,$d'"));
-    assert.ok(line.endsWith('&&'));
+test('public preparation keeps only the short CI card and strips every approval section', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'public copy '));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const cards = path.join(dir, 'cards');
+  const ci = 'C6-checks-on-the-homelab.md';
+  const tool = path.join(dir, 'tools/prepare-public.js');
+  fs.mkdirSync(path.dirname(tool));
+  fs.mkdirSync(cards);
+  fs.copyFileSync(path.join(root, 'tools/prepare-public.js'), tool);
+  fs.copyFileSync(path.join(root, 'package.json'), path.join(dir, 'package.json'));
+  for (const name of fs.readdirSync(path.join(root, 'cards')).filter(f => f.endsWith('.md') && f !== ci))
+    fs.copyFileSync(path.join(root, 'cards', name), path.join(cards, name));
+  const extra = path.join(cards, 'another.md');
+  fs.writeFileSync(extra, 'Keep\n\n## Owner approvals\nSecret\n');
+  const run = () => execFileSync(process.execPath, [tool], { cwd: dir, stdio: 'pipe' });
+  const file = path.join(cards, ci);
+  fs.writeFileSync(file, 'Private notes');
+  assert.throws(run);
+  assert.equal(fs.readFileSync(file, 'utf8'), 'Private notes');
+  assert.match(fs.readFileSync(extra, 'utf8'), /Secret/);
+  fs.unlinkSync(file);
+  run();
+  assert.equal(fs.readFileSync(extra, 'utf8'), 'Keep\n');
+  const summary = fs.readFileSync(file, 'utf8');
+  assert.match(summary, /# C6 · Checks on the homelab/);
+  assert.match(summary, /Never add a homelab runner/);
+  assert.match(summary, /## Done when[^]*Linux and macOS/);
+  assert.ok(summary.length < 650);
+  const privateCI = new RegExp(['ci', 'homelab'].join('-') + '|ci-[a-f0-9]{24}');
+  for (const name of fs.readdirSync(cards)) {
+    const text = fs.readFileSync(path.join(cards, name), 'utf8');
+    assert.ok(!privateCI.test(text) && !/^## Owner approvals$/m.test(text), name);
   }
+  for (const notes of [summary, fs.readFileSync(path.join(cards, 'L1-go-public.md'), 'utf8'), read('docs/open.md')])
+    assert.doesNotMatch(notes, /\b(?:guest|guests|pool|pools|timer)\b|private operations guide/i);
 });

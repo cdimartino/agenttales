@@ -24,7 +24,7 @@ Two things go back, and only when the owner presses a button: an answer to a que
 | Enable Pages only when the owner sets `SITE_PAGES` to `on` | A first push can run checks without publishing the site. |
 | Put npm, releases and discussions under “Where to go next” on Features | Keep the approved front page’s words and layout intact. |
 | Set the domain in Pages settings | GitHub ignores a CNAME file when Actions publishes the site. [Domain setup](domains.md) covers verification and HTTPS. |
-| Publish a tested version tag directly to npm after approval in GitHub | The owner can review the tag in the protected `npm` environment. Trusted publishing avoids a stored key. Staging on npm would require a second approval there. |
+| Publish a tested version tag directly to npm after approval in GitHub | The owner can review the tag in the protected `npm` environment. [Trusted publishing](releasing.md) avoids a stored key. Staging on npm would require a second approval there. |
 | Keep the approved tour’s earlier snapshot. Use all 41 demo cards elsewhere and a local Kangentic stand-in for the answer examples | The tour keeps its approved figures. The file boards show today’s results but cannot take replies. |
 | Show the full Ridgeline project on a made-up Kangentic board in the README | Its eight finished cards agree with the demo. A caption explains where replies work. |
 | Print command output as text on the features page | Readers can copy, enlarge or listen to it. The tests repeat the commands in a temporary home. |

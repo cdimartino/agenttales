@@ -609,3 +609,21 @@ test('Chrome: a changed board keeps keyboard focus and date-only card dates', as
   assert.ok((await p.eval("document.querySelector('.projects small').textContent")).includes(expected));
   assert.deepEqual(p.errors, []);
 });
+
+test('npx hints follow the installation source', async t => {
+  const { me } = await import('../src/first-run.js');
+  const { links } = await import('../tools/links.js');
+  const cache = folder(room(t), '_npx/hash');
+  const github = 'npx --allow-git=root github:' + new URL(links().github).pathname.slice(1);
+  const original = process.argv[1];
+  t.after(() => { process.argv[1] = original; });
+  process.argv[1] = path.join(cache, 'node_modules/.bin/agenttales');
+  assert.equal(me(), 'npx agenttales');
+  for (const [agenttales, expected] of [
+    ['github:example/repo', github], ['git+https://example.org/repo.git', github],
+    ['^0.1.0', 'npx agenttales'], ['file:package.tgz', 'npx agenttales'],
+  ]) {
+    fs.writeFileSync(path.join(cache, 'package.json'), JSON.stringify({ dependencies: { agenttales } }));
+    assert.equal(me(), expected);
+  }
+});

@@ -3,7 +3,7 @@ id: L1
 title: Go public
 release: 0.3
 size: S
-needs: G2
+needs: G2, C6
 owns: docs/launch.md, docs/domains.md, infra/, links.json, package.json, CHANGELOG.md, README.md, SECURITY.md, docs/landing-page.md, docs/open.md, docs/plan.md, docs/guide/, site/, test/, .claude-plugin/plugin.json, .github/workflows/, src/chrome.js, src/first-run.js, tools/links.js, web/shipped/, tools/check-domains.js
 state: done
 ---
@@ -81,9 +81,8 @@ The initial rehearsal covered the approved design before publication was authori
 - The next public run exposed a separate Windows Node 22 cleanup failure. The missing-reply test now waits for the stand-in to close before removing its folder. Its targeted run passed. Two offline npm commands timed out locally, then both copies passed the full checks again.
 - All nine [public jobs](https://github.com/cdimartino/agenttales/actions/runs/52990677132) passed on `e1bd167`. One Windows job needed a fresh runner after Chrome timed out at startup. Kept the same limits. The rerun passed 368 tests, including both fixes. The signed-out archive matched again. The preview package dry run held 107 files in 1,693,528 bytes.
 
-### Hourly checks and slow starts
+### Slow starts
 
-- The first timer run skipped while the switch was off. After enabling it, the next run identified the already checked public commit and skipped both builds. No job was left waiting. Delivery of failure email remains unconfirmed.
 - A simulated 2.5-second cold start reproduced all three Mac failures. Two Backlog.md tests now allow five seconds for each fake command and distinguish a version timeout from an answer timeout. The PNG test allows ten seconds for worker startup, five rejections and the successful next image together. The three cases passed with the same delay on Node 22 and 24. The full local suite passed 753 tests with 24 skips. The application and 34 ms scrolling target are unchanged.
 
 ### Running from GitHub
@@ -96,7 +95,6 @@ The initial rehearsal covered the approved design before publication was authori
 - The first update stopped before a change set because the AWS CLI needs an extra read on an existing stack. Added the check to step 5 before assigning the name. The domain checker returned 2 with both delegations right and the web records still waiting.
 
 - The stack update succeeded after the permissions check. GitHub recognized both names as valid and eligible for HTTPS. Public IPv4 and IPv6 answers matched and no certificate authority restriction blocked Let’s Encrypt. After an hour the default certificate was still served for both names. Kept the claim in place.
-- The hourly check selected the new public commit. The Linux guest passed. The Mac guest passed 757 tests on retry after a browser timeout. A local run also needed a retry. Kept the same test limits.
 
 ### Live site
 
@@ -104,8 +102,29 @@ The initial rehearsal covered the approved design before publication was authori
 - CloudFront rejected both the stack-issued certificate and a separately issued certificate. Both updates rolled back. Before the pause the domain check returned 2 with both .dev names working and both .org names waiting.
 
 - On 1 January, the old checker returned 2 because the paused redirects had no addresses. Both the bare command and the stack’s unchanged Check now exit 0. The .dev certificate had 89 days left. The www redirect kept the exact path and query in one HTTPS 301. The four .org servers agreed on delegation, mail and no wildcard. Both .org web names show later for L3 and .cc shows later for L2.
-- The hourly build runs the project tests on each new public commit. The new regression cases failed first, including an unexpected www alias that can look like missing addresses. They exercise the paused names with and without the stack’s server lists. A bad delegation, mail policy, wildcard or partial address set still fails. A failed lookup stays inconclusive. No live DNS records or accounts changed.
+- The new regression cases failed first, including an unexpected www alias that can look like missing addresses. They exercise the paused names with and without the stack’s server lists. A bad delegation, mail policy, wildcard or partial address set still fails. A failed lookup stays inconclusive. No live DNS records or accounts changed.
 
 ### Not done
 
 The owner paused the redirects for agenttales.org and www.agenttales.org. L3 is parked in the backlog. The separate certificate was issued and remains unused. No alternate redirect service was set up. The owner deferred npm publication. No release tag, publisher trust or registry links on the tour. L2 takes the .cc delegation, certificate and redirects. No person has walked through the live site and installation.
+
+### Independent verification, 1 January 2027
+
+- Cloned `a202a8e` into an empty scratch folder. `tools/check.sh` passed with 762 passes, 24 skips and no failures. That included eight simultaneous saves, interrupted answers, hostile titles and three runs to the end of 300 finished cards. Opening took 91–126 ms and the 95th percentile frame interval was 16.7–16.8 ms.
+- Checked the quoted approvals below against the public steps and the later decisions. A signed-out clone of public `e515654` had one fresh root and no tags. The public card omitted the approvals. The README, package metadata, executable, app, web and sample files matched the candidate. GitHub linked to the site and the README linked to the site and demo. The private report form led to sign-in.
+- All 155 staged files matched HTTPS responses byte for byte. The tour's 13 distinct GitHub links returned 200. Opened all four attached pictures and checked the delivery note against the live copy. No film was attached.
+- Ran `npx github:cdimartino/agenttales`, its demo and read-only mode with separate empty folders, homes and caches, registry access disabled, automatic opening off and system-assigned ports. All three returned HTTP 200 and matching package metadata. The project counts were 0, 3 and 0. All stopped on interrupt and closed their ports.
+- `node tools/check-domains.js` exited 0. Three www requests returned 301 directly to the HTTPS apex, preserving paths, encoded characters, repeated keys and empty values. The explicit server-list check passed using public registry lists. I did not read the private stack outputs. In memory, removing one .org mail record, adding a wildcard or www alias, changing one .cc server or dropping the .dev redirect path each gave 1. Missing .org registry evidence and malformed command arguments gave 2.
+- No deployment, signed-in settings check, visit count confirmation or trial with a person. Both .org redirects, .cc and npm remain deferred as listed above.
+
+### Verification after adding the C6 dependency, 1 January 2027
+
+- A clean clone of `cdca11d` passed `tools/check.sh` with 762 passes, 24 skips and zero failures. The plan check accepted all 30 cards. Eight simultaneous saves, interrupted replies and hostile text passed. All three 300-card runs reached the end in the scrolling test, with 93–186 ms to open and 16.7–16.8 ms at the 95th percentile between frames.
+- Rechecked the quotes and deferrals against the launch steps. The anonymous GitHub clone at `e515654` had one root, no tags and no approval section. Its README, package, executable, app, examples and site matched the clean clone. GitHub and the README linked back to the site. The private reporting link requested sign-in. All 155 staged files matched the live site and all 13 GitHub destinations on the tour returned 200. The delivery note and four attached pictures matched. No film was attached.
+- Repeated the GitHub npx starts in separate empty folders with fresh caches and homes, automatic opening off and the registry unavailable. Normal, demo and read-only returned 200 with 0, 3 and 0 projects. Each port closed on interrupt.
+- The live domain check passed. Three HTTPS www requests kept paths, escapes, repeated keys and empty values in one 301. The checker passed with public registry server lists. In memory it rejected missing .org MX, a wildcard, a stray www alias, a changed .cc server and a lost .dev path. Missing registry evidence and malformed server lists returned 2. No private stack read, account changes, analytics confirmation or human trial. The deferrals above still apply.
+
+### Reverification for Merge, 1 January 2027
+
+- Confirmed `c341633` includes local main `20b2c88` and the C6 dependency. The unchanged `tools/check.sh` in a clean clone ran one suite of 786 tests, with 762 passes, 24 skips and no failures. It covered simultaneous saves, interrupted answers, hostile input and 300 finished cards.
+- Rechecked the approvals, deferrals, delivery note and all four pictures. Public `e515654`, all 155 live files and 13 GitHub links passed the comparisons above. Fresh GitHub starts again returned 0, 3 and 0 projects and closed their ports. All three www redirects preserved the path and query. The live domain check passed and the simulated DNS and redirect faults still failed as expected. No private settings, analytics dashboard or human trial checked.

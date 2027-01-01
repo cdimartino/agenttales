@@ -74,6 +74,13 @@ test('only published pages count visits, never the installed app or its demo', (
   }
 });
 
+const privateContent = /(?:\/Users\/|\/home\/(?!linuxbrew\/)|[A-Z]:[\\/]+Users[\\/]+)[\w.-]+|\b\d{12}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b|(?:npm_|gh[pousr]_|github_pat_)[\w-]{30,}|-----BEGIN [\w ]*PRIVATE KEY-----/i;
+test('private package content is detected', () => {
+  for (const sample of ['npm_' + 'a'.repeat(36), 'AKIA' + 'X'.repeat(16), 'ghp_' + 'a'.repeat(36),
+    '-----BEGIN ' + 'PRIVATE KEY-----', '1234' + '56789012', 'someone' + '@example.org'])
+    assert.match(sample, privateContent);
+});
+
 test('the package holds only what it needs', t => {
   for (const size of [fs.statSync(tarball).size, pack.unpackedSize]) assert.ok(size < 6_000_000, size + ' bytes');
   const files = pack.files.map(f => f.path);
@@ -86,7 +93,7 @@ test('the package holds only what it needs', t => {
       assert.match(file, /^(?:src\/[\w/-]+\.js|web\/[\w/-]+\.(?:js|css|html|svg)|examples\/(?:ridgeline|stockwell|switchover)\/(?:agenttales\.json|\.agenttales\/look\/(?:look\.json|[\w-]+\.svg)|pictures\/[\w-]+\.(?:png|mp4|wav)))$/);
     }
     if (!/\.(png|mp4|wav)$/.test(file)) {
-      assert.doesNotMatch(read(fromPackage(file)), /(?:\/Users\/|\/home\/(?!linuxbrew\/)|[A-Z]:[\\/]+Users[\\/]+)[\w.-]+/i, file);
+      assert.doesNotMatch(read(fromPackage(file)), privateContent, file);
     }
   }
   assert.equal(pkg.repository.url, 'git+' + links().github + '.git');
@@ -184,7 +191,7 @@ async function serve(command, check, temp = env.TMPDIR) {
 test('every command works from the package', async () => {
   assert.match(cli('--help'), /agenttales demo/);
   assert.match(refused('unknown'), /no "unknown" command/);
-  const command = 'npx github:' + new URL(links(root).github).pathname.slice(1);
+  const command = 'npx agenttales';
   const project = here('boats');
   fs.mkdirSync(project);
   fs.writeFileSync(here('boats', 'agenttales.json'), JSON.stringify({
