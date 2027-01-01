@@ -4,11 +4,46 @@ import test from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { links } from '../tools/links.js';
 import { publish, verify } from '../tools/site.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+
+test('the counter sends only a public page and referring site, with storage unavailable', async () => {
+  const source = read('site/count.js');
+  const origin = links().site;
+  function visit(host, referrer, visibilityState = 'visible') {
+    const calls = [];
+    const window = {fetch: async (...args) => { calls.push(args); throw Error('blocked'); }};
+    window.top = window;
+    const document = { visibilityState, referrer, addEventListener(_, show) { this.show = show; },
+      removeEventListener() { delete this.show; },
+      querySelector: () => ({href: origin + '/demo/ridgeline.html'}) };
+    runInNewContext(source, { window, document, URL, navigator: {}, location: new URL(host + '/demo/ridgeline.html?name=private#answer') });
+    return { calls, document, window };
+  }
+  for (const host of ['http://localhost:8080', new URL(links().preview).origin, origin + '.example'])
+    assert.equal(visit(host, '').calls.length, 0);
+  const {calls, document, window} = visit(origin, 'https://example.org/private?secret=1', 'hidden');
+  assert.equal(calls.length, 0);
+  window.fetch = () => assert.fail('the demo has its own fetch');
+  document.visibilityState = 'visible';
+  document.show();
+  assert.equal(document.show, undefined);
+  assert.equal(calls.length, 1);
+  const [[address, options]] = calls;
+  const url = new URL(address);
+  assert.equal(url.origin + url.pathname, 'https://vimrc.goatcounter.com/count');
+  assert.deepEqual([...url.searchParams], [['p','/' + new URL(origin).hostname + '/demo/ridgeline.html'], ['r','https://example.org']]);
+  assert.equal(options.credentials, 'omit');
+  assert.equal(options.cache, 'no-store');
+  assert.equal(options.referrerPolicy, 'no-referrer');
+  assert.equal(options.redirect, 'error');
+  for (const from of ['', origin + '/?text=private', 'http://127.0.0.1/private', 'file:///private'])
+    assert.equal(new URL(visit(origin, from).calls[0][0]).searchParams.has('r'), false);
+});
 
 test('verify the actual Pages artifact and refuse incorrect metadata and paths', t => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-'));

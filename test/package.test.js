@@ -1,4 +1,5 @@
 import { links } from '../tools/links.js';
+import { publish } from '../tools/site.js';
 import { createServer } from 'node:http';
 import { promisify } from 'node:util';
 import test, { before, after } from 'node:test';
@@ -50,6 +51,28 @@ before(() => {
 });
 
 after(() => fs.rmSync(scratch, { recursive: true, force: true, maxRetries: 5 }));
+
+test('only published pages count visits, never the installed app or its demo', () => {
+  const out = here('pages');
+  publish(out);
+  const counter = /goatcounter|gc\.zgo\.at|\bcount\.js\b/i;
+  for (const {path: file} of pack.files) {
+    assert.doesNotMatch(file, counter);
+    if (!/\.(png|mp4|wav)$/.test(file)) assert.doesNotMatch(read(fromPackage(file)), counter, file);
+  }
+  const pages = fs.readdirSync(out, {recursive: true}).filter(file => file.endsWith('.html'));
+  assert.equal(pages.length, 6);
+  for (const file of pages) {
+    const html = read(path.join(out, file));
+    const source = read(path.join(root, 'site', file));
+    assert.doesNotMatch(source, counter);
+    const csp = text => text.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+    assert.equal(csp(html), csp(source).replace("connect-src 'none'; ", '') +
+      '; connect-src https://vimrc.goatcounter.com', file);
+    assert.equal(html.match(/src="(?:\.\.\/)?count\.js"/g)?.length, 1, file);
+    assert.ok(html.includes('This site counts visits without cookies, and the AgentTales app collects no usage data.'), file);
+  }
+});
 
 test('the package holds only what it needs', t => {
   for (const size of [fs.statSync(tarball).size, pack.unpackedSize]) assert.ok(size < 6_000_000, size + ' bytes');

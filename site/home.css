@@ -116,6 +116,7 @@ details code { overflow-wrap: anywhere }
 .end .command { background: #061a13 }
 .end .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; width: fit-content; margin-top: clamp(2.6rem, 6vw, 5rem); padding: .6rem .9rem; margin-left: -.9rem; border-radius: 8px; background: #12352be6 }
 .end a { color: inherit }
+.end .links small { flex-basis: 100%; font-size: 1rem }
 
 @media (min-width: 40rem) {
   .wall { grid-template-columns: 1fr 1fr }

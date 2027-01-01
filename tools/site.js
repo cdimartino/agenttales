@@ -17,6 +17,21 @@ export function publish(out) {
     assert.ok(stat.isDirectory() || stat.isFile() && stat.nlink === 1, 'Cannot publish links: ' + file);
     return true;
   } });
+  // Only the Pages artifact gets the counter. Keep the generated demo untouched.
+  for (const name of fs.readdirSync(out, {recursive: true}).filter(name => name.endsWith('.html'))) {
+    const file = path.join(out, name);
+    const demo = path.dirname(name) === 'demo';
+    const notice = 'This site counts visits without cookies, and the AgentTales app collects no usage data.';
+    const script = '<script defer src="' + (demo ? '../' : '') + 'count.js"></script>';
+    let html = fs.readFileSync(file, 'utf8')
+      .replace("connect-src 'none'; ", '')
+      .replace("form-action 'none'", "form-action 'none'; connect-src https://vimrc.goatcounter.com")
+      .replace('</head>', script + '\n</head>');
+    if (demo) html = html.replaceAll('Nothing is sent.', 'Replies stay here.')
+      .replace('</main>', '</main>\n<footer class="in"><small>' + notice + '</small></footer>');
+    else html = html.replace('<!-- visits -->', '<small>' + notice + '</small>');
+    fs.writeFileSync(file, html);
+  }
   verify(out);
 }
 

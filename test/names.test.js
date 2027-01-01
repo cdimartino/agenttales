@@ -44,7 +44,10 @@ test('published text contains no personal home paths or email addresses', () => 
     if (!fs.existsSync(file) || !fs.lstatSync(file).isFile()) continue;
     const bytes = fs.readFileSync(file);
     if (bytes.includes(0)) continue;
-    const text = name + '\n' + bytes.toString().replaceAll('\\', '/');
+    let text = name + '\n' + bytes.toString().replaceAll('\\', '/');
+    // Preserve the upstream ISC notice. Still scan every other line, including duplicates.
+    if (/^site[/\\]count\.js$/.test(name))
+      text = text.replace(/^Copyright © Martin Tournoij <martin@arp242\.net>\r?$/m, '');
     const emails = text.match(address) ?? [];
     if (home.test(text) || emails.some(s => !s.endsWith('@example.test') &&
         !['git@github.com', 'b@secret.test'].includes(s))) found.push(name);

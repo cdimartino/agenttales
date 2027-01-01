@@ -101,7 +101,7 @@ Built beside 0.2 to 0.4 and opened with them.
 - The demo, running in the browser with nothing to install
 - Links between the site, GitHub, the live demo, the guides, releases, issues and each board's own site, kept in one list. Add the npm links after registry publication
 - L1 sends agenttales.org and both `www.` names to agenttales.dev. After both DNSSEC checks clear, allow 30 minutes for .dev and 1 hour for .org before switching. Leave agenttales.cc at Spaceship. L2 adds it and its www after its own 24-hour wait. See [the DNS guide](domains.md)
-- Plain HTML on GitHub Pages. No tracking, cookies, sign-up or price. Only made-up projects in the pictures
+- Plain HTML on GitHub Pages. The public site counts visits without cookies. The app collects no usage data. No sign-up or price. Only made-up projects in the pictures
 
 **Shown by:** every feature is on the site with an example, every sentence is true of what can be installed that day, and every link works.
 

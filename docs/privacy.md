@@ -2,6 +2,14 @@
 
 AgentTales sends nothing over the internet unless you add a GitHub repository. Opening a link in your browser is a separate visit to that site.
 
+## Visits to agenttales.dev
+
+This site counts visits without cookies, and the AgentTales app collects no usage data.
+
+The public pages, including the browser demo, send [GoatCounter](https://www.goatcounter.com/help/privacy) the page name and, when available, the site that linked to it. The counter leaves out query strings, fragments, referring page paths and anything you type. It stores nothing in your browser. The demo itself remembers its progress in the tab.
+
+GoatCounter receives the IP address and browser headers with each request. It uses them for statistics such as country and browser and can keep them in memory for up to eight hours to recognize repeat visits. It does not save IP addresses in its statistics database. The installed app and its local demo have no counter.
+
 ## Kangentic
 
 Nothing leaves your computer through AgentTales. When you send an answer or feedback, it goes to Kangentic on this computer. The agent that reads it may send it to its provider under your own settings.
