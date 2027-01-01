@@ -69,7 +69,7 @@ test('only published pages count visits, never the installed app or its demo', (
     const csp = text => text.match(/Content-Security-Policy" content="([^"]+)"/)[1];
     assert.equal(csp(html), csp(source).replace("connect-src 'none'; ", '') +
       '; connect-src https://vimrc.goatcounter.com', file);
-    assert.equal(html.match(/src="(?:\.\.\/)?count\.js"/g)?.length, 1, file);
+    assert.equal(html.match(/src="(?:\.\.\/)?count\.js(?:\?v=\d+)?"/g)?.length, 1, file);
     assert.ok(html.includes('This site counts visits without cookies, and the AgentTales app collects no usage data.'), file);
   }
 });

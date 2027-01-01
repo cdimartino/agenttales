@@ -5,13 +5,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { runInNewContext } from 'node:vm';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { browser } from '../site/_tools/browser.js';
 import { links } from '../tools/links.js';
 import { publish, verify } from '../tools/site.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('the counter sends only a public page and referring site, with storage unavailable', async () => {
+test('the counter sends only a public page and referring site, with storage unavailable', async t => {
   const source = read('site/count.js');
   const origin = links().site;
   function visit(host, referrer, visibilityState = 'visible') {
@@ -40,9 +43,31 @@ test('the counter sends only a public page and referring site, with storage unav
   assert.equal(options.credentials, 'omit');
   assert.equal(options.cache, 'no-store');
   assert.equal(options.referrerPolicy, 'no-referrer');
-  assert.equal(options.redirect, 'error');
   for (const from of ['', origin + '/?text=private', 'http://127.0.0.1/private', 'file:///private'])
     assert.equal(new URL(visit(origin, from).calls[0][0]).searchParams.has('r'), false);
+  // Node accepts combinations of fetch options that browsers reject before sending.
+  await t.test('a real browser can send the request across origins', async t => {
+    const hits = [];
+    async function listen(handler) {
+      const server = createServer(handler);
+      server.listen(0, '127.0.0.1');
+      await once(server, 'listening');
+      t.after(() => { server.close(); server.closeAllConnections(); });
+      return 'http://127.0.0.1:' + server.address().port;
+    }
+    const start = await listen((_, res) => res.end('<title>Test</title>'));
+    const end = await listen((req, res) => {
+      hits.push([req.method, req.url, req.headers.cookie, req.headers.referer]);
+      res.writeHead(204).end();
+    });
+    await browser(page => page(375, false, async ({call, until, evaluate}) => {
+      await call('Page.navigate', {url: start});
+      await until('location.origin === ' + JSON.stringify(start));
+      const route = url.pathname + url.search;
+      await evaluate('fetch(' + JSON.stringify(end + route) + ',' + JSON.stringify(options) + ').then(() => true)');
+      assert.deepEqual(hits, [['POST', route, undefined, undefined]]);
+    }), t);
+  });
 });
 
 test('verify the actual Pages artifact and refuse incorrect metadata and paths', t => {

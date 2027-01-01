@@ -22,7 +22,7 @@ export function publish(out) {
     const file = path.join(out, name);
     const demo = path.dirname(name) === 'demo';
     const notice = 'This site counts visits without cookies, and the AgentTales app collects no usage data.';
-    const script = '<script defer src="' + (demo ? '../' : '') + 'count.js"></script>';
+    const script = '<script defer src="' + (demo ? '../' : '') + 'count.js?v=2"></script>';
     let html = fs.readFileSync(file, 'utf8')
       .replace("connect-src 'none'; ", '')
       .replace("form-action 'none'", "form-action 'none'; connect-src https://vimrc.goatcounter.com")

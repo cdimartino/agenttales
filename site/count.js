@@ -32,8 +32,9 @@ THIS SOFTWARE.
   function count() {
     if (document.visibilityState !== 'visible') return;
     document.removeEventListener('visibilitychange', count);
+    // no-cors requires the default redirect mode. CSP restricts connections to the counter.
     send(hit.href, { method: 'POST', mode: 'no-cors', credentials: 'omit', cache: 'no-store',
-      referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true }).catch(() => {});
+      referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
   }
   document.addEventListener('visibilitychange', count);
   count();
