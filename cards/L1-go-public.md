@@ -95,6 +95,14 @@ The initial rehearsal covered the approved design before publication was authori
 - The first Site run on that commit skipped. The [manual deployment](https://github.com/cdimartino/agenttales/actions/runs/53042963329) served the tour, Features, Demo, Ridgeline and the link home. GitHub verified the custom domain. The home page still returned a cached 404 while Features worked. After [redeploying the same commit](https://github.com/cdimartino/agenttales/actions/runs/53043162690), the domain check confirmed the claim.
 - The first update stopped before a change set because the AWS CLI needs an extra read on an existing stack. Added the check to step 5 before assigning the name. The domain checker returned 2 with both delegations right and the web records still waiting.
 
+- The stack update succeeded after the permissions check. GitHub recognized both names as valid and eligible for HTTPS. Public IPv4 and IPv6 answers matched and no certificate authority restriction blocked Let’s Encrypt. After an hour the default certificate was still served for both names. Kept the claim in place.
+- The hourly check selected the new public commit. The Linux guest passed. The Mac guest passed 757 tests on retry after a browser timeout. A local run also needed a retry. Kept the same test limits.
+
+### Live site
+
+- GitHub issued a trusted certificate for both .dev names. Enabled HTTPS enforcement and verified the home page, browser demo and the permanent www redirect with a path and query. Set the repository website and restored both README links. The launch test now requires both.
+- The redirect deployment stopped at the certificate request. The checker returned 2 with both .dev names working and both .org names waiting.
+
 ### Not done
 
-The owner deferred npm publication. No release tag, publisher trust or registry links on the tour. L2 takes the .cc delegation, certificate and redirects. The custom site addresses, HTTPS and redirects await permission to read the stack summary. No person has walked through the live site and installation.
+The .org certificate and redirects are pending. The owner deferred npm publication. No release tag, publisher trust or registry links on the tour. L2 takes the .cc delegation, certificate and redirects. No person has walked through the live site and installation.

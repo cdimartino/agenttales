@@ -9,7 +9,7 @@ The work runs on a [Kangentic][kangentic] board, from first card to last, withou
 | **Planning** | Claude Opus | Reads, decides, writes the plan. Nobody signs it off | `Verdict: Planned` |
 | **Executing** | Codex, 6.3 Astra | Builds it, with tests and notes, in commits | `Verdict: Ready for review`, `Verdict: Replan` |
 | **Code Review** | Claude Opus, fresh | Reads the change against the card. Did not write it | `Verdict: Approved`, `Verdict: Changes requested` |
-| **Verification** | Claude Opus, fresh | Runs it, looks at it, tries to break it | `Verdict: Verified`, `Verdict: Failed` |
+| **Verification** | Codex, 6.3 Astra, fresh | Runs it, looks at it, tries to break it | `Verdict: Verified`, `Verdict: Failed` |
 | **Merge** | Codex, 6.3 Astra, one at a time | Lands it on `main` | `Verdict: Merged`, `Verdict: Reverify`, `Verdict: Changes requested` |
 
 The verdict is the last line of the reply, alone and exactly as written here. The board moves the card by that line and by nothing else. Do not move cards yourself.

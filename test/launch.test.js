@@ -44,8 +44,7 @@ test('the site, README and board guides point readers to the next step', () => {
   const site = read('site/index.html') + read('site/features.html');
   for (const key of ['github','guides','releases','issues','discussions','security','licence'])
     assert.ok(site.includes('data-link="' + key + '" href="' + urls[key] + '"'), key);
-  assert.ok(!home.includes(urls.site), 'hold the site and browser demo until HTTPS works');
-  for (const key of ['github','releases','issues','discussions'])
+  for (const key of ['github','site','demo','releases','issues','discussions'])
     assert.ok(home.includes('][' + key + ']') && home.includes('[' + key + ']: ' + urls[key]), key);
   for (const file of fs.readdirSync(path.join(root, 'docs/guide')).filter(f => f.endsWith('.md')))
     assert.ok(home.includes('](docs/guide/' + file + ')'), file);
